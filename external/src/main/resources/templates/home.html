@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{sdpLayouts/masterLayout}">
+<body>
+	<div layout:fragment="sdpContent">
+		<div th:if="not ${systemMessages?.empty}">
+			<section class="alert mrgn-tp-md" th:classappend="${sysMsg.cssClass}"
+				th:each="sysMsg : ${systemMessages}">
+				<div class="h3" th:text="${sysMsg.typeDescription}">Important
+					Notice</div>
+				<p th:utext="${sysMsg.details}">Please submit your requests by
+					Sunday 7pm EST.aaa</p>
+			</section>
+		</div>
+		<form id="disclaimerForm"
+		    th:with="url=${T(ca.gc.hc.sdp.constants.Constants).HOME_URL_MAPPING}"
+			th:action="@{${url}}"
+
+			method="post">
+			
+			<p th:utext="${paragrah1}">paragrah 1</p>
+			<p th:utext="#{label.stopShipment.home.paragraph2}">paragrah 2</p>
+
+			<section class="wb-inview bar-demo text-center" data-inview="bottom-bar">
+				<button class="btn btn-primary" id="start" type="submit" th:utext="#{button.stopShipment.home.continue}">
+					Continue</button>
+			</section>
+		</form>
+	</div>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{sdpLayouts/portalLayout}">
+<head>
+  <title>File Upload Management</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+  <!--/// Page Header Section ///-->
+  <div class="bg-gray-800 pb-40 md:pb-32"
+       style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+    <!--///////////////////////-->
+    <!--/// Header Template ///-->
+    <!--///////////////////////-->
+
+    <div th:insert="/menu/template_header :: template_header"></div>
+
+    <!--///////////////////////-->
+    <!--/ END Header Template /-->
+    <!--///////////////////////-->
+
+    <!--/// Page Header Section ///-->
+    <header class="pt-14 pb-8" id="bypass">
+      <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+        <div class="mb-2 md:flex md:items-center md:justify-between">
+          <!--// Left Side //-->
+          <div class="flex-1 min-w-0">
+            <!-- Header Text -->
+            <h1 class="mb-2 text-3xl font-medium leading-7 text-white sm:text-4xl"
+                th:utext="#{label.fileUploadManagement.pageTitle}">label.fileUploadManagement.pageTitle</h1>
+            <!-- END Header Text -->
+            <!-- Breadcrumbs -->
+            <nav aria-label="Breadcrumb" class="ml-0.5 sm:flex">
+              <ol class="flex items-center space-x-2">
+                <!-- Hyperlinked Line Item -->
+                <li>
+                  <div class="flex items-center">
+                    <a class="text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                       th:href="@{/total-shipped}" th:utext="#{label.nav.home}">label.nav.home</a>
+                  </div>
+                </li><!-- END Hyperlinked Line Item -->
+                <!-- Hyperlinked Line Item (Current Page) -->
+                <li>
+                  <div class="flex items-center">
+                    <svg aria-hidden="true" class="flex-shrink-0 h-5 w-5 text-gray-500"
+                         fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                      <path clip-rule="evenodd"
+                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                            fill-rule="evenodd"></path>
+                    </svg> <a
+                    class="ml-2 text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                    href="#" th:utext="#{label.nav.fileUploadManagement.breadcrumb}">label.nav.fileUploadManagement.breadcrumb</a>
+                  </div>
+                </li><!-- END Hyperlinked Line Item (Current Page) -->
+              </ol>
+            </nav><!-- END Breadcrumbs -->
+          </div>
+          <!--// END Left Side //-->
+          <!--// Right Side //-->
+          <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+            <div class="flex flex-col">
+
+              <!--/////////////////////////////////-->
+              <!--/// User Logout Menu Template ///-->
+              <!--/////////////////////////////////-->
+
+              <div th:insert="/menu/template_userlogout :: template_userlogout"></div>
+
+              <!--/////////////////////////////////-->
+              <!--/ END User Logout Menu Template /-->
+              <!--/////////////////////////////////-->
+
+            </div>
+
+          </div>
+          <!--// END Right Side //-->
+        </div>
+
+      </div>
+    </header>
+  </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+  <!--/// END Page Header Section ///-->
+  <!--/// Main Content of Web Page ///-->
+  <main class="-mt-32">
+
+    <!-- Main Content Wrapper  -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- //// File Upload Section //// -->
+
+      <!-- // General File Upload Content Container // -->
+      <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+
+        <!-- Header -->
+        <div class="px-4 py-5 sm:px-6 bg-gray-100 border-b border-gray-200">
+
+          <div class="flex">
+            <h2 class="text-lg leading-6 font-medium text-gray-900 flex flex-row"><svg aria-hidden="true" class="flex-shrink-0 h-6 w-6 text-gray-900 opacity-40 mr-3" data-icon="question-circle" data-prefix="far" focusable="false" role="img" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+              <path class="" d="M296 384h-80c-13.3 0-24-10.7-24-24V192h-87.7c-17.8 0-26.7-21.5-14.1-34.1L242.3 5.7c7.5-7.5 19.8-7.5 27.3 0l152.2 152.2c12.6 12.6 3.7 34.1-14.1 34.1H320v168c0 13.3-10.7 24-24 24zm216-8v112c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V376c0-13.3 10.7-24 24-24h136v8c0 30.9 25.1 56 56 56h80c30.9 0 56-25.1 56-56v-8h136c13.3 0 24 10.7 24 24zm-124 88c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20zm64 0c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20z" fill="currentColor"></path>
+            </svg> <span th:utext="#{label.fileUploadManagement.pageTitle}">File Upload Management</span>
+
+            </h2>
+          </div>
+
+        </div>
+        <!-- END Header -->
+
+        <div class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8">
+          <div class="">
+            <form id="fileUploadSubmit"
+                name="fileUploadSubmit"
+                class=""
+                method="post"
+                th:action=@{/fileUploadSubmit}
+                encType="multipart/form-data">
+
+            <div class="space-y-8 divide-y divide-gray-200">
+              <div class="space-y-8">
+                <div>
+                  <h3 class="text-lg leading-6 font-medium text-gray-900" th:utext="#{label.fileupload.requestor.info}">Requestor Information</h3>
+                  <p class="mt-1 text-sm text-gray-500" th:utext="#{label.fileupload.requestor.desc}">Below is the information of the representative
+                    submitting the request.</p>
+                </div>
+
+                <div class="grid grid-cols-6 gap-6">
+                  <div class="col-span-6 sm:col-span-3">
+                    <label for="first-name" class="block text-sm font-medium text-gray-700" th:utext="#{label.fileupload.requestor.first}">First
+                      name</label>
+                    <input type="text" name="first-name" id="first-name" autocomplete="given-name" disabled="" th:value="${firstName}" class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                  </div>
+
+                  <div class="col-span-6 sm:col-span-3">
+                    <label for="last-name" class="block text-sm font-medium text-gray-700" th:utext="#{label.fileupload.requestor.last}">Last
+                      name</label>
+                    <input type="text" name="last-name" id="last-name" autocomplete="family-name" disabled="" th:value="${lastName}" class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                  </div>
+
+                  <div class="col-span-6 sm:col-span-2">
+                    <label for="email-address" class="block text-sm font-medium text-gray-700" th:utext="#{label.fileupload.requestor.email}">Email
+                      address</label>
+                    <input type="text" name="email-address" id="email-address" autocomplete="email" th:value="${userEmail}" class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                  </div>
+
+                  <div class="col-span-6 sm:col-span-2">
+                    <label for="jurisdiction" class="block text-sm font-medium text-gray-700" th:utext="#{label.fileupload.requestor.jurisdiction}">Jurisdiction</label>
+                    <select id="jurisdiction" name="jurisdiction" th:disabled ="${!isAdmin}" class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                      <option th:each="requestor: ${requestors}" 
+                          th:value="${requestor.requestorId}"
+                          th:text="${requestor.requestorName}"
+                          th:selected="${requestor.requestorId == homeJurisdiction.code}">Requested Option</option>
+                    </select>
+                  </div>
+
+
+                </div>
+              </div>
+              <div class="space-y-8">
+                <div class="pt-8">
+                  <div>
+                    <h3 class="text-lg leading-6 font-medium text-gray-900" th:utext="#{label.fileupload.upload.title}">File Upload</h3>
+                    <p class="mt-1 text-sm text-gray-500" th:utext="#{label.fileupload.upload.description}">Upload any file pertaining to this request
+                      for assistance.</p>
+                  </div>
+
+                  <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+
+
+                    <div class="sm:col-span-6">
+                      <label class="block text-sm font-medium text-gray-700" th:utext="#{label.fileupload.upload.files}">Upload files</label>
+                      <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md transition ease-in-out" id="upload-files">
+                        <div class="space-y-1 text-center">
+                          <svg class="mx-auto h-12 w-12 text-gray-900 opacity-50" fill="currentColor" viewBox="0 0 640 512" aria-hidden="true">
+                            <path d="M312.5 168.5c-4.7-4.7-12.3-4.7-17 0l-98.3 98.3c-4.7 4.7-4.7 12.3 0 17l5.7 5.7c4.7 4.7 12.3 4.7 17 0l68.2-68.2V372c0 6.6 5.4 12 12 12h8c6.6 0 12-5.4 12-12V221.3l68.2 68.2c4.7 4.7 12.3 4.7 17 0l5.7-5.7c4.7-4.7 4.7-12.3 0-17l-98.5-98.3zm259.2 70.3c2.8-9.9 4.3-20.2 4.3-30.8 0-61.9-50.1-112-112-112-16.7 0-32.9 3.6-48 10.8-31.6-45-84.3-74.8-144-74.8-94.4 0-171.7 74.5-175.8 168.2C39.2 220.2 0 274.3 0 336c0 79.6 64.4 144 144 144h368c70.7 0 128-57.2 128-128 0-47-25.8-90.8-68.3-113.2zM512 448H144c-61.9 0-112-50.1-112-112 0-56.8 42.2-103.7 97-111-.7-5.6-1-11.3-1-17 0-79.5 64.5-144 144-144 60.3 0 111.9 37 133.4 89.6C420 137.9 440.8 128 464 128c44.2 0 80 35.8 80 80 0 18.5-6.3 35.6-16.9 49.2C573 264.4 608 304.1 608 352c0 53-43 96-96 96z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                          </svg>
+                          <div class="flex justify-center text-sm text-gray-600">
+                            <label for="file-upload" class="relative cursor-pointer font-medium rounded-sm text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:bg-white focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">
+                              <span th:utext="#{label.fileupload.upload.link}">Upload a file</span>
+                              <input id="file-upload"
+                                     name="files"
+                                     type="file"
+                                     accept=".txt, .xls, .xlsx, .pdf, .png, .jpg, .gif"
+                                     multiple
+                                     class="sr-only">
+                            </label>
+                            <p class="pl-1" th:utext="#{label.fileupload.upload.text}">or drag and drop</p>
+                          </div>
+                          <p class="text-xs text-gray-500" th:utext="#{label.fileupload.upload.size}">
+                            XLS, XLSX, CSV, PDF, PNG, JPG, GIF up to 250MB
+                          </p>
+                        </div>
+                      </div>
+
+                      <div id="upload-table" class="border border-gray-200 bg-gray-50 p-5 rounded-md mt-6 transition ease-in-out hidden">
+                        <div class="flow-root">
+                          <ul class="-my-5 divide-y divide-gray-200 "></ul>
+                        </div>
+                      </div>
+                    </div>
+
+
+                  </div>
+                </div>
+
+              </div>
+              <div class="space-y-8">
+                <div class="pt-8">
+                  <div>
+                    <h3 class="text-lg leading-6 font-medium text-gray-900" th:utext="#{label.fileupload.notes.title}">Additional Notes</h3>
+                    <p class="mt-1 text-sm text-gray-500" th:utext="#{label.fileupload.notes.description}">Use this section to add any notes
+                      to this submission.</p>
+                  </div>
+
+                  <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+
+
+
+
+
+
+
+
+                    <div class="sm:col-span-6">
+                      <label for="notes" class="block sr-only text-sm font-medium text-gray-700">Enter
+                        notes</label>
+                      <div class="mt-1">
+                        <textarea id="notes" name="about" rows="4" th:placeholder="#{label.fileupload.notes.text}" class="block w-full sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white"></textarea>
+                      </div>
+
+                    </div>
+
+
+
+
+                  </div>
+                </div>
+
+
+
+
+              </div>
+
+              <div class="pt-8">
+                <div class="flex justify-end">
+                  <button type="button" class="flex-shrink-0 mb-4 md:mb-0 inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm hover:shadow-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-gray-600 transition ease-in-out" th:utext="#{button.cancel}">
+                    Cancel
+                  </button>
+                  <button type="submit" class="btn-main flex-shrink-0 mb-4 md:mb-0 ml-3 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm hover:shadow-md text-sm font-medium text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-green-700 transition ease-in-out"><svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4" fill="currentColor" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M384 121.941V128H256V0h6.059c6.365 0 12.47 2.529 16.971 7.029l97.941 97.941A24.005 24.005 0 0 1 384 121.941zM248 160h136v328c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V24C0 10.745 10.745 0 24 0h200v136c0 13.2 10.8 24 24 24zm65.296 109.732l-28.169-28.398c-4.667-4.705-12.265-4.736-16.97-.068L162.12 346.45l-45.98-46.352c-4.667-4.705-12.266-4.736-16.971-.068L70.772 328.2c-4.705 4.667-4.736 12.265-.068 16.97l82.601 83.269c4.667 4.705 12.265 4.736 16.97.068l142.953-141.805c4.705-4.667 4.736-12.265.068-16.97z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                  </svg> <span th:utext="#{button.submitUploadRequest}">Submit request</span></button>
+                </div>
+              </div>
+            </div>
+
+            </form>
+          </div>
+        </div>
+        <!-- END File Upload Section-->
+
+
+      </div>
+      <!-- // END General File Upload Content Container // -->
+
+      <!-- //// END File Upload Section //// -->
+      <div hidden class="">
+        <p hidden th:text="#{label.rfa.contactinfo.file.removefile}" id="removefile"> </p>
+        <p hidden th:text="#{label.rfa.contactinfo.file.cancelfile}" id="cancelfile"> </p>
+        <p hidden th:text="#{label.rfa.contactinfo.file.viewfile}" id="viewfile"> </p>
+        <p hidden th:text="#{label.rfa.contactinfo.file.maliciousfile}" id="maliciousfile"> </p>
+        <p hidden th:text="#{label.rfa.contactinfo.file.uploadcancelledfile}" id="uploadcancelledfile"> </p>
+        <p hidden th:text="#{label.rfa.contactinfo.file.uploadprogress}" id="uploadprogress"> </p>
+      </div>
+    </div>
+    <!-- END Main Content Wrapper -->
+
+
+
+  </main>
+  <!--/// END Main Content of Web Page ///-->
+
+
+
+
+
+
+
+
+
+
+
+  <!--///////////////////////-->
+  <!--/// Footer Template ///-->
+  <!--///////////////////////-->
+
+
+  <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+  <!--///////////////////////-->
+  <!--/ END Footer Template /-->
+  <!--///////////////////////-->
+
+
+
+
+
+
+
+
+
+
+
+  <!-- CUSTOM JAVASCRIPT -->
+  <script>
+        jQuery('#clear-filters-btn').click(function () {
+            jQuery('.table-filter').val('');
+            jQuery('input.global_filter').val('');
+            table.columns().search('').draw();
+            filterGlobal();
+            updateClearAllFiltersButtonVisibility();
+        });
+    </script>
+  </div>
+</body>
+
+</html>

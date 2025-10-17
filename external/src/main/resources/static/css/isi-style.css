@@ -1,0 +1,455 @@
+/*XXXXXXXXXXXXXXX CSS ADDITIONS XXXXXXXXXXXXXX*/
+/*XXXXXXXXXX NOVEMBER 15, 2021 - VM XXXXXXXXXX*/
+
+/* Skip to Main Content */
+
+a.skip-main {
+    left: -999px;
+    position: absolute;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: -999;
+}
+
+a.skip-main:focus,
+a.skip-main:active {
+    color: #fff;
+    background-color: #000;
+    left: auto;
+    top: auto;
+    width: 30%;
+    height: auto;
+    overflow: auto;
+    margin: 10px 35%;
+    padding: 5px;
+    border-radius: 10px;
+    border: 5px solid #ee282a;
+    text-align: center;
+    font-size: 1.2em;
+    z-index: 999;
+}
+
+/*=========== Loading Animation ==========*/
+
+.spinner {
+    margin: auto;
+    width: 70px;
+    text-align: center;
+}
+
+.spinner>div {
+    width: 15px;
+    height: 15px;
+    background-color: #eee;
+    border-radius: 100%;
+    display: inline-block;
+    -webkit-animation: sk-bouncedelay 1.4s infinite ease-in-out both;
+    animation: sk-bouncedelay 1.4s infinite ease-in-out both;
+}
+
+.spinner-table>div {
+    background-color: #b6bbc4!important;
+    width: 12px!important;
+    height: 12px!important;
+}
+
+.spinner .bounce1 {
+    -webkit-animation-delay: -0.32s;
+    animation-delay: -0.32s;
+}
+
+.spinner .bounce2 {
+    -webkit-animation-delay: -0.16s;
+    animation-delay: -0.16s;
+}
+
+@-webkit-keyframes sk-bouncedelay {
+
+    0%,
+    80%,
+    100% {
+        -webkit-transform: scale(0)
+    }
+
+    40% {
+        -webkit-transform: scale(1.0)
+    }
+}
+
+@keyframes sk-bouncedelay {
+
+    0%,
+    80%,
+    100% {
+        -webkit-transform: scale(0);
+        transform: scale(0);
+    }
+
+    40% {
+        -webkit-transform: scale(1.0);
+        transform: scale(1.0);
+    }
+}
+
+/*=========== Datatables Modifications ==========*/
+
+
+#productTypeFilter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+#productTypeFilter label {
+    color: rgba(75, 85, 99);
+    margin-right: 1rem;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+#productTypeFilter select {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter;
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+    width: 100%;
+    padding-left: .5rem;
+    padding-right: .5rem;
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+    margin-top: .25rem;
+    margin-bottom: .25rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    display: block;
+    border-width: 1px;
+    border-radius: .375rem;
+    border-color: rgba(107, 114, 128, 0.8);
+    color: inherit;
+    text-transform: none;
+    background-color: #fff;
+}
+
+#productTypeFilter select:focus {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgba(16, 185, 129, var(--tw-ring-opacity));
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-color: #f3f4f6;
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+table.dataTable thead .sorting {
+    background-image: url(../img/sort_both.svg);
+}
+
+table.dataTable thead .sorting_desc {
+    background-image: url(../img/sort_desc.svg);
+}
+
+table.dataTable thead .sorting_asc {
+    background-image: url(../img/sort_asc.svg);
+}
+
+table.dataTable th.control {
+    width: 1px !important;
+    text-align: center;
+}
+
+table.dataTable thead th {
+    padding: 14px 24px;
+    font-size: .95rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    --tw-text-opacity: 1;
+    color: rgba(17, 24, 39, var(--tw-text-opacity));
+}
+
+table.dataTable tbody td {
+    padding: 14px 24px;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    white-space: normal;
+    --tw-text-opacity: 1;
+    color: rgba(17, 24, 39, var(--tw-text-opacity));
+}
+
+
+#totalShipped-table td {
+    padding: 10px 24px;
+    font-size: 1rem;
+    border-bottom: 1px solid #eef0f3;
+    --tw-text-opacity: 1;
+    color: rgba(17, 24, 39, var(--tw-text-opacity));
+}
+
+table.dataTable thead th,
+table.dataTable thead td {
+    padding: 21px 24px;
+    border-bottom: 2px solid #d1d5db;
+}
+
+table.dataTable.row-border tbody th,
+table.dataTable.row-border tbody td,
+table.dataTable.display tbody th,
+table.dataTable.display tbody td {
+    border-top: 1px solid #e5e7eb;
+}
+
+.dataTables_wrapper .dataTables_info {
+    clear: both;
+    float: left;
+    font-size: .875rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    padding-left: 1.25rem;
+    line-height: 1.25rem;
+}
+
+.dataTables_wrapper .dataTables_length {
+    clear: both;
+    float: left;
+    font-size: .875rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 1.25rem;
+    line-height: 1.25rem;
+}
+
+.dataTables_wrapper .dataTables_paginate {
+    float: right;
+    text-align: right;
+    font-size: .875rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-right: 1.25rem;
+    line-height: 1.25rem;
+}
+
+.dataTables_wrapper select {
+    padding: .5rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    border: 1px solid rgb(209 213 219) !important;
+    border-width: 1px;
+    border-radius: .375rem;
+    margin-right: .5em;
+    margin-left: .4em;
+}
+
+table.dataTable.dtr-column>tbody>tr>td.dtr-control:before,
+table.dataTable.dtr-column>tbody>tr>th.dtr-control:before,
+table.dataTable.dtr-column>tbody>tr>td.control:before,
+table.dataTable.dtr-column>tbody>tr>th.control:before {
+    top: 50%;
+    left: 50%;
+    height: 21px;
+    width: 24px;
+    margin-top: -0.7em;
+    margin-left: -1.1em;
+    display: none;
+    position: absolute;
+    color: white;
+    border: none;
+    border-radius: 3em;
+    box-shadow: none;
+    box-sizing: content-box;
+    text-align: center;
+    text-indent: 0 !important;
+    font-family: "Courier New", Courier, monospace;
+    line-height: 19px;
+    content: "+";
+    font-size: 17px;
+    padding-top: 3px;
+    font-weight: 900;
+    background-color: #059669;
+}
+
+/*
+         .dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+           color: rgba(55,65,81);
+           background: #fff;
+           padding-left: 1rem;
+         padding-right: 1rem;
+         padding-top: .5rem;
+         padding-bottom: .5rem;
+         font-size: .875rem;
+         line-height: 1.25rem;
+         font-weight: 500;
+         align-items: center;
+  
+      }*/
+
+table.dataTable tr td.control button.expand {
+    display: inline-flex;
+}
+
+table.dataTable tr.parent td.control button.expand {
+    display: none;
+}
+
+table.dataTable tr td.control button.collapse {
+    display: none;
+}
+
+table.dataTable tr.parent td.control button.collapse {
+    display: inline-flex;
+}
+
+table.dataTable.no-footer {
+    border-bottom: 1px solid #d1d5db;
+}
+
+#example_filter {
+    display: none;
+
+}
+
+/* DataTable Highlights */
+
+/* Green */
+
+table#productShipped.dataTable tbody tr.green-highlight > .sorting_1 {
+    background-color: #d1fae5;
+    color: #064e3b;
+    font-weight: 600;
+}
+
+table#productShipped.dataTable tbody tr.green-highlight:hover {
+    background-color: #d1fae5;
+}
+
+table#productShipped.dataTable tbody tr.green-highlight {
+    background-color: #ecfdf5;
+}
+
+
+table#productAllocated.dataTable tbody tr.green-highlight > .sorting_1 {
+    background-color: #d1fae5;
+    color: #064e3b;
+    font-weight: 600;
+}
+
+table#productAllocated.dataTable tbody tr.green-highlight:hover {
+    background-color: #d1fae5;
+}
+
+table#productAllocated.dataTable tbody tr.green-highlight {
+    background-color: #ecfdf5;
+}
+
+/* Yellow */
+
+table#productAllocated.dataTable tbody tr.yellow-highlight > .sorting_1 {
+    background-color: #fef3c7;
+    color: #78350f;
+    font-weight: 600;
+}
+
+table#productAllocated.dataTable tbody tr.yellow-highlight:hover {
+    background-color: #fef3c7;
+}
+
+table#productAllocated.dataTable tbody tr.yellow-highlight {
+    background-color: #fffbeb;
+}
+
+/* Blue */
+
+table#productAllocated.dataTable tbody tr.blue-highlight > .sorting_1 {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+table#productAllocated.dataTable tbody tr.blue-highlight:hover {
+    background-color: #dbeafe;
+
+}
+
+table#productAllocated.dataTable tbody tr.blue-highlight {
+    background-color: #eff6ff;
+}
+
+/* Indigo */
+
+table#productAllocated.dataTable tbody tr.indigo-highlight > .sorting_1 {
+    background-color: #e0e7ff;
+    color: #312e81;
+    font-weight: 600;
+}
+
+table#productAllocated.dataTable tbody tr.indigo-highlight:hover {
+    background-color: #e0e7ff;
+}
+
+table#productAllocated.dataTable tbody tr.indigo-highlight {
+    background-color: #eef2ff;
+}
+
+/* Purple */
+
+table#productAllocated.dataTable tbody tr.purple-highlight > .sorting_1 {
+    background-color: #ede9fe;
+    color: #4c1d95;
+    font-weight: 600;
+}
+
+table#productAllocated.dataTable tbody tr.purple-highlight:hover {
+    background-color: #ede9fe;
+}
+
+table#productAllocated.dataTable tbody tr.purple-highlight {
+    background-color: #f5f3ff;
+}
+
+/* Red */
+
+table#productAllocated.dataTable tbody tr.red-highlight > .sorting_1 {
+    background-color: #fee2e2;
+    color: #7f1d1d;
+    font-weight: 600;
+}
+
+table#productAllocated.dataTable tbody tr.red-highlight:hover {
+    background-color: #fee2e2;
+}
+
+table#productAllocated.dataTable tbody tr.red-highlight {
+    background-color: #fef2f2;
+}
+
+table#stopShipmentsTable.dataTable tbody tr.red-highlight > .sorting_1 {
+    background-color: #fee2e2;
+    color: #7f1d1d;
+    font-weight: 600;
+}
+
+table#stopShipmentsTable.dataTable tbody tr.red-highlight:hover {
+    background-color: #fee2e2;
+}
+
+table#stopShipmentsTable.dataTable tbody tr.red-highlight {
+    background-color: #fef2f2;
+}
+
+table#attachmentTable.dataTable thead th,
+table#attachmentTable.dataTable tbody td {
+    padding: 8px 12px;
+}
+
+table#eventFolderTable.dataTable {
+    border-collapse: collapse;
+}
+
+table#eventFolderTable.dataTable thead th,
+table#eventFolderTable.dataTable tbody td {
+    padding: 8px 12px;
+}

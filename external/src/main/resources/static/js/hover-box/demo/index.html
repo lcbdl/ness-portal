@@ -1,0 +1,184 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../../../css/hover-box.css">
+    <link href="./output.css" rel="stylesheet" />
+  </head>
+  <body>
+    <h1>This is a regular html page</h1>
+
+    <div class="absolute left-[200px] w-[200px] h-[200px] border border-black bg-green-300">
+      <hover-box width="340" borderColor="green">
+        <button
+          slot="hover-trigger"
+          class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800"
+        >
+          Test 1
+        </button>
+  
+        <div slot="hover-content">
+          <div class="bg-gray-100">
+            <div
+              class="px-2 py-1 font-bold text-l bg-[#296eb3] text-white ring-2"
+            >
+              First Event
+            </div>
+            <div class="px-2 pt-1 font-bold">July 25, 2024 10:00 - 13:00</div>
+            <div class="px-2">
+              <span class="font-bold">Location: </span>Microsoft Teams
+            </div>
+            <div class="px-2 pb-1">
+              <span class="font-bold">Organizer: </span>Spencer Van Buskirk
+            </div>
+            <div class="px-2 py-1">
+              <div class="font-bold">Event Description</div>
+              <div class="text-wrap">
+                Generic description of event to talk about topics relating to
+                PHAC. Lorem ipsum dolor sit amet, consectetur psum dolor sit amet,
+                consectetur.
+              </div>
+            </div>
+          </div>
+        </div>
+      </hover-box>
+    </div>
+
+    <div class="flex flex-row-reverse">
+      <div>
+        <hover-box width="340">
+          <button
+            slot="hover-trigger"
+            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800"
+          >
+            Test 2
+          </button>
+          <div slot="hover-content">
+            <div class="bg-gray-100">
+              <div class="px-2 py-1 font-bold text-l bg-[#296eb3] text-white">
+                First Event
+              </div>
+              <div class="px-2 pt-1 font-bold">July 25, 2024 10:00 - 13:00</div>
+              <div class="px-2">
+                <span class="font-bold">Location: </span>Microsoft Teams
+              </div>
+              <div class="px-2 pb-1">
+                <span class="font-bold">Organizer: </span>Spencer Van Buskirk
+              </div>
+              <div class="px-2 py-1">
+                <div class="font-bold">Event Description</div>
+                <div class="text-wrap">
+                  Generic description of event to talk about topics relating to
+                  PHAC. Lorem ipsum dolor sit amet, consectetur psum dolor sit
+                  amet, consectetur.
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="px-2 py-1 font-bold text-l bg-[#296eb3] text-white">
+                Second Event
+              </div>
+              <div class="px-2 pt-1 font-bold">July 25, 2024 10:00 - 13:00</div>
+              <div class="px-2">
+                <span class="font-bold">Location: </span>Microsoft Teams
+              </div>
+              <div class="px-2 pb-1">
+                <span class="font-bold">Organizer: </span>Spencer Van Buskirk
+              </div>
+              <div class="px-2 py-1">
+                <div class="font-bold">Event Description</div>
+                <div class="text-wrap">
+                  Generic description of event to talk about topics relating to
+                  PHAC
+                </div>
+              </div>
+            </div>
+          </div>
+        </hover-box>
+      </div>
+    </div>
+    <div>
+      <botton class="bg-green-400 px-4 py-3 rounded-2xl m-2">OK</botton>
+    </div>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis dignissim
+      libero ac rutrum ultricies. Aliquam fermentum vestibulum lacus et
+      interdum. Donec luctus libero vitae lacinia sagittis. Sed sit amet
+      elementum nisi. Etiam mauris velit, imperdiet nec ex a, ullamcorper
+      lobortis dui. Donec ut est augue. Class aptent taciti sociosqu ad litora
+      torquent per conubia nostra, per inceptos himenaeos. Curabitur suscipit
+      ipsum quis est commodo congue. Sed fermentum ligula leo, eu iaculis dui
+      tristique in. Aenean id felis et ligula semper faucibus. Curabitur at
+      lacinia quam, id porta enim.
+    </p>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis dignissim
+      libero ac rutrum ultricies. Aliquam fermentum vestibulum lacus et
+      interdum. Donec luctus libero vitae lacinia sagittis. Sed sit amet
+      elementum nisi. Etiam mauris velit, imperdiet nec ex a, ullamcorper
+      lobortis dui. Donec ut est augue. Class aptent taciti sociosqu ad litora
+      torquent per conubia nostra, per inceptos himenaeos. Curabitur suscipit
+      ipsum quis est commodo congue. Sed fermentum ligula leo, eu iaculis dui
+      tristique in. Aenean id felis et ligula semper faucibus. Curabitur at
+      lacinia quam, id porta enim.
+    </p>
+    <hover-box>
+      <span slot="hover-trigger"> --- Hover me --- </span>
+      <div slot="hover-content">
+        <h2>--- Hover me ---</h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis
+          dignissim libero ac rutrum ultricies. Aliquam fermentum vestibulum
+          lacus et interdum. Donec luctus libero vitae lacinia sagittis. Sed sit
+          amet elementum nisi. Etiam mauris velit, imperdiet nec ex a,
+          ullamcorper lobortis dui. Donec ut est augue. Class aptent taciti
+          sociosqu ad litora torquent per conubia nostra, per inceptos
+          himenaeos. Curabitur suscipit ipsum quis est commodo congue. Sed
+          fermentum ligula leo, eu iaculis dui tristique in. Aenean id felis et
+          ligula semper faucibus. Curabitur at lacinia quam, id porta enim.
+        </p>
+      </div>
+    </hover-box>
+    <p class="text-slate-700">
+      Paragraph 2 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis
+      dignissim libero ac rutrum ultricies. Aliquam fermentum vestibulum lacus
+      et interdum. Donec luctus libero vitae lacinia sagittis. Sed sit amet
+      elementum nisi. Etiam mauris velit, imperdiet nec ex a, ullamcorper
+      lobortis dui. Donec ut est augue. Class aptent taciti sociosqu ad litora
+      torquent per conubia nostra, per inceptos himenaeos. Curabitur suscipit
+      ipsum quis est commodo congue. Sed fermentum ligula leo, eu iaculis dui
+      tristique in. Aenean id felis et ligula semper faucibus. Curabitur at
+      lacinia quam, id porta enim.
+    </p>
+    <div class="flex flex-row">
+      <div>
+        <hover-box>
+          <button
+            slot="hover-trigger"
+            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800"
+          >
+            Test 3
+          </button>
+
+          <div slot="hover-content">
+            <h2>Content should show when hover for test3</h2>
+            <p class="text-xs">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis
+              dignissim libero ac rutrum ultricies. Aliquam fermentum vestibulum
+              lacus et interdum. Donec luctus libero vitae lacinia sagittis. Sed
+              sit amet elementum nisi. Etiam mauris velit, imperdiet nec ex a,
+              ullamcorper lobortis dui. Donec ut est augue. Class aptent taciti
+              sociosqu ad litora torquent per conubia nostra, per inceptos
+              himenaeos. Curabitur suscipit ipsum quis est commodo congue. Sed
+              fermentum ligula leo, eu iaculis dui tristique in. Aenean id felis
+              et ligula semper faucibus. Curabitur at lacinia quam, id porta
+              enim.
+            </p>
+          </div>
+        </hover-box>
+      </div>
+    </div>
+    <script src="../hover-box.js"></script>
+  </body>
+</html>

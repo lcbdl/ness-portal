@@ -1,0 +1,14 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+    <section th:fragment="rfaSection" id="tableFilterSection" class="flex items-center justify-between mt-8 mb-3 md:mt-20">
+        <span aria-live="polite" id="any_asset_selected" th:attr="data-any_asset_selected=${anyAssetSelected}"></span>
+        <span aria-live="polite" id="any_filter_selected" th:attr="data-any_filter_selected=${anyFilterSelected}"></span>
+        <span aria-live="polite" id="label_js_all" th:attr="data-label_js_all=#{label.js.all}"></span>
+        <span aria-live="polite" id="to_search_in" th:attr="data-to_search_in=0"></span>
+    </section>
+      
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+
+	<!-- Filter Title & Clear Filters Section -->
+    <section th:fragment="section" id="tableFilterSection" class="flex items-center justify-between mt-8 mb-3 md:mt-20">
+        <!-- Filter Title -->
+         <div class="flex flex-col">
+           <h2 id="table-filter-title" class="-mb-1 text-xl font-medium leading-7 text-gray-100 sm:text-xl sm:truncate" th:utext="#{label.tablefilter}">label.tablefilter
+           </h2>
+           <p id="table-filter-desc" class="mt-1 text-sm text-gray-400" th:utext="#{label.tablefilter.instruction}">label.tablefilter.instruction</p>
+         </div>
+        <!-- END Filter Title -->
+        <span aria-live="polite" id="any_filter_selected" th:attr="data-any_filter_selected=${anyFilterSelected}"></span>
+        <span aria-live="polite" id="label_js_all" th:attr="data-label_js_all=#{label.js.all}"></span>
+        <span aria-live="polite" id="to_search_in" th:attr="data-to_search_in=0"></span>
+    </section><!-- END Filter Title & Clear Filters Header Section -->
+    <!-- Table Filter Container -->           
+     <div role="group" aria-labelledby="table-filter-title table-filter-desc" th:fragment="category" id="categoryTableFilter" class="col-span-6 md:col-span-3 rounded-md">
+       <div class="flex-1 flex items-center justify-between border-none rounded-md truncate">
+           <div class="flex-1 px-2 py-1 sm:p-3 truncate">
+               <label for="category-filter" class="text-sm font-bold text-gray-100" th:utext="#{label.filter.category}">label.filter.category</label> 
+               <select
+                   class="table-filter text-sm mt-1 sm:mt-3 px-2 py-2 block w-full bg-gray-50 border border-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-green-500 transition ease-in-out"
+                   id="category-filter"
+                   name="category_filter"
+                   aria-describedby="table-filter-desc"
+                   onchange="initPageNo();">
+                   <option value='' th:utext="#{label.js.all}">All</option>
+                   <option th:each="s : ${filters?.productCategories}" th:value="${s}" th:utext="${s}">type</option>
+               </select>
+               <span aria-live="polite" id="category_selected" th:attr="data-category_selected=${category}"></span>
+           </div>
+       </div>
+    </div>
+    
+     <div th:fragment="rfaCategory" id="categoryTableFilter">
+           <div>
+               <label for="productCategoryId-filter" class="block text-sm font-medium text-gray-700" th:utext="#{label.filter.category}"><span class="text-red-600">*</span>label.filter.category <span class="text-red-600">(required)</span></label>
+               <select
+                   class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                   id="productCategoryId-filter"
+                   name="category_filter"
+                   aria-describedby="table-filter-desc"
+                   onchange="changeProductCategory(this.value);">
+                   <option value='' th:utext="#{label.js.all}">All</option>
+                   <option th:each="pt : ${productCategory?.entrySet()}" th:value="${pt?.key}" th:utext="${pt?.value}">type</option>
+               </select>
+               <span aria-live="polite" id="productCategoryId_selected" th:attr="data-productCategoryId_selected=${category}"></span>
+           </div>
+    </div>    
+   
+   <div th:fragment="size" id="sizeTableFilter" class="col-span-6 md:col-span-3 rounded-md">
+       <div class="flex-1 flex items-center justify-between rounded-md truncate">
+           <div class="flex-1 px-2 py-1 sm:p-3 truncate">
+               <label for="size-filter" class="text-sm font-bold text-gray-100" th:utext="#{label.filter.size}">label.filter.size</label> <select
+                   class="table-filter text-sm mt-1 sm:mt-3 px-2 py-2 block w-full bg-gray-50 border border-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-green-500 transition ease-in-out"
+                   id="size-filter"
+                   name="size_filter"
+                   aria-describedby="table-filter-desc"
+                   onchange="initPageNo();">
+                   <option value='' th:utext="#{label.js.all}">All</option>
+                   <option th:each="s : ${filters?.sizes}" th:value="${s}" th:utext="${s}">type</option>
+               </select>
+               <span aria-live="polite" id="size_selected" th:attr="data-size_selected=${size}"></span>
+           </div>
+       </div>
+   </div>
+
+  <div th:fragment="supplier" id="supplierTableFilter" class="col-span-6 md:col-span-3">
+    <div class="flex-1 flex items-center justify-between border-none rounded-md truncate">
+      <div class="flex-1 px-2 py-1 sm:p-3 truncate">
+        <label for="supplier-filter" class="text-sm font-bold text-gray-100" th:utext="#{label.filter.supplier}">label.filter.supplier</label>
+        <select
+          class="table-filter text-sm mt-1 sm:mt-3 px-2 py-2 block w-full bg-gray-50 border border-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-green-500 transition ease-in-out"
+          id="supplier-filter"
+          name="supplier_filter"
+          aria-describedby="table-filter-desc"
+          onchange="initPageNo();">
+          <option value='' th:utext="#{label.js.all}">All</option>
+          <option th:each="s : ${filters?.suppliers}" th:value="${s}" th:utext="${s}">type</option>
+        </select>
+        <span aria-live="polite" id="supplier_selected" th:attr="data-supplier_selected=${supplier}"></span>
+      </div>
+    </div>
+  </div>
+
+   <div th:fragment="rfaManufacturer" id="supplierTableFilterDropdown" hidden>
+     <div>
+       <label for="manufacturerId-filter-dropdown" class="block text-sm font-medium text-gray-700" th:utext="#{label.filter.manufacturer}"><span class="text-red-600">*</span>label.filter.manufacturer<span class="text-red-600">(required)</span></label>
+       <select multiple="multiple"
+         class="js-rfa-multiple mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+         id="manufacturerId-filter-dropdown"
+         name="manufacturerId_filter_dropdown"
+         aria-describedby="table-filter-desc"
+         onchange="changeManufacturerSelect2Dropdown(this);">
+         <option value='' th:utext="#{label.js.all}">All</option>
+         <option th:each="pm : ${productManufacturer?.entrySet()}" th:value="${pm?.key}" th:utext="${pm?.value}">manufacturer</option>
+       </select>
+       <span aria-live="polite" id="manufacturerId_selected" th:attr="data-manufacturerId_selected=''"></span>
+     </div>
+  </div>
+  
+    <div th:fragment="productType" id="productTypeTableFilter" class="col-span-6 md:col-span-3 rounded-md">
+     <div class="flex-1 flex items-center justify-between border-none rounded-md truncate">
+       <div class="flex-1 px-2 py-1 sm:p-3 truncate">
+         <label for="productType-filter" class="text-sm font-bold text-gray-100" th:utext="#{label.filter.producttype}">label.filter.producttype</label> 
+         <select
+           class="table-filter text-sm mt-1 sm:mt-3 block w-full bg-gray-50 transition ease-in-out border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white"
+           id="productType-filter"
+           name="productType_filter"
+           aria-describedby="table-filter-desc"
+           onchange="initPageNo();">
+           <option value='' th:utext="#{label.js.all}">All</option>
+           <option th:each="s : ${filters?.productTypes}" th:value="${s}" th:utext="${s}">type</option>
+         </select>
+         <span aria-live="polite" id="productType_selected" th:attr="data-productType_selected=${productType}"></span>
+       </div>
+     </div>
+    </div>
+    
+    <div th:fragment="rfaProductType" id="productTypeTableFilter">
+       <div>
+         <label for="productTypeId-filter" class="block text-sm font-medium text-gray-700" th:utext="#{label.filter.producttype}"><span class="text-red-600">*</span>label.filter.producttype<span class="text-red-600">(required)</span></label>
+           <select
+               class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+               id="productTypeId-filter"
+               name="productType_filter"
+               aria-describedby="table-filter-desc"
+               onchange="changeProductType(this.value);">
+             <option value='' th:utext="#{label.js.all}">All</option>
+             <option th:each="pt : ${productType?.entrySet()}" th:value="${pt?.key}" th:utext="${pt?.value}">type</option>
+           </select>
+         <span aria-live="polite" id="productTypeId_selected" th:attr="data-productTypeId_selected=''"></span>
+       </div>
+    </div>
+
+	<div th:fragment="quality" id="qualityTableFilter" class="col-span-6 md:col-span-3 rounded-md">
+      <div class="flex-1 flex items-center justify-between rounded-md truncate">
+        <div class="flex-1 px-2 py-1 sm:p-3 truncate">
+          <label for="quality-filter" class="text-sm font-bold text-gray-100" th:utext="#{label.filter.quality}">label.filter.quality</label> <select
+            class="table-filter text-sm mt-1 sm:mt-3 px-2 py-2 block w-full bg-gray-50 border border-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-green-500 transition ease-in-out"
+            id="quality-filter"
+            name="quality_filter"
+            aria-describedby="table-filter-desc"
+            onchange="initPageNo();">
+            <option value='' th:utext="#{label.js.all}">All</option>
+            <option th:each="s : ${filters?.qualities}" th:value="${s}" th:utext="${s}">type</option>
+          </select>
+          <span aria-live="polite" id="quality_selected" th:attr="data-quality_selected=${quality}"></span>
+        </div>
+      </div>
+    </div>
+            
+  <div th:fragment="model" id="modelTableFilter" class="col-span-6 md:col-span-3 rounded-md">
+      <div class="flex-1 flex items-center justify-between border-none rounded-md truncate">
+          <div class="flex-1 px-2 py-1 sm:p-3 truncate">
+              <label for="model-filter" class="text-sm font-bold text-gray-100" th:utext="#{label.datatable.model}">label.datatable.model</label> <select
+                  class="table-filter text-sm mt-1 sm:mt-3 px-2 py-2 block w-full bg-gray-50 border border-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-green-500 transition ease-in-out"
+                  id="model-filter"
+                  name="model_filter"
+                  aria-describedby="table-filter-desc"
+                  onchange="initPageNo();">
+                  <option value='' th:utext="#{label.js.all}">All</option>
+            	  <option th:each="s : ${filters?.models}" th:value="${s}" th:utext="${s}">type</option>
+              </select>
+          </div>
+      </div>
+  </div>
+  
+  <div th:fragment="rfaModel" id="modelTableFilter">
+       <div>
+         <label for="productModelId-filter" class="block text-sm font-medium text-gray-700" th:utext="#{label.filter.modelNumber}"><span class="text-red-600">*</span>label.filter.modelNumber<span class="text-red-600">(required)</span></label>
+           <select
+               class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+               id="productModelId-filter"
+               name="model_filter"
+               aria-describedby="table-filter-desc"
+               onchange="changeModel(this.value);">
+             <option value='' th:utext="#{label.js.all}">All</option>
+             <option th:each="m : ${modelNumber?.entrySet()}" th:value="${m?.key}" th:utext="${m?.value}">type</option>
+           </select>
+         <span aria-live="polite" id="productModelId_selected" th:attr="data-productModelId_selected=''"></span>
+       </div>
+  </div>
+  
+  <div th:fragment="rfaModelNumber" id="modelNumberTableFilter">
+       <div>
+         <label for="modelNumberSearch" class="text-md leading-7 font-medium text-gray-900" th:utext="#{label.rfa.requestform.searchby_model}">label.filter.modelNumber</label>
+           <select 
+               class="modelNumberSearch mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+               id="modelNumberSearch"
+               name="modelNumberSearch_select2"
+               aria-describedby="table-filter-desc"
+           >
+             <option value=""></option>
+             <option th:each="m : ${modelNumber?.entrySet()}" th:value="${m?.value}" th:utext="${m?.value}">type</option>
+           </select>
+       </div>
+  </div>
+  
+  <div th:fragment="status(labelStatus)" id="statusTableFilter" class="col-span-6 md:col-span-3 rounded-md">
+      <div class="flex-1 flex items-center justify-between rounded-md truncate">
+          <div class="flex-1 px-2 py-1 sm:p-3 truncate">
+              <label for="status-filter" class="text-sm font-bold text-gray-100" th:utext="${labelStatus}">label.filter.status</label> <select
+                  class="table-filter text-sm mt-1 sm:mt-3 px-2 py-2 block w-full bg-gray-50 border border-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-green-500 transition ease-in-out"
+                  id="status-filter"
+                  name="status_filter"
+                  aria-describedby="table-filter-desc"
+                  onchange="initPageNo();">
+                  <option value='' th:utext="#{label.js.all}">All</option>
+            	  <option th:each="s : ${filters?.statuses}" th:value="${s}" th:utext="${s}">type</option>
+              </select>
+          </div>
+      </div>
+  </div>
+  
+  <div th:fragment="rfaAttribute" id="attributeTableFilter">
+       <div>
+         <label for="productAttributeId-filter" class="block text-sm font-medium text-gray-700" th:utext="#{label.filter.attribute}"><span class="text-red-600">*</span>label.filter.attribute<span class="text-red-600">(required)</span></label>
+           <select
+               class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+               id="productAttributeId-filter"
+               name="attribute_filter"
+               aria-describedby="table-filter-desc"
+               onchange="changeAttribute(this.value);">
+             <option value='' th:utext="#{label.js.all}">All</option>
+             <option th:each="m : ${attribute?.entrySet()}" th:value="${m?.key}" th:utext="${m?.value}">type</option>
+           </select>
+         <span aria-live="polite" id="productAttributeId_selected" th:attr="data-productAttributeId_selected=''"></span>
+       </div>
+  </div>
+  
+
+   <div class="pt-8" th:fragment="rfaSize" id="sizeTableFilter"> 
+     <h4 class="text-md leading-7 font-medium text-gray-900" th:utext="#{label.filter.size}">Size(s)</h4>
+     <hr>
+     <div id ="pg3Sizes" class="grid grid-cols-5 gap-2 mt-4 text-sm font-medium text-gray-600">
+       <div class="table-filter">
+         <label class="productSizeId"><input type="checkbox" id="pg3SizeNA" value="na" name="pg3Size" class="align-middle relative" disabled> N/A</label>
+       </div>
+     </div>
+     <span aria-live="polite" id="productSizeId" th:attr="data-productSizeId=''"></span>
+   </div>
+
+   <div class="pt-8" th:fragment="rfaQuality" id="qualityTableFilter">
+     <h4 class="text-md leading-7 font-medium text-gray-900" th:utext="#{label.filter.quality}">Quality</h4>
+     <hr>
+     <div id="pg3Qualities" class="grid grid-cols-5 gap-2 mt-4 text-sm font-medium text-gray-600">
+       <div>
+         <div class="table-filter">
+           <label class="productQualityId"><input type="checkbox" id="pg3QualityNA" value="na" name="pg3Quality" class="align-middle relative" disabled> N/A</label>
+         </div>
+       </div>
+     </div>
+     <span aria-live="polite" id="productQualityId" th:attr="data-productQualityId=''"></span>
+   </div>
+
+   <div class="pt-8" th:fragment="rfaSupplier" id="supplierTableFilter">
+     <h4 class="text-md leading-7 font-medium text-gray-900" th:utext="#{label.filter.manufacturer}">Manufacturer(s)</h4>
+     <hr>
+     <div id="pg3Manufacturers" class="grid grid-cols-2 gap-2 mt-4 text-sm font-medium text-gray-600">
+       <div>
+         <div class="table-filter">
+           <label class="manufacturerId"><input type="checkbox" id="pg3ManufacturerNA" value="na" name="pg3Manufacturer" class="align-middle relative" disabled> N/A</label>
+         </div>
+       </div>
+     </div>
+     <span aria-live="polite" id="manufacturerId" th:attr="data-manufacturerId=''"></span>
+   </div>  
+      
+</body>
+</html>

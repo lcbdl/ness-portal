@@ -1,0 +1,30 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+	<th:block th:fragment="menu">
+		<li class="lk-item active"><a tabindex="0" aria-haspopup="true"
+			th:utext="#{label.menu.dashboard}">Control Tower dashboard 
+		</a>
+			<ul class="dropdown" aria-label="submenu">
+				<li><a th:href="@{#{DASHBOARD_FUTURE_EXPECTED_SHIPMENTS_URL_MAPPING}}"
+					th:utext="#{label.menu.dashboard.futureExpectedShipments}">
+						future expected shipment table</a></li>
+				<li><a th:href="@{#{DASHBOARD_PRODUCTS_SHIPPED_URL_MAPPING}}"
+					th:utext="#{label.menu.dashboard.productShipped}"> products
+						shipped table</a></li>
+				<li><a th:href="@{/total-shipped}"
+					th:utext="#{label.menu.dashboard.totalShipped}"> total shipped
+						table</a></li>
+				<li><a th:href="@{#{DASHBOARD_CURRENT_ALLOCATIONS_URL_MAPPING}}"
+					th:utext="#{label.menu.dashboard.currentAllocations}"> current
+						allocations table</a></li>
+				<li><a th:href="@{#{DASHBOARD_STOP_SHIPMENTS_URL_MAPPING}}"
+					th:utext="#{label.menu.dashboard.stopShipments}"> stop
+						shipments table</a></li>
+			</ul></li>
+	</th:block>
+
+</body>
+</html>

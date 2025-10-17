@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{sdpLayouts/portalLayout}"
+>
+  <body>
+    <svg th:replace="/includes/dashboard/rfaTabs :: svgs"></svg>
+    <div layout:fragment="content">
+      <a class="skip-main" href="#bypass" th:utext="#{label.bypass}"
+        >label.bypass</a
+      >
+      <!--/// Page Header Section ///-->
+      <div
+        class="bg-gray-800 pb-40 md:pb-32"
+        style="
+          background: #1c2534;
+          background-image: url(img/ness_rays.svg);
+          background-image: url(img/ness_rays.svg),
+            radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827);
+          background-size: cover;
+        "
+      >
+        <!--///////////////////////-->
+        <!--/// Header Template ///-->
+        <!--///////////////////////-->
+
+        <div th:insert="/menu/template_header :: template_header"></div>
+
+        <!--///////////////////////-->
+        <!--/ END Header Template /-->
+        <!--///////////////////////-->
+
+        <!--/// Page Header Section ///-->
+        <header class="pt-14 pb-8" id="bypass">
+          <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+            <div class="mb-2 md:flex md:items-center md:justify-between">
+              <!--// Left Side //-->
+              <div class="flex-1 min-w-0">
+                <!-- Header Text -->
+                <h1
+                  class="mb-2 text-3xl font-medium leading-7 text-white sm:text-4xl"
+                  th:text="#{label.rfa.title}"
+                >
+                  RFA POC
+                </h1>
+                <!-- END Header Text -->
+                <!-- Breadcrumbs -->
+                <nav aria-label="Breadcrumb" class="ml-0.5 sm:flex">
+                  <ol class="flex items-center space-x-2">
+                    <!-- Hyperlinked Line Item -->
+                    <li>
+                      <div class="flex items-center">
+                        <a
+                          class="text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                          th:href="@{/total-shipped}"
+                          th:utext="#{label.nav.home}"
+                          >label.nav.home</a
+                        >
+                      </div>
+                    </li>
+                    <!-- END Hyperlinked Line Item -->
+                    <!-- Hyperlinked Line Item (Current Page) -->
+                    <li>
+                      <div class="flex items-center">
+                        <svg
+                          aria-hidden="true"
+                          class="flex-shrink-0 h-5 w-5 text-gray-500"
+                          fill="currentColor"
+                          viewbox="0 0 20 20"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            clip-rule="evenodd"
+                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                            fill-rule="evenodd"
+                          ></path>
+                        </svg>
+                        <a
+                          class="ml-2 text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                          href="#"
+                          th:text="#{label.rfa.title}"
+                          >RFA POC</a
+                        >
+                      </div>
+                    </li>
+                    <!-- END Hyperlinked Line Item (Current Page) -->
+                  </ol>
+                </nav>
+                <!-- END Breadcrumbs -->
+              </div>
+              <!--// END Left Side //-->
+              <!--// Right Side //-->
+              <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+                <div class="flex flex-col">
+                  <!--/////////////////////////////////-->
+                  <!--/// User Logout Menu Template ///-->
+                  <!--/////////////////////////////////-->
+
+                  <div
+                    th:insert="/menu/template_userlogout :: template_userlogout"
+                  ></div>
+
+                  <!--/////////////////////////////////-->
+                  <!--/ END User Logout Menu Template /-->
+                  <!--/////////////////////////////////-->
+                </div>
+              </div>
+              <!--// END Right Side //-->
+            </div>
+          </div>
+        </header>
+      </div>
+      <!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+      <!--/// END Page Header Section ///-->
+      <!--/// Main Content of Web Page ///-->
+      <main class="-mt-32">
+        asdfasdfsf
+
+        <!-- Main Content Wrapper  -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <!-- //// File Upload Section //// -->
+
+          <!-- // General File Upload Content Container // -->
+          <div
+            id="rfaMainContainer"
+            class="bg-white rounded-lg overflow-hidden shadow-lg"
+          >
+            <!-- Header -->
+            <div class="px-4 py-5 sm:px-6 bg-gray-100 border-b border-gray-200">
+              <div class="flex">
+                <nav role="navigation" class="main-navigation">
+                  <ul>
+                    <li class="tab-1 active">
+                      <a
+                        class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out"
+                        href="#authorization"
+                      >
+                        <span th:text="#{label.rfa.authorization}"
+                          >Authorization</span
+                        >
+                        <svg viewBox="0 0 122 40">
+                          <use xlink:href="#tab-shape"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="tab-2">
+                      <a
+                        class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out"
+                        href="#contactinformation"
+                      >
+                        <span th:text="#{label.rfa.contactinfo}"
+                          >Contact Information</span
+                        >
+                        <svg viewBox="0 0 122 40">
+                          <use xlink:href="#tab-shape"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="tab-3">
+                      <a
+                        class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out"
+                        href="#requestForm"
+                      >
+                        <span th:text="#{label.rfa.requestform}"
+                          >Request Form</span
+                        >
+                        <svg viewBox="0 0 122 40">
+                          <use xlink:href="#tab-shape"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="tab-4">
+                      <a
+                        class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out"
+                        href="#review"
+                      >
+                        <span th:text="#{label.rfa.review}">Review</span>
+                        <svg viewBox="0 0 122 40">
+                          <use xlink:href="#tab-shape"></use>
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+            <!-- END Header -->
+
+            <div class="main-content">
+              <section
+                id="authorization"
+                class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8 show"
+              >
+                <div class="">
+                  <form class="space-y-8 divide-y divide-gray-200">
+                    <div class="space-y-8">
+                      <div>
+                        <h3
+                          class="text-lg leading-6 font-medium text-gray-900"
+                          th:text="#{label.rfa.authorization}"
+                        >
+                          Authorization
+                        </h3>
+                        <p
+                          class="mt-1 text-sm font-medium text-gray-600"
+                          th:utext="${userPhoneNumber == null} ? #{label.rfa.authorization.message1_2(${userName}, ${ptOgd}, ${userEmail})} : #{label.rfa.authorization.message1_1(${userName}, ${ptOgd}, ${userEmail}, ${userPhoneNumber})}"
+                        >
+                          label.rfa.authorization.message1_1
+                        </p>
+                      </div>
+                      <div>
+                        <p
+                          class="mt-1 text-sm font-medium text-gray-600"
+                          th:utext="#{label.rfa.authorization.message2(${ptOgd})}"
+                        >
+                          I have the authority to submit this request on behalf
+                          of [PT/OGD]
+                        </p>
+                        <div class="mt-1 text-sm font-medium text-gray-600">
+                          <input
+                            type="radio"
+                            id="yes"
+                            value="yes"
+                            name="authorize"
+                            onclick="handleAuthRadioClick(this);"
+                          />
+                          <label
+                            for="yes"
+                            class="py-2 pr-3"
+                            th:text="#{label.yes}"
+                            >Yes</label
+                          >
+                          <input
+                            type="radio"
+                            id="no"
+                            value="no"
+                            name="authorize"
+                            onclick="handleAuthRadioClick(this);"
+                          />
+                          <label for="no" class="py-2" th:text="#{label.no}"
+                            >No</label
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pt-8">
+                      <div class="flex justify-end">
+                        <button
+                          id="pg3AuthNext"
+                          type="button"
+                          disabled
+                          onClick="nextAuthorization();"
+                          class="btn-main bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                          th:text="#{label.next}"
+                        >
+                          Next
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </section>
+
+              <div id="pg3ContactInfoErrorMsg" class="pb-3" hidden>
+                <div
+                  class="bg-yellow-300 p-4"
+                  th:text="#{label.rfa.contactinfo.message1}"
+                >
+                  Please fill out all of the required fields.
+                </div>
+              </div>
+
+              <div id="pg3ContactInfoVirusMsg" class="pb-3" hidden>
+                <div
+                  class="bg-yellow-300 p-4"
+                  th:text="#{label.rfa.contactinfo.message4}"
+                >
+                  Virus Found in uploaded files. Please re-select files for
+                  upload.
+                </div>
+              </div>
+
+              <section
+                id="contactinformation"
+                class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8 hide"
+              >
+                <div id="pg3ContactInfoErrorMsg" class="pb-3" hidden>
+                  <h2 class="text-lg font-medium text-gray-900">
+                    The form could not be submitted because the following errors
+                    were found
+                  </h2>
+                  <ul
+                    id="error-list"
+                    class="list-disc list-inside text-red-700 font-light"
+                  ></ul>
+                </div>
+                <div class="">
+                  <form class="space-y-8 divide-y divide-gray-200">
+                    <div class="space-y-8">
+                      <div>
+                        <h3
+                          class="text-lg leading-6 font-medium text-gray-900"
+                          th:text="#{label.rfa.contactinfo.prescreening}"
+                        >
+                          Pre-Screening Questions
+                        </h3>
+                        <p
+                          class="mt-1 text-sm text-red-600"
+                          th:text="#{label.rfa.contactinfo.required}"
+                        >
+                          * Required Field
+                        </p>
+                      </div>
+
+                      <div class="grid grid-cols-10 gap-6">
+                        <div class="col-span-6 sm:col-span-8">
+                          <label
+                            for="pre-questions-yes"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.message2}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-2">
+                          <div
+                            class="mt-1 text-sm font-medium text-gray-600 pr-5 text-right"
+                          >
+                            <div data-name="pg3AuthQ1Border" class="radio-main">
+                              <input
+                                type="radio"
+                                onclick="onAuthQuestionRadioClick(this);"
+                                id="pre-questions-yes"
+                                value="yes"
+                                name="pre-questions"
+                              />
+                            </div>
+                            <label
+                              for="yes"
+                              class="py-2 pr-3"
+                              th:text="#{label.yes}"
+                              >Yes</label
+                            >
+                            <div data-name="pg3AuthQ1Border" class="radio-main">
+                              <input
+                                type="radio"
+                                onclick="onAuthQuestionRadioClick(this);"
+                                id="pre-questions-no"
+                                value="no"
+                                name="pre-questions"
+                              />
+                            </div>
+                            <label for="no" class="py-2" th:text="#{label.no}"
+                              >No</label
+                            >
+                          </div>
+                          <label
+                            for="pre-questions-yes"
+                            id="pre-questions-yes-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please choose an option</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-8">
+                          <label
+                            for="requested-date"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.message3}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-2">
+                          <input
+                            type="date"
+                            name="requested-date"
+                            id="requested-date"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="requested-date"
+                            id="requested-date-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid date</label
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="space-y-8">
+                      <div class="pt-8">
+                        <h3
+                          class="text-lg leading-6 font-medium text-gray-900"
+                          th:text="#{label.rfa.contactinfo}"
+                        >
+                          Contact information
+                        </h3>
+                        <h3
+                          class="text-md font-medium text-gray-700 pt-6"
+                          th:text="#{label.rfa.contactinfo.request}"
+                        >
+                          Official Request for Assistance
+                        </h3>
+                      </div>
+
+                      <div class="grid grid-cols-10 gap-7">
+                        <div class="col-span-6 sm:col-span-8">
+                          <label
+                            for="live-date"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.request.date}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-2">
+                          <input
+                            type="date"
+                            name="live-date"
+                            id="live-date"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="live-date"
+                            id="live-date-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid date</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="provincial-authority"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.request.authority}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <select
+                            id="provincial-authority"
+                            name="provincial-authorities[]"
+                            multiple="multiple"
+                            onchange="provincialAuthorityFieldOnChange(this);"
+                            class="js-rfa-multiple mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          >
+                            <option>Alberta</option>
+                            <option>British Columbia</option>
+                            <option>Manitoba</option>
+                            <option>New Brunswick</option>
+                            <option>Newfoundland</option>
+                            <option>Northwest Territories</option>
+                            <option>Nova Scotia</option>
+                            <option>Nunavut</option>
+                            <option>Ontario</option>
+                            <option>Prince Edward Island</option>
+                            <option>Quebec</option>
+                            <option>Saskatchewan</option>
+                            <option>Yukon</option>
+                            <option>Indigenous Services Canada</option>
+                            <option>Canadian Armed Forces (DND)</option>
+                            <option>Correctional Services Canada</option>
+                            <option>Global Affairs Canada</option>
+                          </select>
+                          <label
+                            for="provincial-authority"
+                            id="provincial-authority-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid authority</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="requestor"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.request.name}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:placeholder="#{label.rfa.contactinfo.request.name.placeholder}"
+                            name="requestor"
+                            id="requestor"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="requestor"
+                            id="requestor-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid name</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="authority"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.request.user_authority}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:placeholder="#{label.rfa.contactinfo.request.user_authority.placeholder}"
+                            name="authority"
+                            id="authority"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="authority"
+                            id="authority-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid authority</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="email"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.request.email}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:placeholder="#{label.rfa.contactinfo.request.email.placeholder}"
+                            name="email"
+                            id="email"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="email"
+                            id="email-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid email</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="phone-number"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.phone}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            placeholder="(XXX-XXX-XXXX)"
+                            name="phone-number"
+                            id="phone-number"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="phone-number"
+                            id="phone-number-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid phone number</label
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="space-y-8">
+                      <div class="pt-8">
+                        <h3
+                          class="text-lg leading-6 font-medium text-gray-900"
+                          th:text="#{label.rfa.contactinfo.location}"
+                        >
+                          Delivery Location
+                        </h3>
+                      </div>
+
+                      <div class="grid grid-cols-10 gap-7">
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="name"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.location.name}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:placeholder="#{label.rfa.contactinfo.location.name.placeholder}"
+                            name="name"
+                            id="name"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="name"
+                            id="name-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid name</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="phone-delivery"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.phone}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            placeholder="(XXX-XXX-XXXX)"
+                            name="phone-delivery"
+                            id="phone-delivery"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="phone-delivery"
+                            id="phone-delivery-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid phone number</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="street-number"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.location.street_number}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:placeholder="#{label.rfa.contactinfo.location.street_number.placeholder}"
+                            name="street-number"
+                            id="street-number"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="street-number"
+                            id="street-number-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid street number</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="street-name"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.location.street_name}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:placeholder="#{label.rfa.contactinfo.location.street_name.placeholder}"
+                            name="street-name"
+                            id="street-name"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="street-name"
+                            id="street-name-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid street name</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="city"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.location.city}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:placeholder="#{label.rfa.contactinfo.location.city.placeholder}"
+                            name="city"
+                            id="city"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="city"
+                            id="city-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid city</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label class="mt-1 text-sm font-medium text-gray-600"
+                            >Province<span class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <select
+                            id="province"
+                            name="province"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          >
+                            <option th:text="#{label.alberta}">Alberta</option>
+                            <option th:text="#{label.britishcolumbia}">
+                              British Columbia
+                            </option>
+                            <option th:text="#{label.manitoba}">
+                              Manitoba
+                            </option>
+                            <option th:text="#{label.newbrunswick}">
+                              New Brunswick
+                            </option>
+                            <option th:text="#{label.newfoundland}">
+                              Newfoundland
+                            </option>
+                            <option th:text="#{label.northwest}">
+                              Northwest Territories
+                            </option>
+                            <option th:text="#{label.novascotia}">
+                              Nova Scotia
+                            </option>
+                            <option th:text="#{label.nunavut}">Nunavut</option>
+                            <option th:text="#{label.ontario}">Ontario</option>
+                            <option th:text="#{label.pei}">
+                              Prince Edward Island
+                            </option>
+                            <option th:text="#{label.quebec}">Quebec</option>
+                            <option th:text="#{label.saskatchewan}">
+                              Saskatchewan
+                            </option>
+                            <option th:text="#{label.yukon}">Yukon</option>
+                          </select>
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="postal-code"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.location.postal_code}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:placeholder="#{label.rfa.contactinfo.location.postal_code.placeholder}"
+                            name="postal-code"
+                            id="postal-code"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="postal-code"
+                            id="postal-code-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid postal code</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="Specifications"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.location.specs}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:placeholder="#{label.rfa.contactinfo.location.specs.placeholder}"
+                            name="Specifications"
+                            id="Specifications"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="Specifications"
+                            id="Specifications-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter valid specifications</label
+                          >
+                        </div>
+
+                        <!-- file upload start -->
+
+                        <div style="width: 1152px">
+                          <div class="pt-8">
+                            <div>
+                              <h3
+                                class="text-lg leading-6 font-medium text-gray-900"
+                              >
+                                File Upload
+                              </h3>
+                              <p class="mt-1 text-sm text-gray-500">
+                                Upload any file pertaining to this request for
+                                assistance.
+                              </p>
+                            </div>
+
+                            <div
+                              class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6"
+                            >
+                              <div class="sm:col-span-6">
+                                <label
+                                  for="upload-files"
+                                  class="block text-sm font-medium text-gray-700"
+                                  >Upload files</label
+                                >
+                                <div
+                                  class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md"
+                                  id="upload-files"
+                                >
+                                  <div class="space-y-1 text-center">
+                                    <svg
+                                      class="mx-auto h-12 w-12 text-gray-400"
+                                      fill="currentColor"
+                                      viewBox="0 0 640 512"
+                                      aria-hidden="true"
+                                    >
+                                      <path
+                                        d="M312.5 168.5c-4.7-4.7-12.3-4.7-17 0l-98.3 98.3c-4.7 4.7-4.7 12.3 0 17l5.7 5.7c4.7 4.7 12.3 4.7 17 0l68.2-68.2V372c0 6.6 5.4 12 12 12h8c6.6 0 12-5.4 12-12V221.3l68.2 68.2c4.7 4.7 12.3 4.7 17 0l5.7-5.7c4.7-4.7 4.7-12.3 0-17l-98.5-98.3zm259.2 70.3c2.8-9.9 4.3-20.2 4.3-30.8 0-61.9-50.1-112-112-112-16.7 0-32.9 3.6-48 10.8-31.6-45-84.3-74.8-144-74.8-94.4 0-171.7 74.5-175.8 168.2C39.2 220.2 0 274.3 0 336c0 79.6 64.4 144 144 144h368c70.7 0 128-57.2 128-128 0-47-25.8-90.8-68.3-113.2zM512 448H144c-61.9 0-112-50.1-112-112 0-56.8 42.2-103.7 97-111-.7-5.6-1-11.3-1-17 0-79.5 64.5-144 144-144 60.3 0 111.9 37 133.4 89.6C420 137.9 440.8 128 464 128c44.2 0 80 35.8 80 80 0 18.5-6.3 35.6-16.9 49.2C573 264.4 608 304.1 608 352c0 53-43 96-96 96z"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                      ></path>
+                                    </svg>
+                                    <div
+                                      class="flex justify-center text-sm text-gray-600"
+                                    >
+                                      <label
+                                        for="file-upload"
+                                        class="relative cursor-pointer bg-white rounded-sm font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500"
+                                      >
+                                        <span>Upload a file</span>
+                                        <input
+                                          id="file-upload"
+                                          name="file"
+                                          type="file"
+                                          class="sr-only"
+                                          multiple
+                                        />
+                                      </label>
+                                      <p class="pl-1">or drag and drop</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500">
+                                      XLS, XLSX, CSV, PDF, PNG, JPG, GIF up to
+                                      250MB
+                                    </p>
+                                  </div>
+                                </div>
+
+                                <div
+                                  id="upload-table"
+                                  class="border border-gray-200 bg-gray-50 p-5 rounded-md mt-6 transition ease-in-out hidden"
+                                >
+                                  <div class="flow-root">
+                                    <ul
+                                      class="-my-5 divide-y divide-gray-200"
+                                    ></ul>
+                                  </div>
+                                </div>
+                                <!-- boxes to show file upload/virus status
+                            <div class="border border-gray-200 bg-gray-50 p-5 rounded-md mt-6">
+                              <div class="flow-root">
+
+                                <ul class="-my-5 divide-y divide-gray-200 ">
+                                  <li class="py-4">
+                                    <div class="flex items-center space-x-4">
+
+                                      <div class="flex-1 min-w-0">
+                                        <p class="text-sm font-medium text-gray-900 truncate">
+                                          FileName.png</p>
+                                        <p class="text-xs text-gray-500 truncate">PNG File
+                                        </p>
+                                      </div>
+                                      <div>
+                                        <a href="#" class="inline-flex items-center shadow-sm px-2.5 py-0.5 border border-red-700 text-sm leading-5 font-medium rounded-full text-red-700 bg-white hover:bg-red-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-red-700 transition ease-in-out">
+                                          <svg aria-hidden="true" class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 352 512" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M193.94 256L296.5 153.44l21.15-21.15c3.12-3.12 3.12-8.19 0-11.31l-22.63-22.63c-3.12-3.12-8.19-3.12-11.31 0L160 222.06 36.29 98.34c-3.12-3.12-8.19-3.12-11.31 0L2.34 120.97c-3.12 3.12-3.12 8.19 0 11.31L126.06 256 2.34 379.71c-3.12 3.12-3.12 8.19 0 11.31l22.63 22.63c3.12 3.12 8.19 3.12 11.31 0L160 289.94 262.56 392.5l21.15 21.15c3.12 3.12 8.19 3.12 11.31 0l22.63-22.63c3.12-3.12 3.12-8.19 0-11.31L193.94 256z" fill-rule="evenodd" clip-rule="evenodd">
+                                            </path>
+                                          </svg>
+
+                                          Remove file</a>
+                                      </div>
+                                    </div>
+                                  </li>
+
+
+
+
+
+                                  <li class="py-4">
+                                    <div class="flex items-center space-x-4">
+
+                                      <div class="flex-1 min-w-0">
+                                        <p class="text-sm font-medium text-gray-900 truncate">
+                                          DataTable.csv</p>
+                                        <p class="text-sm text-gray-500 truncate">CSV File
+                                        </p>
+                                      </div>
+                                      <div>
+                                        <a href="#" class="inline-flex items-center shadow-sm px-2.5 py-0.5 border border-red-700 text-sm leading-5 font-medium rounded-full text-red-700 bg-white hover:bg-red-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-red-700 transition ease-in-out">
+                                          <svg aria-hidden="true" class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 352 512" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M193.94 256L296.5 153.44l21.15-21.15c3.12-3.12 3.12-8.19 0-11.31l-22.63-22.63c-3.12-3.12-8.19-3.12-11.31 0L160 222.06 36.29 98.34c-3.12-3.12-8.19-3.12-11.31 0L2.34 120.97c-3.12 3.12-3.12 8.19 0 11.31L126.06 256 2.34 379.71c-3.12 3.12-3.12 8.19 0 11.31l22.63 22.63c3.12 3.12 8.19 3.12 11.31 0L160 289.94 262.56 392.5l21.15 21.15c3.12 3.12 8.19 3.12 11.31 0l22.63-22.63c3.12-3.12 3.12-8.19 0-11.31L193.94 256z" fill-rule="evenodd" clip-rule="evenodd">
+                                            </path>
+                                          </svg>
+
+                                          Remove file</a>
+                                      </div>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+
+                            </div> -->
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- file upload end -->
+                      </div>
+                    </div>
+                    <div class="pt-8">
+                      <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-start col-span-6 sm:col-span-1">
+                          <button
+                            type="button"
+                            onClick="backContactInfo();"
+                            class="bg-gray-100 hover:bg-gray-300 text-black py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                            th:text="#{button.back}"
+                          >
+                            Go Back
+                          </button>
+                        </div>
+                        <div class="flex justify-end col-span-6 sm:col-span-1">
+                          <button
+                            type="button"
+                            onClick="nextContactInfo();"
+                            class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                            th:text="#{label.next}"
+                          >
+                            Next
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </section>
+
+              <section
+                id="requestForm"
+                class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8 hide"
+              >
+                <div class="">
+                  <div class="space-y-8 divide-y divide-gray-200">
+                    <div class="space-y-8">
+                      <div>
+                        <h3
+                          class="text-lg leading-6 font-medium text-gray-900"
+                          th:text="#{label.rfa.requestform}"
+                        >
+                          Request Form
+                        </h3>
+                      </div>
+                      <div>
+                        <h4
+                          class="text-md leading-7 font-medium text-gray-900"
+                          th:text="#{label.rfa.requestform.message1}"
+                        >
+                          I want to request assistance based on
+                        </h4>
+                        <hr />
+                      </div>
+
+                      <div
+                        class="mt-1 text-sm font-medium text-gray-600 space-y-4"
+                      >
+                        <input
+                          type="radio"
+                          id="pg3Type"
+                          value="type"
+                          name="requestType"
+                          checked="checked"
+                          onclick="changeRequestFormRadio(this);"
+                        />
+                        <label
+                          for="pg3Type"
+                          class="py-2 pr-3"
+                          th:text="#{label.rfa.requestform.message2}"
+                          >Product type, Category, Size or Quality level of the
+                          product(s)</label
+                        >
+                        <br />
+                        <input
+                          type="radio"
+                          id="pg3Manufacturer"
+                          value="manufacturer"
+                          name="requestType"
+                          onclick="changeRequestFormRadio(this);"
+                        />
+                        <label
+                          for="pg3Manufacturer"
+                          class="py-2"
+                          th:text="#{label.rfa.requestform.message3}"
+                          >Manufacturer/Supplier of the product(s)</label
+                        >
+                        <br />
+                        <input
+                          type="radio"
+                          id="pg3Model"
+                          value="model"
+                          name="requestType"
+                          onclick="changeRequestFormRadio(this);"
+                        />
+                        <label
+                          for="pg3Model"
+                          class="py-2"
+                          th:text="#{label.rfa.requestform.message4}"
+                          >Model number of the product(s)</label
+                        >
+                      </div>
+
+                      <div id="modelNumber" style="display: none">
+                        <hr />
+                        <br />
+                        <h4
+                          class="text-md leading-7 font-medium text-gray-900"
+                          th:text="#{label.rfa.requestform.searchby_model}"
+                        >
+                          Model Number(s)
+                        </h4>
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            name="modelNumberSearch"
+                            id="modelNumberSearch"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                        </div>
+                        <br />
+                        <div class="flex justify-center">
+                          <div class="pr-4">
+                            <button
+                              type="button"
+                              class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                            >
+                              Search
+                            </button>
+                          </div>
+                          <button
+                            type="button"
+                            class="bg-gray-600 hover:bg-blue-900 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+
+                      <div id="manuSearch" style="display: none">
+                        <hr />
+                        <br />
+                        <h4
+                          class="text-md leading-7 font-medium text-gray-900"
+                          th:text="#{label.rfa.requestform.searchby_manufacturer}"
+                        >
+                          Manufacturer(s)
+                        </h4>
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            name="modelNumberSearch"
+                            id="modelNumberSearch"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                        </div>
+                        <br />
+                        <div class="flex justify-center">
+                          <div class="pr-4">
+                            <button
+                              type="button"
+                              class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                            >
+                              Search
+                            </button>
+                          </div>
+                          <button
+                            type="button"
+                            class="bg-gray-600 hover:bg-blue-900 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+
+                      <hr />
+                      <section
+                        th:replace="/includes/dashboard/rfaTableFilter :: rfaSection"
+                      ></section>
+
+                      <div id="requestProductTypeFilter">
+                        <div class="grid grid-cols-2 gap-6">
+                          <div
+                            th:replace="/includes/dashboard/tableFilter :: rfaManufacturer"
+                          ></div>
+                          <div
+                            th:replace="/includes/dashboard/tableFilter :: rfaProductType"
+                          ></div>
+                          <div
+                            th:replace="/includes/dashboard/tableFilter :: rfaCategory"
+                          ></div>
+                        </div>
+
+                        <div
+                          th:replace="/includes/dashboard/tableFilter :: rfaSize"
+                        ></div>
+                        <div
+                          th:replace="/includes/dashboard/tableFilter :: rfaQuality"
+                        ></div>
+                        <div
+                          th:replace="/includes/dashboard/tableFilter :: rfaSupplier"
+                        ></div>
+
+                        <div class="pt-8 grid grid-cols-2 gap-6">
+                          <div
+                            th:replace="/includes/dashboard/tableFilter :: rfaAttribute"
+                          ></div>
+                          <div
+                            th:replace="/includes/dashboard/tableFilter :: rfaModel"
+                          ></div>
+                        </div>
+                      </div>
+
+                      <div class="hidden pt-8" id="rfaSearchResultSection">
+                        <h4
+                          class="text-md leading-7 font-medium text-gray-900"
+                          th:text="#{label.rfa.requestform.search}"
+                        >
+                          Search Results
+                        </h4>
+                        <hr />
+
+                        <div>
+                          <div
+                            class="flex flex-col md:flex-row sm:justify-between mb-6"
+                          >
+                            <div
+                              th:replace="/includes/dashboard/searchFullTable :: filterGlobal"
+                            ></div>
+                          </div>
+
+                          <div
+                            class="bg-white rounded-lg overflow-hidden shadow-lg"
+                            id="dataTableContainer"
+                          >
+                            <div
+                              th:insert="/includes/common/ldrlight :: loadinglight"
+                            ></div>
+
+                            <div
+                              th:replace="/includes/dashboard/paginateSimple :: paginateData"
+                            ></div>
+                            <div
+                              th:replace="/includes/dashboard/tableCaption :: tableCaption"
+                            ></div>
+                            <table
+                              class="display hidden"
+                              id="requestForAssistance"
+                              style="width: 100%"
+                              aria-labelledby="tableCaption"
+                            >
+                              <caption class="sr-only">
+                                <span th:text="#{label.nav.masterList}"
+                                  >label.nav.masterList</span
+                                >
+                                <br />
+                                <span th:text="#{msg.procurement.quantities}"
+                                  >msg.procurement.quantities
+                                </span>
+                              </caption>
+                              <thead>
+                                <tr>
+                                  <th>
+                                    <input
+                                      id="tableHeaderCheckbox"
+                                      type="checkbox"
+                                    />
+                                  </th>
+                                  <th
+                                    data-name="productType"
+                                    th:text="#{label.datatable.type}"
+                                  >
+                                    label.datatable.type
+                                  </th>
+                                  <th
+                                    data-name="category"
+                                    th:text="#{label.datatable.category}"
+                                  >
+                                    label.datatable.category
+                                  </th>
+                                  <th
+                                    data-name="size"
+                                    th:text="#{label.datatable.size}"
+                                  >
+                                    label.datatable.size
+                                  </th>
+                                  <th
+                                    data-name="quality"
+                                    th:text="#{label.datatable.quality}"
+                                  >
+                                    label.datatable.quality
+                                  </th>
+                                  <th
+                                    data-name="supplier"
+                                    th:text="#{label.datatable.supplier}"
+                                  >
+                                    label.datatable.supplier
+                                  </th>
+                                  <th
+                                    data-name="manufacturer"
+                                    th:text="#{label.datatable.manufacturer}"
+                                  >
+                                    label.datatable.manufacturer
+                                  </th>
+                                  <th
+                                    data-name="attribute"
+                                    th:text="#{label.datatable.attribute}"
+                                  >
+                                    label.datatable.attribute
+                                  </th>
+                                  <th
+                                    data-name="model"
+                                    th:text="#{label.datatable.model}"
+                                  >
+                                    label.datatable.model
+                                  </th>
+                                  <th
+                                    th:id="moreInfoEmptyHeader"
+                                    th:utext="#{label.datatable.header.moreInfo}"
+                                  ></th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr th:each="rec : ${masterList}">
+                                  <td></td>
+                                  <td th:text="${rec.assetType}"></td>
+                                  <td th:text="${rec.productCategory}"></td>
+                                  <td th:text="${rec.productSize}"></td>
+                                  <td th:text="${rec.productQuality}"></td>
+                                  <td th:text="${rec.supplier}"></td>
+                                  <td th:text="${rec.manufacturer}"></td>
+                                  <td th:text="${rec.productAttribute}"></td>
+                                  <td th:text="${rec.productModel}"></td>
+                                  <td></td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        <div
+                          class="pt-4 flex justify-end col-span-6 sm:col-span-1"
+                        >
+                          <button
+                            id="add-asset1"
+                            onclick="addAssetButton();"
+                            type="button"
+                            class="hidden bg-green-700 py-2 px-4 border border-green-300 rounded-md shadow-sm text-sm font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-700 transition ease-in-out"
+                            th:text="#{label.rfa.requestform.addasset}"
+                          >
+                            Add Asset
+                          </button>
+                        </div>
+                      </div>
+
+                      <div id="requestModelFilter" hidden>
+                        <div class="grid grid-cols-2 gap-2">
+                          <div>
+                            <label
+                              for="pg3ModelDropdown3"
+                              class="block text-sm font-medium text-gray-700"
+                              ><span class="text-red-600">*</span>Model
+                              number(s)
+                              <span class="text-red-600"
+                                >(required)</span
+                              ></label
+                            >
+                            <select
+                              name="pg3ModelDropdown3"
+                              id="pg3ModelDropdown3"
+                              class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                            ></select>
+                          </div>
+
+                          <div>
+                            <label
+                              for="pg3ManufacturerDropdown3"
+                              class="block text-sm font-medium text-gray-700"
+                              >Manufacturer(s)</label
+                            >
+                            <select
+                              name="pg3ManufacturerDropdown3"
+                              id="pg3ManufacturerDropdown3"
+                              class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                            ></select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div id="selectedAssets" class="hidden">
+                        <h4
+                          class="text-md leading-7 font-medium text-gray-900"
+                          th:text="#{label.rfa.requestform.selected_assets}"
+                        >
+                          Selected Assets
+                        </h4>
+                        <div
+                          class="bg-white rounded-lg overflow-hidden shadow-lg"
+                          id="dataTableContainer3"
+                        >
+                          <div
+                            th:replace="/includes/dashboard/tableCaption :: tableCaptionId ('shoppingCart')"
+                          ></div>
+                          <table
+                            class="display"
+                            id="shoppingCart"
+                            style="width: 100%"
+                            aria-labelledby="tableCaption"
+                          >
+                            <thead>
+                              <tr>
+                                <th th:text="#{label.datatable.quantity}">
+                                  Quantity
+                                </th>
+                                <th
+                                  data-name="productType"
+                                  th:text="#{label.datatable.type}"
+                                >
+                                  label.datatable.type
+                                </th>
+                                <th
+                                  data-name="category"
+                                  th:text="#{label.datatable.category}"
+                                >
+                                  label.datatable.category
+                                </th>
+                                <th
+                                  data-name="size"
+                                  th:text="#{label.datatable.size}"
+                                >
+                                  label.datatable.size
+                                </th>
+                                <th
+                                  data-name="quality"
+                                  th:text="#{label.datatable.quality}"
+                                >
+                                  label.datatable.quality
+                                </th>
+                                <th
+                                  data-name="supplier"
+                                  th:text="#{label.datatable.supplier}"
+                                >
+                                  label.datatable.supplier
+                                </th>
+                                <th th:text="#{label.datatable.manufacturer}">
+                                  label.datatable.manufacturer
+                                </th>
+                                <th th:text="#{label.datatable.attribute}">
+                                  label.datatable.attribute
+                                </th>
+                                <th th:text="#{label.datatable.model}">
+                                  label.datatable.model
+                                </th>
+                                <th
+                                  th:id="removeActionHeader"
+                                  th:utext="#{label.datatable.header.moreInfo}"
+                                ></th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr th:each="rec : ${reviewAssets}">
+                                <td></td>
+                                <td th:text="${rec.assetType}"></td>
+                                <td th:text="${rec.productCategory}"></td>
+                                <td th:text="${rec.productSize}"></td>
+                                <td th:text="${rec.productQuality}"></td>
+                                <td th:text="${rec.supplier}"></td>
+                                <td th:text="${rec.manufacturer}"></td>
+                                <td th:text="${rec.productAttribute}"></td>
+                                <td th:text="${rec.productModel}"></td>
+                                <td></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div class="pt-8">
+                        <div class="grid grid-cols-2 gap-4">
+                          <div
+                            class="flex items-start col-span-6 sm:col-span-1"
+                          >
+                            <button
+                              type="button"
+                              onClick="backRequestForm();"
+                              class="bg-gray-100 hover:bg-gray-300 text-black py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                              th:text="#{button.back}"
+                            >
+                              Go Back
+                            </button>
+                          </div>
+                          <div
+                            class="flex justify-end col-span-6 sm:col-span-1"
+                          >
+                            <button
+                              type="button"
+                              onClick="nextRequestForm();"
+                              class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                              th:text="#{label.next}"
+                            >
+                              Next
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                id="review"
+                class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8 hide"
+              >
+                <div class="">
+                  <form class="space-y-8 divide-y divide-gray-200">
+                    <div class="space-y-8">
+                      <div>
+                        <h3
+                          class="text-lg leading-6 font-medium text-gray-900"
+                          th:text="#{label.rfa.review}"
+                        >
+                          Review
+                        </h3>
+                        <p
+                          class="mt-1 text-sm text-gray-500"
+                          th:text="#{label.rfa.review.message1}"
+                        >
+                          Please review the items below and ensure everything is
+                          correct before submitting.
+                        </p>
+                      </div>
+                      <h4
+                        class="text-md leading-7 font-medium text-gray-900"
+                        th:text="#{label.rfa.contactinfo.request}"
+                      >
+                        Official Request for Assistance
+                      </h4>
+
+                      <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-2">
+                          <label
+                            class="block text-sm font-medium text-gray-700"
+                            th:text="#{label.rfa.review.message2}"
+                            >Date requested assets are needed for</label
+                          >
+                        </div>
+                        <div class="col-span-6 sm:col-span-2">
+                          <span
+                            ><label
+                              id="pg4RequestedDate"
+                              class="block text-sm font-medium text-gray-700"
+                            ></label
+                          ></span>
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-2">
+                          <label
+                            class="block text-sm font-medium text-gray-700"
+                            th:text="#{label.rfa.contactinfo.request.authority}"
+                            >Provincial Authority/OGD Authority</label
+                          >
+                        </div>
+                        <div class="col-span-6 sm:col-span-2">
+                          <span
+                            ><label
+                              id="pg4ProvincialAuthority"
+                              class="block text-sm font-medium text-gray-700"
+                            ></label
+                          ></span>
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-2">
+                          <label
+                            class="block text-sm font-medium text-gray-700"
+                            th:text="#{label.rfa.contactinfo.request.name}"
+                            >Name of Requestor</label
+                          >
+                        </div>
+                        <div class="col-span-6 sm:col-span-2">
+                          <span
+                            ><label
+                              id="pg4RequestorName"
+                              class="block text-sm font-medium text-gray-700"
+                            ></label
+                          ></span>
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-2">
+                          <label
+                            class="block text-sm font-medium text-gray-700"
+                            th:text="#{label.rfa.review.email}"
+                            >Contact Email</label
+                          >
+                        </div>
+                        <div class="col-span-6 sm:col-span-2">
+                          <span
+                            ><label
+                              id="pg4ContactEmail"
+                              class="block text-sm font-medium text-gray-700"
+                            ></label
+                          ></span>
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-2">
+                          <label
+                            class="block text-sm font-medium text-gray-700"
+                            th:text="#{label.rfa.review.phone}"
+                            >Contact Phone Number</label
+                          >
+                        </div>
+                        <div class="col-span-6 sm:col-span-2">
+                          <span
+                            ><label
+                              id="pg4ContactPhone"
+                              class="block text-sm font-medium text-gray-700"
+                            ></label
+                          ></span>
+                        </div>
+                      </div>
+
+                      <hr />
+
+                      <h4
+                        class="text-md leading-7 font-medium text-gray-900"
+                        th:text="#{label.rfa.review.receipt}"
+                      >
+                        Receipt of Supplies
+                      </h4>
+
+                      <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-2">
+                          <label
+                            class="block text-sm font-medium text-gray-700"
+                            th:text="#{label.rfa.review.recipient}"
+                            >Name of Recipient</label
+                          >
+                        </div>
+                        <div class="col-span-6 sm:col-span-2">
+                          <span
+                            ><label
+                              id="pg4RecipientName"
+                              class="block text-sm font-medium text-gray-700"
+                            ></label
+                          ></span>
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-2">
+                          <label
+                            class="block text-sm font-medium text-gray-700"
+                            th:text="#{label.rfa.contactinfo.phone}"
+                            >Phone Number</label
+                          >
+                        </div>
+                        <div class="col-span-6 sm:col-span-2">
+                          <span
+                            ><label
+                              id="pg4RecipientPhone"
+                              class="block text-sm font-medium text-gray-700"
+                            ></label
+                          ></span>
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-6 gap-6">
+                        <div class="col-span-6 sm:col-span-2">
+                          <label
+                            class="block text-sm font-medium text-gray-700"
+                            th:text="#{label.rfa.review.address}"
+                            >Delivery Address</label
+                          >
+                        </div>
+                        <div class="col-span-6 sm:col-span-2">
+                          <span
+                            ><label
+                              id="pg4DeliveryAddress"
+                              class="block text-sm font-medium text-gray-700"
+                            ></label
+                          ></span>
+                        </div>
+                      </div>
+
+                      <hr />
+
+                      <h4
+                        class="text-md leading-7 font-medium text-gray-900"
+                        th:text="#{label.rfa.requestform.selected_assets}"
+                      >
+                        Selected Assets
+                      </h4>
+
+                      <div
+                        class="bg-white rounded-lg overflow-hidden shadow-lg"
+                        id="dataTableContainer2"
+                      >
+                        <div
+                          th:replace="/includes/dashboard/tableCaption :: tableCaptionId ('reviewAssets')"
+                        ></div>
+                        <table
+                          class="display hidden"
+                          id="reviewAssetsTable"
+                          style="width: 100%"
+                          aria-labelledby="tableCaption"
+                        >
+                          <thead>
+                            <tr>
+                              <th th:text="#{label.datatable.quantity}">
+                                Quantity
+                              </th>
+                              <th
+                                data-name="productType"
+                                th:text="#{label.datatable.type}"
+                              >
+                                label.datatable.type
+                              </th>
+                              <th
+                                data-name="category"
+                                th:text="#{label.datatable.category}"
+                              >
+                                label.datatable.category
+                              </th>
+                              <th
+                                data-name="size"
+                                th:text="#{label.datatable.size}"
+                              >
+                                label.datatable.size
+                              </th>
+                              <th
+                                data-name="quality"
+                                th:text="#{label.datatable.quality}"
+                              >
+                                label.datatable.quality
+                              </th>
+                              <th
+                                data-name="supplier"
+                                th:text="#{label.datatable.supplier}"
+                              >
+                                label.datatable.supplier
+                              </th>
+                              <th th:text="#{label.datatable.manufacturer}">
+                                label.datatable.manufacturer
+                              </th>
+                              <th th:text="#{label.datatable.attribute}">
+                                label.datatable.attribute
+                              </th>
+                              <th th:text="#{label.datatable.model}">
+                                label.datatable.model
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr th:each="rec : ${reviewAssets}">
+                              <td></td>
+                              <td th:text="${rec.assetType}"></td>
+                              <td th:text="${rec.productCategory}"></td>
+                              <td th:text="${rec.productSize}"></td>
+                              <td th:text="${rec.productQuality}"></td>
+                              <td th:text="${rec.supplier}"></td>
+                              <td th:text="${rec.manufacturer}"></td>
+                              <td th:text="${rec.productAttribute}"></td>
+                              <td th:text="${rec.productModel}"></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div class="pt-8">
+                        <div class="grid grid-cols-2 gap-4">
+                          <div
+                            class="flex items-start col-span-6 sm:col-span-1"
+                          >
+                            <button
+                              type="button"
+                              onClick="backReview();"
+                              class="bg-gray-100 hover:bg-gray-300 text-black py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                              th:text="#{button.back}"
+                            >
+                              Go Back
+                            </button>
+                          </div>
+                          <div
+                            class="flex justify-end col-span-6 sm:col-span-1"
+                          >
+                            <button
+                              type="button"
+                              onClick="submitReview();"
+                              class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                              th:text="#{button.submit}"
+                            >
+                              Submit
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                  <form
+                    th:action="@{/rfaConfirmation}"
+                    method="post"
+                    th:object="${rfaConfirmationModel}"
+                    id="confirmationForm"
+                  >
+                    <input
+                      type="text"
+                      id="confirmationId"
+                      name="confirmationId"
+                      hidden
+                    />
+                  </form>
+                </div>
+              </section>
+            </div>
+
+            <!-- END content section-->
+          </div>
+          <!-- // END General File Upload Content Container // -->
+
+          <!-- //// END File Upload Section //// -->
+        </div>
+        <!-- END Main Content Wrapper -->
+      </main>
+      <!--/// END Main Content of Web Page ///-->
+
+      <!--///////////////////////-->
+      <!--/// Footer Template ///-->
+      <!--///////////////////////-->
+
+      <div th:insert="/menu/template_footer :: template_footer"></div>
+
+      <!--///////////////////////-->
+      <!--/ END Footer Template /-->
+      <!--///////////////////////-->
+
+      <script th:inline="javascript">
+        var messageButtonCollapserow = [[#{button.collapserow}]];
+        var messageButtonExpandrow = [[#{button.expandrow}]];
+        var messageButtonRow = [[#{button.row}]];
+        var messageMoreInfo = [[#{label.datatable.header.moreInfo}]];
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+    <div th:fragment="clearAllFilters" id="clearAllFilters" class="w-full flex justify-end -mb-4">
+        <!-- Clear Filters Button -->
+        <!-- !!!!! Hidden unless there are filters selected !!!!! -->
+        <button
+            class="inline-flex items-center pr-2 pl-2 py-1 mt-3 mb-1 border border-transparent shadow-md text-sm leading-4 rounded-2xl text-white bg-red-800 hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-white transition ease-in-out invisible"
+            id="clear-filters-btn" type="button">
+            <!--<svg aria-hidden="true"
+                class="-ml-0.5 mr-2 h-4 w-4 bg-red-900 rounded-xl p-0.5" fill="currentColor"
+                viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd"
+                    d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                    fill-rule="evenodd"></path>
+            </svg--> <span th:utext="#{button.clearfilter}">button.clearfilter</span></button>
+        <!--END Clear Filters Button -->
+    </div>
+</body>
+</html>

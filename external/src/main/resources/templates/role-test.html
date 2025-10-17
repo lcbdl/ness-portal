@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{sdpLayouts/masterLayout}">
+<body>
+	<div layout:fragment="sdpContent">
+		<p>This is a test page for user role [MANAGER]</p> 
+			
+		<p>User info:</p>
+		<div>Name (sec:authentication="name"): <span sec:authentication="name">Bob</span></div>
+		<div>Name (${#authentication.name}): <span th:utext="${#authentication.name}"></span></div>
+		<div>Roles (sec:authentication="principal.authorities"): <span sec:authentication="principal.authorities">[ROLE_A, ROLE_B]</span></div>
+	</div>
+
+</body>
+
+</html>

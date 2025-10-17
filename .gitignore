@@ -1,0 +1,44 @@
+application-*.properties
+context.xml
+*.log
+dmdsba*.properties
+deploy-*.sh
+
+# ** Java **
+*.class
+*.jar
+*.war
+.factorypath
+.apt_generated/
+
+# ** Gradle **
+# we want to keep the gradle wrapper info
+!gradle/
+bin/
+build/
+.gradle/
+
+# ** Buildship **
+.settings/
+
+# ** IDEs
+.springBeans/
+.sts*-cache/
+.classpath
+.project
+.vscode/
+.idea
+*.iml
+/bin/
+/Libs/
+/.settings/
+/.classpath
+.svn/
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/external/src/main/frontend/storybook-static
+/external/src/main/resources/static/solidjs/
+

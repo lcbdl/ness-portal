@@ -1,0 +1,288 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+<body>
+
+<div th:fragment="eventsPanel" th:id="eventsPanel" class="divide-y divide-gray-100 mb-3">
+  <span aria-live="polite" id="loginusername" th:attr="data-loginusername=${firstName} + ' ' + ${lastName}"></span>
+</div>
+
+<!-- MODAL FOR DELETE EVENT -->
+  <div th:fragment="deleteCalendarEventConfirmation" tabindex="0" id="deleteCalendarEventConfirmation" class="fixed no-scroll z-30 inset-0 overflow-y-auto hidden" 
+      aria-modal="true" aria-labelledby="deleteCalendarEvent-modal-title" aria-describedby="deleteCalendarEvent-modal-desc" role="alertdialog">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity" aria-hidden="true"></div>
+      <!-- Controls orientation of modal window -->
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen sm:v-screen" aria-hidden="true">&ZeroWidthSpace;</span>
+      <div
+        class="inline-block align-middle bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+        <div class="sm:block absolute top-0 right-0 pt-4 pr-4">
+          <!-- The close icon on the top right -->
+          <button type="button" id="deleteCalendarEvent_dismissBtn"
+                  class="btn bg-white rounded-md text-gray-600 hover:text-gray-700 hover:outline-none hover:ring-2 hover:ring-offset-2 hover:ring-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700">
+            <span class="sr-only">[[#{label.nationalDocumentRepository.removeCalendarEvent.modalClose}]]</span>
+            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+              </path>
+            </svg>
+          </button>
+        </div>
+        <div class="">
+          <div class="flex flex-row space-x-3 mr-7">
+            <div class="pt-1">
+              <!-- Icon on top left -->
+              <svg aria-hidden="true" class="-ml-1 mr-1 h-4 w-4 my-auto" fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M0 84V56c0-13.3 10.7-24 24-24h112l9.4-18.7c4-8.2 12.3-13.3 21.4-13.3h114.3c9.1 0 17.4 5.1 21.5 13.3L312 32h112c13.3 0 24 10.7 24 24v28c0 6.6-5.4 12-12 12H12C5.4 96 0 90.6 0 84zm415.2 56.7L394.8 467c-1.6 25.3-22.6 45-47.9 45H101.1c-25.3 0-46.3-19.7-47.9-45L32.8 140.7c-.4-6.9 5.1-12.7 12-12.7h358.5c6.8 0 12.3 5.8 11.9 12.7z" fill-rule="evenodd"></path>
+              </svg>
+            </div>
+            <!-- The title -->
+            <div id="deleteCalendarEvent-modal-title">
+              <h1 aria-hidden="true" class="text-lg leading-6 font-bold text-gray-900">[[#{label.nationalDocumentRepository.removeCalendarEvent.modalTitle}]]</h1>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+            <div class="sm:col-span-6">
+              <div
+                class="mt-1 flex justify-center px-6 pt-5 pb-6 border-0 border-gray-300 border-dashed rounded-md transition ease-in-out">
+                <div class="text-sm sm:text-base space-y-1 text-left">
+                  <!-- The desc -->
+                  <p id="deleteCalendarEvent-modal-desc" class="text-gray-900 py-2">
+                    [[#{label.nationalDocumentRepository.removeCalendarEvent.modalDesc}]]
+                  </p>
+                  <!-- The selected Event -->
+                  <label for="selectedCalendarEvent" class="block text-sm font-medium text-gray-700">[[#{label.nationalDocumentRepository.removeCalendarEvent.modalSelectedCalendarEvent}]]</label>
+                  <div class="mt-1">
+                      <textarea id="selectedCalendarEvent" name="selectedCalendarEvent" aria-readonly="true" readonly
+                                class="mt-1 block w-full border border-black-600 ring-1 ring-gray-500 rounded-md shadow-sm py-1.5 px-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700"
+                                style="height: 120px;" aria-describedby="event-desc"
+                      ></textarea>
+                  </div>
+                  <div id="event-desc" aria-hidden="true" class="sr-only"></div>            
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 -mx-6 -mb-6 bg-gray-100 px-6 py-6 sm:py-3 sm:flex sm:flex-row-reverse">
+          <div class="sm:flex sm:flex-row">
+            <!-- Delete Event -->
+            <button id="deleteCalendarEvent_confirmBtn" type="button"
+                    class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-700 text-base font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 sm:mr-3 sm:w-auto sm:text-sm">
+              <svg aria-hidden="true" class="-ml-1 mr-1 h-4 w-4 my-auto" fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M0 84V56c0-13.3 10.7-24 24-24h112l9.4-18.7c4-8.2 12.3-13.3 21.4-13.3h114.3c9.1 0 17.4 5.1 21.5 13.3L312 32h112c13.3 0 24 10.7 24 24v28c0 6.6-5.4 12-12 12H12C5.4 96 0 90.6 0 84zm415.2 56.7L394.8 467c-1.6 25.3-22.6 45-47.9 45H101.1c-25.3 0-46.3-19.7-47.9-45L32.8 140.7c-.4-6.9 5.1-12.7 12-12.7h358.5c6.8 0 12.3 5.8 11.9 12.7z" fill-rule="evenodd"></path>
+              </svg>
+              [[#{label.nationalDocumentRepository.removeCalendarEvent.modalConfirm}]]
+            </button>
+            <!-- Keep Event -->
+            <button id="deleteCalendarEvent_cancelBtn" type="button"
+                    class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm">
+              [[#{label.nationalDocumentRepository.removeCalendarEvent.modalAbandon}]]
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- MODAL FOR ADD EVENT -->
+   <div th:fragment="addEvent" th:id="calendarEventAddArea" class="fixed z-30 inset-0 overflow-y-auto hidden" aria-labelledby="addEvent-modal-title" role="dialog" aria-modal="true">
+
+      <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+ 
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity" aria-hidden="true"></div>
+      
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&ZeroWidthSpace;</span>
+      
+        <div class="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-visible shadow-xl transform transition-all sm:my-8 sm:align-top sm:max-w-lg sm:w-full sm:p-6">
+        
+        <div class="sm:block absolute top-0 right-0 pt-4 pr-4">
+              <button type="button" id="addEvent_dismissBtn"
+                    class="continue_btn bg-white rounded-md text-gray-600 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700">
+                    <span class="sr-only">[[#{label.modal.close}]]</span>
+                    <!-- Close Icon -->
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                      </path>
+                    </svg>
+              </button>
+        </div>
+
+        
+        <div class="">
+                  <div class="flex flex-row space-x-3">
+                    <div class="pt-1"><svg class="mx-auto h-9 w-9 text-gray-900 opacity-50" fill="currentColor"
+                        viewBox="0 0 448 512" aria-hidden="true">
+                        <path
+                          d="M112 0c8.8 0 16 7.2 16 16V64H320V16c0-8.8 7.2-16 16-16s16 7.2 16 16V64h32c35.3 0 64 28.7 64 64v32 32V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V192 160 128C0 92.7 28.7 64 64 64H96V16c0-8.8 7.2-16 16-16zM416 192H32V448c0 17.7 14.3 32 32 32H384c17.7 0 32-14.3 32-32V192zM384 96H64c-17.7 0-32 14.3-32 32v32H416V128c0-17.7-14.3-32-32-32zM320 336c0 8.8-7.2 16-16 16H240v64c0 8.8-7.2 16-16 16s-16-7.2-16-16V352H144c-8.8 0-16-7.2-16-16s7.2-16 16-16h64V256c0-8.8 7.2-16 16-16s16 7.2 16 16v64h64c8.8 0 16 7.2 16 16z"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg></div>
+                    <div>
+                      <h3 id="addEvent-modal-title" class="text-lg leading-6 font-medium text-gray-900" th:utext="#{label.nationalDocumentRepository.sharedcalendar.create.modalTitle}">Add New Event</h3>
+                      <p class="text-sm text-gray-600" th:utext="#{label.nationalDocumentRepository.sharedcalendar.create.modalInstruction}">Enter event details below</p>
+                    </div>
+                  </div>
+                  <!-- div class="" -->
+                  <form id="addCalendarEventForm" 
+                      name="addCalendarEventForm"
+                      class=""
+                      th:object="${calendarEventForm}" 
+                      method="post" 
+                      th:action=@{/addCalendarEventForm} 
+                   >
+                   <span class="hidden flex-row p-2 mb-2 mt-2 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" 
+                      role="alert" id="addCalendarEventForm-error"></span>
+                   <input type="hidden" th:field="*{eventStatus}">
+                    <div class="my-5 grid grid-cols-1 gap-y-6 sm:grid-cols-12 sm:gap-x-5">
+                      <div class="sm:col-span-6">
+                        <label th:if="${userLocale.language}=='en'" for="eventTitleEng" class="info-label block text-sm font-medium text-gray-700" th:inline="text">[[#{label.nationalDocumentRepository.sharedcalendar.eventtitle}]]
+                          <span class="mt-1 text-sm text-red-600">*</span>
+                          <span class="error-msg" id="eventTitleEng-error"></span>
+                        </label>
+                        <label th:unless="${userLocale.language}=='en'" for="eventTitleFrc" class="info-label block text-sm font-medium text-gray-700" th:inline="text">[[#{label.nationalDocumentRepository.sharedcalendar.eventtitle}]]
+                          <span class="mt-1 text-sm text-red-600">*</span>
+                          <span class="error-msg" id="eventTitleFrc-error"></span>
+                        </label>
+                        <div class="mt-1">
+                          <input id="eventTitleEng" aria-required="true" th:if="${userLocale.language}=='en'"
+                              type="text" th:field="*{eventTitleEng}"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                          <input th:if="${userLocale.language}=='en'" type="hidden" th:field="*{eventTitleFrc}">
+                          
+                          <input id="eventTitleFrc" aria-required="true" th:unless="${userLocale.language}=='en'" type="text" th:field="*{eventTitleFrc}"
+                              class="mt-1 block w-full sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white">
+                          <input th:unless="${userLocale.language}=='en'" type="hidden" th:field="*{eventTitleEng}">                          
+                        </div>
+                      </div>
+
+                      <div class="sm:col-span-6">
+                        <label for="eventLocation" class="info-label block text-sm font-medium text-gray-700" th:inline="text">[[#{label.nationalDocumentRepository.sharedcalendar.eventlocation}]]
+                          <span class="mt-1 text-sm text-red-600">*</span>
+                          <span class="error-msg" id="eventLocation-error"></span>
+                        </label>
+                        <div class="mt-1">
+                          <input id="eventLocation" type="text" aria-required="true" th:field="*{eventLocation}"
+                            class="mt-1 block w-full sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white">
+                        </div>
+                      </div>
+
+                      <div class="sm:col-span-12">
+                        <label for="eventOrganizer" class="info-label block text-sm font-medium text-gray-700" th:inline="text">[[#{label.nationalDocumentRepository.sharedcalendar.eventorganizer}]]
+                          <span class="mt-1 text-sm text-red-600">*</span>
+                          <span class="error-msg" id="eventOrganizer-error"></span>
+                        </label>
+                        <div class="mt-1">
+                          <input id="eventOrganizer" type="text" aria-required="true" th:field="*{eventOrganizer}"
+                            class="mt-1 block w-full sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white">
+                        </div>
+                      </div>                      
+
+                      <div class="sm:col-span-6">
+                        <label for="eventStartDate" class="info-label block text-sm font-medium text-gray-700" th:inline="text">[[#{label.nationalDocumentRepository.sharedcalendar.startdate}]]
+                          <span class="mt-1 text-sm text-red-600">*</span>                          
+                          <span class="desc mt-1 text-sm">(<span class="sr-only">[[#{label.dateFormat}]]: </span>mm/dd/yyyy)</span>
+                          <span class="error-msg" id="eventStartDate-error"></span>
+                        </label>
+                        <date-picker>
+                          <div slot="input-slot" class="group sm:col-span-6 flex gap-1 items-center">
+                            <input class="mt-1 block w-[130px] mr-1 sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white" 
+                              type="text" placeholder="mm/dd/yyyy" id="eventStartDate" th:field="*{eventStartDate}" aria-required="true">
+                            <button type="button" class="icon p-1" aria-label="Choose Date">
+                              <span class="fa fa-calendar-alt !text-sky-800 fa-1x"></span>
+                            </button>
+                          </div>
+                        </date-picker>
+                      </div>                      
+                      <div class="sm:col-span-6">
+                        <label for="eventStartTime" class="info-label block text-sm font-medium text-gray-700">[[#{label.nationalDocumentRepository.sharedcalendar.starttime}]]:
+                          <span class="mt-1 text-sm text-red-600">*</span>                            
+                          <span class="desc mt-1 text-sm" id="id-description-1-time">(<span class="sr-only">[[#{label.timeFormat}]]: </span>hh:mm)</span>
+                          <span class="error-msg" id="eventStartTime-error"></span>
+                        </label>
+                      <div class="group sm:col-span-6 flex flex-row items-center gap-1">
+                          <select class="mt-1 block w-[90px] sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white" 
+                              id="eventStartTime" th:field="*{eventStartTime}" aria-required="true">
+                            <option th:each="hr : ${timeOptions}" th:value="${hr}" th:utext="${hr}"></option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="sm:col-span-6">
+                        <div class="date">
+                          <label for="eventEndDate" class="info-label block text-sm font-medium text-gray-700" th:inline="text">[[#{label.nationalDocumentRepository.sharedcalendar.enddate}]]
+                            <span class="mt-1 text-sm text-red-600">*</span>                          
+                            <span class="desc mt-1 text-sm">(<span class="sr-only">[[#{label.dateFormat}]]: </span>mm/dd/yyyy)</span>                        
+                            <span class="error-msg" id="eventEndDate-error"></span>
+                          </label>
+                      
+                          <date-picker>
+                            <div slot="input-slot" class="group sm:col-span-6 flex gap-1 items-center">
+                              <input class="mt-1 block w-[130px] mr-1 sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white" 
+                                type="text" placeholder="mm/dd/yyyy" id="eventEndDate" th:field="*{eventEndDate}" aria-required="true">
+                              <button type="button" class="icon p-1" aria-label="Choose Date">
+                                <span class="fa fa-calendar-alt !text-sky-800 fa-1x"></span>
+                              </button>
+                            </div>
+                          </date-picker>
+                        </div>
+                      </div>
+                      <div class="sm:col-span-6">
+                        
+                        <label for="eventEndTime" class="info-label block text-sm font-medium text-gray-700">[[#{label.nationalDocumentRepository.sharedcalendar.endtime}]]
+                          <span class="mt-1 text-sm text-red-600">*</span>                            
+                          <span class="desc mt-1 text-sm" id="id-description-2-time">(<span class="sr-only">[[#{label.timeFormat}]]: </span>hh:mm)</span>
+                          <span class="error-msg" id="eventEndTime-error"></span>
+                        </label>
+                    
+                        <div class="group sm:col-span-6 flex flex-row items-center gap-1">
+                          <select class="mt-1 block w-[90px] sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white" 
+                              id="eventEndTime" th:field="*{eventEndTime}" aria-required="true">
+                            <option th:each="hr : ${timeOptions}" th:value="${hr}" th:utext="${hr}"></option>
+                          </select>
+                          
+                        </div>
+                      </div>
+
+                      <div class="sm:col-span-12">
+                        <label for="eventTopic" class="info-label block text-sm font-medium text-gray-700" th:inline="text">[[#{label.nationalDocumentRepository.sharedcalendar.eventdescription}]]
+                          <span class="mt-1 text-sm text-red-600">*</span>
+                          <span class="error-msg" id="eventTopic-error"></span>
+                        </label>
+                        <div class="mt-1">
+                          <textarea id="eventTopic" th:field="*{eventTopic}" aria-required="true"
+                            class="mt-1 block w-full sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white"></textarea>
+                        </div>
+                      </div>
+
+                    </div>
+                  </form>
+        </div>        
+        
+        <div class="mt-5 -mx-6 -mb-6 bg-gray-100 px-6 py-6 sm:py-3 sm:flex sm:flex-row-reverse">
+          <div class="sm:flex sm:flex-row">
+            <button id="addEvent_submitBtn" type="button" th:utext="#{button.responseHub.addEvent}"
+                      class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-800 text-base font-medium text-white hover:bg-green-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-700 sm:mr-3 sm:w-auto sm:text-sm">
+                      <svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4 my-auto" fill="currentColor"
+                        viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd"
+                          d="M128 0c17.7 0 32 14.3 32 32V64H288V32c0-17.7 14.3-32 32-32s32 14.3 32 32V64h48c26.5 0 48 21.5 48 48v48H0V112C0 85.5 21.5 64 48 64H96V32c0-17.7 14.3-32 32-32zM0 192H448V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V192zM329 305c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-95 95-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L329 305z"
+                          fill-rule="evenodd"></path>
+                      </svg>
+                      Add event</button>
+          <button id="addEvent_cancelBtn" type="button" th:utext="#{button.responseHub.cancel}"
+              class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm">Cancel</button>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+
+
+                            
+  </div>
+          <!-- END MODAL FOR ADD EVENT -->
+          
+</body>
+</html>

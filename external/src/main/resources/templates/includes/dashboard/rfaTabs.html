@@ -1,0 +1,88 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+	<!-- TAB TEMPLATE -->
+	<svg th:fragment="svgs" height="0" width="0" style="position: absolute; margin-left: -100%;">
+	  <defs>
+	    <filter id='shadow'>
+	      <feComponentTransfer in="SourceGraphic">
+	        <feFuncR type="discrete" tableValues="0"/>
+	        <feFuncG type="discrete" tableValues="0"/>
+	        <feFuncB type="discrete" tableValues="0"/>
+	      </feComponentTransfer>
+	      <feGaussianBlur stdDeviation="1"/>
+	       <feComponentTransfer><feFuncA type="linear" slope="0.2"/></feComponentTransfer>
+	      <feOffset dx="5" dy="1" result="shadow"/>
+	      <feComposite in="SourceGraphic" />
+	    </filter>
+	        
+	    <linearGradient id="tab-1-bg" x1="0%" y1="0%" x2="0%" y2="65%">
+	      <stop offset="0%" style="stop-color: rgba(136, 195, 229, 1.0);" />
+	      <stop offset="100%" style="stop-color: rgba(118, 160, 192, 1.0);" />
+	    </linearGradient>
+	    
+	    <linearGradient id="tab-2-bg" x1="0%" y1="0%" x2="0%" y2="65%">
+	      <stop offset="0%" style="stop-color: rgba(149, 190, 233, 1.0);" />
+	      <stop offset="100%" style="stop-color: rgba(112, 153, 213, 1.0);" />
+	    </linearGradient>
+	    
+	    <linearGradient id="tab-3-bg" x1="0%" y1="0%" x2="0%" y2="65%">
+	      <stop offset="0%" style="stop-color: rgba(61, 149, 218, 1.0);" />
+	      <stop offset="100%" style="stop-color: rgba(43, 130, 197, 1.0);" />
+	    </linearGradient>
+	    
+	    <linearGradient id="tab-4-bg" x1="0%" y1="0%" x2="0%" y2="65%">
+	      <stop offset="0%" style="stop-color: rgba(72, 204, 243, 1.0);" />
+	      <stop offset="100%" style="stop-color: rgba(71, 194, 243, 1.0);" />
+	    </linearGradient>
+	    
+	    <mask fill="white" id="clip1">
+	      <path d="M 0 59  L 0 0  L 200.203225806451 0  L 211.829032258066 30.3061224489779  L 200.203225806451 59  L 145.493548387096 59  L 0 59  Z " fill-rule="evenodd" />
+	    </mask>
+	    
+	    <mask fill="white" id="clip2">
+	      <path d="M 0 59  L 15.0570342205323 29.9999999999973  L 0 0  L 249.309677419354 0  L 263.787096774195 31.3061224489779  L 249.309677419354 59  L 181.18064516129 59  L 0 59  Z " fill-rule="evenodd" />
+	    </mask>
+	    
+		<mask fill="white" id="clip4">
+	      <path d="M 0 59  L 12.2053231939163 29.9999999999973  L 0 0  L 202.09193548387 0  L 213.82741935484 31.3061224489779  L 202.09193548387 59  L 146.866129032257 59  L 0 59  Z " fill-rule="evenodd" />
+	    </mask>
+	    
+	    <mask fill="white" id="clip3">
+	      <path d="M 0 59  L 11.867469879518 29.9999999999973  L 0 0  L 48.5634138048274 0  L 196.497865656172 0  L 196.832196528049 31.3061224489779  L 196.497865656172 59  L 142.800754631428 59  L 0 59  Z " fill-rule="evenodd" />
+	    </mask>
+	         
+	  </defs>
+	  
+	  <path id="tab-shape" class="tab-shape" d="M116.486,29.036c-23.582-8-14.821-29-42.018-29h-62.4C5.441,0.036,0,5.376,0,12.003v28.033h122v-11H116.486 z">
+	
+	  <g id="clip1-g" transform="matrix(1 0 0 1 -93 -350 )">
+	      <path d="M 0 59  L 0 0  L 200.203225806451 0  L 211.829032258066 30.3061224489779  L 200.203225806451 59  L 145.493548387096 59  L 0 59  Z " fill-rule="nonzero" fill="#ffffff" stroke="none" transform="matrix(1 0 0 1 93 350 )" />
+	      <path d="M 0 59  L 0 0  L 200.203225806451 0  L 211.829032258066 30.3061224489779  L 200.203225806451 59  L 145.493548387096 59  L 0 59  Z " stroke-width="2" stroke="#797979" fill="none" transform="matrix(1 0 0 1 93 350 )" mask="url(#clip1)" />
+	  </g>
+	  
+	  <g id="clip2-g" transform="matrix(1 0 0 1 -274 -350 )">
+	      <path d="M 0 59  L 15.0570342205323 29.9999999999973  L 0 0  L 249.309677419354 0  L 263.787096774195 31.3061224489779  L 249.309677419354 59  L 181.18064516129 59  L 0 59  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" transform="matrix(1 0 0 1 274 350 )" />
+	      <path d="M 0 59  L 15.0570342205323 29.9999999999973  L 0 0  L 249.309677419354 0  L 263.787096774195 31.3061224489779  L 249.309677419354 59  L 181.18064516129 59  L 0 59  Z " stroke-width="2" stroke="#797979" fill="none" transform="matrix(1 0 0 1 274 350 )" mask="url(#clip2)" />
+	  </g>
+	
+	  <g id="clip4-g" transform="matrix(1 0 0 1 -523 -350 )">
+	      <path d="M 0 59  L 12.2053231939163 29.9999999999973  L 0 0  L 202.09193548387 0  L 213.82741935484 31.3061224489779  L 202.09193548387 59  L 146.866129032257 59  L 0 59  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" transform="matrix(1 0 0 1 523 350 )" />
+	      <path d="M 0 59  L 12.2053231939163 29.9999999999973  L 0 0  L 202.09193548387 0  L 213.82741935484 31.3061224489779  L 202.09193548387 59  L 146.866129032257 59  L 0 59  Z " stroke-width="2" stroke="#797979" fill="none" transform="matrix(1 0 0 1 523 350 )" mask="url(#clip4)" />
+	  </g>
+	  
+	  <g id="clip3-g" transform="matrix(1 0 0 1 -719 -350 )">
+	    <path d="M 0 59  L 11.867469879518 29.9999999999973  L 0 0  L 48.5634138048274 0  L 196.497865656172 0  L 196.832196528049 31.3061224489779  L 196.497865656172 59  L 142.800754631428 59  L 0 59  Z " fill-rule="nonzero" fill="#f2f2f2" stroke="none" transform="matrix(1 0 0 1 719 350 )" />
+	    <path d="M 0 59  L 11.867469879518 29.9999999999973  L 0 0  L 48.5634138048274 0  L 196.497865656172 0  L 196.832196528049 31.3061224489779  L 196.497865656172 59  L 142.800754631428 59  L 0 59  Z " stroke-width="2" stroke="#797979" fill="none" transform="matrix(1 0 0 1 719 350 )" mask="url(#clip3)" />
+	  </g>
+	  
+	  <g id="clip-c" transform="matrix(1 0 0 1 -305 -362 )">
+	    <path d="M 322.5 362  C 332.3 362  340 369.7  340 379.5  C 340 389.3  332.3 397  322.5 397  C 312.7 397  305 389.3  305 379.5  C 305 369.7  312.7 362  322.5 362  Z " fill-rule="nonzero" fill="#ffffff" stroke="none" />
+	    <path d="M 322.5 362.5  C 332.02 362.5  339.5 369.98  339.5 379.5  C 339.5 389.02  332.02 396.5  322.5 396.5  C 312.98 396.5  305.5 389.02  305.5 379.5  C 305.5 369.98  312.98 362.5  322.5 362.5  Z " stroke-width="1" stroke="#02a7f0" fill="none" />
+	  </g>
+	  
+	</svg>
+</body>
+</html>

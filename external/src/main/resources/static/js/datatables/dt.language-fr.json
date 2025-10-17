@@ -1,0 +1,24 @@
+{
+  "emptyTable": "Aucune donnée disponible dans le tableau",
+  "info": "Affiche _START_ à _END_ de _TOTAL_ entrées _FOLDER_",
+  "infoEmpty": "Affiche 0 à 0 de 0 entrées _FOLDER_",
+  "infoFiltered": "(filtré de _MAX_ entrées)",
+  "search": "Rechercher:",
+  "lengthMenu": "Afficher _MENU_ éléments",
+  "loadingRecords": "Traitement...",
+  "processing": "Traitement...",
+  "zeroRecords": "Aucun élément correspondant trouvé",
+  "paginate": {
+    "first": "Premier",
+    "last": "Dernier",
+    "next": "Suivant",
+    "previous": "Précédent"
+  },
+  "aria": {
+    "sortAscending": ": activer pour trier le contenu de la colonne par ordre croissant",
+    "sortDescending": ": activer pour trier le contenu de la colonne par ordre décroissant"
+  },
+  "thousands": ",",
+  "svgExpandTitle": "Développer la rangée",
+  "svgCollapseTitle": "Réduire la rangée"
+}

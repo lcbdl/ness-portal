@@ -1,0 +1,82 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+<body>
+
+  <div th:fragment="activeEventFolderSelector" id="activeEventFolderSelector" class="bg-slate-200/70 px-4 py-5 sm:px-6 shadow-inner shadow-slate-200">
+    <span aria-live="polite" id="defaulteventfolderid" th:attr="data-defaulteventfolderid=${defaultEventFolderId}"></span>
+    <span aria-live="polite" id="defaultactiveevents" th:attr="data-defaultactiveevents=true"></span>
+    <span aria-live="polite" id="viewarchivedevents" th:attr="data-viewarchivedevents=#{button.nationalDocumentRepository.viewArchivedEventFolders}"></span>
+    <span aria-live="polite" id="viewactiveevents" th:attr="data-viewactiveevents=#{button.nationalDocumentRepository.viewActiveEventFolders}"></span>
+    <span aria-live="polite" id="archivedeventslabel" th:attr="data-archivedeventslabel=#{label.archivedEvents}"></span>
+    <span aria-live="polite" id="activeeventslabel" th:attr="data-activeeventslabel=#{label.activeEvents}"></span>
+    <span aria-live="polite" id="archivedeventsoption" th:attr="data-archivedeventsoption=#{label.eventStatus.archived.option}"></span>
+    <span aria-live="polite" id="activeeventsoption" th:attr="data-activeeventsoption=#{label.eventStatus.active.option}"></span>
+    <!-- Title Section -->
+    <div id="titleEventFolderDiv" class="flex flex-col space-x-0 md:my-auto justify-normal sm:flex sm:flex-row sm:justify-between">
+              <p class="text-gray-900 text-base font-semibold flex flex-row mt-1 md:my-auto sm:flex sm:flex-row">
+                <span class="my-auto">
+                  <svg aria-hidden="true" class="mr-2 h-5 w-5 mt-.5 text-red-600" fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd" d="M16 288c-11.4-19.8-11.4-44.2 0-64L108.3 64.2c11.4-19.8 32.6-32 55.4-32H348.3c22.9 0 44 12.2 55.4 32L496 224c11.4 19.8 11.4 44.2 0 64L403.7 447.8c-11.4 19.8-32.6 32-55.4 32H163.7c-22.9 0-44-12.2-55.4-32L16 288zm27.7-48c-5.7 9.9-5.7 22.1 0 32L136 431.8c5.7 9.9 16.3 16 27.7 16H348.3c11.4 0 22-6.1 27.7-16L468.3 272c5.7-9.9 5.7-22.1 0-32L376 80.2c-5.7-9.9-16.3-16-27.7-16l-184.6 0c-11.4 0-22 6.1-27.7 16L43.7 240zM256 128c8.8 0 16 7.2 16 16V272c0 8.8-7.2 16-16 16s-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM232 352a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z" fill-rule="evenodd"></path>
+                  </svg>
+                </span>
+                <span id="foldersSectionLabel" class="toggleEventView my-auto" th:utext="#{label.activeEvents}">Active Events</span>
+              </p>
+                
+      <div th:if="${isAdmin}" class="sm:flex sm:flex-col sm:justify-end sm:gap-1">
+
+         <div id="addEventFolderDiv" th:if="${isAdmin}" class="flex flex-row mt-5 md:my-auto sm:flex sm:flex-row sm:space-x-3">
+                  <button id="addEventFolder"
+                  class="flex-shrink-0  md:ml-3 inline-flex items-center px-4 py-1.5 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-sky-800 hover:bg-sky-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                  type="button"><svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4" fill="currentColor"
+                      viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                      <path clip-rule="evenodd"
+                        d="M464 128H272l-64-64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48zm-96 168c0 8.84-7.16 16-16 16h-72v72c0 8.84-7.16 16-16 16h-16c-8.84 0-16-7.16-16-16v-72h-72c-8.84 0-16-7.16-16-16v-16c0-8.84 7.16-16 16-16h72v-72c0-8.84 7.16-16 16-16h16c8.84 0 16 7.16 16 16v72h72c8.84 0 16 7.16 16 16v16z"
+                        fill-rule="evenodd"></path>
+                    </svg> <span th:utext="#{button.nationalDocumentRepository.addEventFolder}">Add event folder</span></button>
+        </div>
+
+        <div id="manageEventFolderDiv" th:if="${isAdmin}" class="flex flex-row mt-5 sm:space-x-3 md:my-auto">
+                  <button id="manageEventFolder"
+                  class="flex-shrink-0  md:ml-3 inline-flex items-center px-4 py-1.5 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-sky-800 hover:bg-sky-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                  type="button"><svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4" fill="currentColor"
+                      viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                      <path clip-rule="evenodd"
+                        d="M464 128H272l-64-64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48zm-96 168c0 8.84-7.16 16-16 16h-72v72c0 8.84-7.16 16-16 16h-16c-8.84 0-16-7.16-16-16v-72h-72c-8.84 0-16-7.16-16-16v-16c0-8.84 7.16-16 16-16h72v-72c0-8.84 7.16-16 16-16h16c8.84 0 16 7.16 16 16v72h72c8.84 0 16 7.16 16 16v16z"
+                        fill-rule="evenodd"></path>
+                    </svg> <span th:utext="#{button.nationalDocumentRepository.manageEventFolder}">Manage Events</span></button>
+        </div>
+
+    </div>
+
+    <div id="toggleEventViewDiv" class="flex flex-row mt-5 sm:space-x-3 md:my-auto">
+      <button id="toggleEventView"
+              class="flex-shrink-0  md:ml-3 inline-flex items-center px-4 py-1.5 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-sky-800 hover:bg-sky-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+              type="button"><span th:utext="#{button.nationalDocumentRepository.viewArchivedEventFolders}">toggledEventView</span></button>
+    </div>
+    </div>
+    <!-- Folder Buttons -->
+    <section>
+    <div th:if="not ${#lists.isEmpty(docMgrFolders)}" id="eventFolderButtons" aria-labelledby="foldersSectionLabel" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 mt-5">      
+      <a role="button" aria-pressed="false" class="p-3 flex items-start rounded-lg bg-white hover:bg-gray-50 border border-gray-300 hover:border-gray-500 transition duration-200  ease-in-out"
+         href="javascript:void(0);"
+         th:each="docMgrFolder : ${docMgrFolders}"
+         th:id="'eventFolder_'+${docMgrFolder.folderId}"
+         >
+        <div class="flex-shrink-0 h-10 w-10 text-indigo-600/50" th:if="${not #strings.isEmpty(docMgrFolder.eventIcon)}" th:utext="${docMgrFolder.eventIcon}"></div>
+          <div class="ml-5 min-w-0">
+            <p th:if="${userLocale.language}=='en'" th:id="'folderButtonName_'+${docMgrFolder.folderId}" class="text-sm font-medium text-gray-900 break-words" th:lang="en" th:utext="${docMgrFolder.folderNameEng}">COVID-19 Responsive</p>
+            <p th:unless="${userLocale.language}=='en'" th:id="'folderButtonName_'+${docMgrFolder.folderId}" class="text-sm font-medium text-gray-900 break-words" th:lang="fr" th:utext="${docMgrFolder.folderNameFrc}">COVID-19 Responsive</p>
+            <p th:id="'filesSummaryField_'+${docMgrFolder.folderId}" class="mt-1 text-xs text-gray-800">0 Files - 0GB</p>
+            <p th:id="'lastModifiedSummaryField_'+${docMgrFolder.folderId}" class="mt-1 text-xs text-gray-700" style="font-size: 11px">Modified April 29, 2024</p>
+          </div>
+      </a>
+      </div>
+      <span id="nofoldersId" class="hidden" th:text="#{label.responseHub.nofolders}" ></span>            
+    </section>
+    <section th:if="${#lists.isEmpty(docMgrFolders)}" id="eventFolderButtons" aria-labelledby="foldersSectionLabel" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 mt-5">
+      <span id="nofoldersId" th:text="#{label.responseHub.nofolders}" ></span>      
+    </section>
+  </div>
+
+</body>
+</html>

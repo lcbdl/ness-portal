@@ -1,0 +1,31 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org">
+	
+<body>
+	<div id="templatefooter" th:fragment="template_footer">
+
+
+ <!--/// Footer ///-->
+ <footer aria-labelledby="footerHeading" class="bg-gradient-to-t from-white">
+     <span class="sr-only" id="footerHeading" th:utext="#{label.footer.footer}">label.footer.footer</span>
+     <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
+         <div class="border-t border-gray-200 pt-8 flex flex-col sm:flex-row lg:items-center justify-between xl:mt-0">
+             <div>
+                 <h3 class="text-sm font-semibold text-gray-700 tracking-wider uppercase" th:utext="#{label.footer.drafttext}">label.footer.drafttext</h3>
+                
+    <div class="flex flex-row items-center"><p class="mt-2 mr-1 text-base text-gray-600" th:utext="#{label.footer.subtext}">label.footer.subtext
+                     </p><span class="mt-2"><a class="underline text-gray-600 hover:text-gray-800" href="mailto:phac.phisc.secretariat-secretariat.du.cdisp.aspc@canada.ca" th:utext="#{label.footer.contactus}">label.footer.contactus</a></span></div>
+</div>
+             <div class="mt-8 sm:mt-0"><img th:alt="#{label.footer.alt.symbol}" class="h-10" th:src="@{/img/wmms-blk.svg}">
+             </div>
+         </div>
+     </div>
+ </footer>
+ <!--/// END Footer ///-->
+ 
+ 
+	</div>
+
+</body>
+</html>

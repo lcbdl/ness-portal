@@ -1,0 +1,14 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+
+	<div id="loadingImgContainer" th:fragment="loading">
+		<img width='20' class='circle mrgn-rght-sm' src='/img/ajax-loader.gif'
+			alt="#{label.loading}"> <span th:utext="#{label.loading}"
+			class="text-right">Loading</span>
+	</div>
+
+</body>
+</html>

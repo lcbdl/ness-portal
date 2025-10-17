@@ -1,0 +1,14 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+	<div th:fragment="simpleVersion" id="simpleVersion">
+	  <div class="clearfix"></div>	
+		<div class="mrgn-tp-md pull-left">
+			<span th:utext="#{label.version}">Version</span>
+			<span th:utext="#{project.version.number}"></span>
+		</div>
+	</div>
+</body>
+</html>

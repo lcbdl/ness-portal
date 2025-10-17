@@ -1,0 +1,172 @@
+[
+	{
+		"type": {
+			"code": "7",
+			"description": "Protective Clothing",
+			"sortPriority": -1
+		},
+		"category": {
+			"code": "40",
+			"description": "Disposable Gowns",
+			"sortPriority": -1
+		},
+		"other": [
+			{
+				"size": {
+					"code": "6",
+					"description": "L",
+					"sortPriority": -1
+				},
+				"quality": {
+					"code": "1",
+					"description": "Lev1",
+					"sortPriority": -1
+				},
+				"manufacturer": {
+					"code": "585",
+					"description": "manufacturer585",
+					"sortPriority": -1
+				},
+				"attribute": {
+					"code": "299",
+					"description": "attribute299",
+					"sortPriority": -1
+				}
+			},
+			{
+				"size": {
+					"code": "6",
+					"description": "L",
+					"sortPriority": -1
+				},
+				"quality": {
+					"code": "1",
+					"description": "Lev1",
+					"sortPriority": -1
+				}
+			},
+			{
+				"size": {
+					"code": "6",
+					"description": "L",
+					"sortPriority": -1
+				},
+				"quality": {
+					"code": "1",
+					"description": "Lev1",
+					"sortPriority": -1
+				},
+				"attribute": {
+					"code": "782",
+					"description": "attribute782",
+					"sortPriority": -1
+				}
+			},
+			{
+				"size": {
+					"code": "4",
+					"description": "M",
+					"sortPriority": -1
+				},
+				"quality": {
+					"code": "2",
+					"description": "Lev2",
+					"sortPriority": -1
+				},
+				"manufacturer": {
+					"code": "585",
+					"description": "manufacturer585",
+					"sortPriority": -1
+				},
+				"attribute": {
+					"code": "641",
+					"description": "attribute641",
+					"sortPriority": -1
+				}
+			}
+		]
+	},
+	{
+		"type": {
+			"code": "7",
+			"description": "Protective Clothing",
+			"sortPriority": -1
+		},
+		"category": {
+			"code": "41",
+			"description": "Face Shields",
+			"sortPriority": -1
+		},
+		"other": [
+			{
+				"manufacturer": {
+					"code": "565",
+					"description": "manufacturer565",
+					"sortPriority": -1
+				},
+				"attribute": {
+					"code": "6",
+					"description": "attribute6",
+					"sortPriority": -1
+				}
+			}
+		]
+	},
+	{
+		"type": {
+			"code": "7",
+			"description": "Protective Clothing",
+			"sortPriority": -1
+		},
+		"category": {
+			"code": "44",
+			"description": "Shoe Covers",
+			"sortPriority": -1
+		},
+		"other": [
+			{
+				"size": {
+					"code": "14",
+					"description": "Universal",
+					"sortPriority": -1
+				},
+				"attribute": {
+					"code": "577",
+					"description": "attribute577",
+					"sortPriority": -1
+				}
+			}
+		]
+	},
+	{
+		"type": {
+			"code": "3",
+			"description": "Gloves",
+			"sortPriority": -1
+		},
+		"category": {
+			"code": "20",
+			"description": "Nitrile Gloves",
+			"sortPriority": -1
+		},
+		"other": [
+			{
+				"size": {
+					"code": "6",
+					"description": "L",
+					"sortPriority": -1
+				},
+				"manufacturer": {
+					"code": "550",
+					"description": "manufacturer550",
+					"sortPriority": -1
+				},
+				"attribute": {
+					"code": "190",
+					"description": "attribute190",
+					"sortPriority": -1
+				}
+			}
+		]
+	}
+]

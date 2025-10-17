@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layouts/application-layout}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title th:utext="${pageTitle}"></title>
+    <meta name="dcterms.title" content="" />
+    <meta name="dcterms.creator" content="GoC / GdC" />
+    <meta name="dcterms.issued" title="W3CDTF" content="2015-01-22" />
+    <meta name="dcterms.modified" title="W3CDTF" content="2015-01-22" />
+    <meta name="dcterms.subject" title="scheme" content="" />
+    <meta name="dcterms.language" title="ISO639-2" content="eng" />
+  </head>
+
+  <body
+    th:with="tableStyle='table table-condensed table-striped table-hover table-bordered small mrgn-bttm-md',
+    formGroup1='form-group col-lg-1 col-md-1 col-sm-2 col-xs-2 mrgn-bttm-sm mrgn-tp-sm',
+    formGroup2='form-group col-lg-2 col-md-2 col-sm-12 col-xs-12 mrgn-bttm-sm mrgn-tp-sm',
+    formGroup3='form-group col-lg-3 col-md-3 col-sm-12 col-xs-12 mrgn-bttm-sm mrgn-tp-sm',
+    formGroup4='form-group col-lg-4 col-md-4 col-sm-12 col-xs-12 mrgn-bttm-sm mrgn-tp-sm',
+    formGroup5='form-group col-lg-5 col-md-5 col-sm-12 col-xs-12 mrgn-bttm-sm mrgn-tp-sm',
+    formGroup6='form-group col-lg-6 col-md-6 col-sm-12 col-xs-12 mrgn-bttm-sm mrgn-tp-sm',
+    formGroup7='form-group col-lg-7 col-md-7 col-sm-12 col-xs-12 mrgn-bttm-sm mrgn-tp-sm ',
+    formGroup9='form-group col-lg-9 col-md-9 col-sm-12 col-xs-12 mrgn-bttm-sm mrgn-tp-sm ',
+    formGroup12='form-group col-lg-12 col-md-12 col-sm-12 col-xs-12 mrgn-bttm-sm mrgn-tp-sm ',
+    formGroup12Warning='form-group col-lg-12 col-md-12 col-sm-12 col-xs-12 mrgn-bttm-sm mrgn-tp-sm alert alert-warning',
+    formContr='form-control input-sm',
+    formContr100='form-control width100',
+    plusSign='glyphicon glyphicon-plus-sign text-primary mrgn-rght-sm',
+    minusSign='glyphicon glyphicon-minus-sign text-danger mrgn-rght-sm'"
+  >
+    <div layout:fragment="content">
+      <input type="hidden" id="_csrf" th:value="${_csrf?.token}" />
+      <!-- Default inactivity period is 20 minutes (1200000) -->
+      <!-- Default reaction time is 3 minutes (180000) -->
+      <!-- Default session alive time is 20 minutes (1200000) -->
+      <span
+        class="wb-sessto"
+        th:data-wb-sessto="${@environment.getProperty('operation.timeout.values')}"
+      ></span>
+
+      <nav
+        role="navigation"
+        id="top-menu"
+        class="wb-menu wb-init wb-data-ajax-replace-inited wb-menu-inited wb-navcurr-inited"
+        th:insert="/menu/topmenu :: topmenu"
+      ></nav>
+
+      <div class="sign-out-cnt" id="#links">
+        <div class="tp-rght-nav">
+          <a class="-progress-btn-click-once" id="logout" th:href="@{/logout}">
+            <span class="glyphicon glyphicon-off mrgn-rght-sm"> </span
+            ><span th:utext="#{button.logout}">SIGN OUT</span>
+          </a>
+        </div>
+      </div>
+
+      <h1 id="wb-cont" th:utext="${contentTitle}"></h1>
+      <h2 th:utext="${contentTitle}">Content Title</h2>
+
+      <div layout:fragment="sdpContent">Main content goes here.</div>
+
+      <div class="clearfix"></div>
+
+      <div th:insert="/includes/common/js :: js"></div>
+
+      <noscript>
+        <style>
+          html {
+            display: none;
+          }
+        </style>
+        <meta http-equiv="refresh" content="0.0;url=/nojsHome" />
+      </noscript>
+    </div>
+  </body>
+</html>

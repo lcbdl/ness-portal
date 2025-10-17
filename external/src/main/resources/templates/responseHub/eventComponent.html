@@ -1,0 +1,329 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org"
+  layout:decorate="~{layouts/layout}">
+
+<body>
+  <div th:fragment="addEventFolder" th:id="eventFolderPanel" class="fixed z-30 inset-0 overflow-y-auto hidden"
+    aria-labelledby="addEventFolder-modal-title" aria-hidden="false" tabindex="-1" role="dialog" aria-modal="true">
+    <form th:if="${isAdmin}" id="addEventFolderForm" name="addEventFolderForm" class=""
+      th:object="${docMgrFolderForm}" method="post" th:action=@{/addEventFolderForm}>
+      <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity" aria-hidden="true"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&ZeroWidthSpace;</span>
+        <div class="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+          <div class="sm:block absolute top-0 right-0 pt-4 pr-4">
+            <button type="button" id="addEventFolder_dismissBtn"
+              class="continue_btn bg-white rounded-md text-gray-600 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700">
+              <span class="sr-only">[[#{label.modal.close}]]</span>
+              <!-- Close Icon -->
+              <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                </path>
+              </svg>
+            </button>
+          </div>
+          <div class="">
+            <div class="flex flex-row space-x-3">
+              <div class="pt-1"><svg class="mx-auto h-9 w-9 text-gray-900 opacity-50" fill="currentColor"
+                  viewBox="0 0 384 512" aria-hidden="true">
+                  <path
+                    d="M320 480H64c-17.7 0-32-14.3-32-32V64c0-17.7 14.3-32 32-32H192V144c0 26.5 21.5 48 48 48H352V448c0 17.7-14.3 32-32 32zM240 160c-8.8 0-16-7.2-16-16V32.5c2.8 .7 5.4 2.1 7.4 4.2L347.3 152.6c2.1 2.1 3.5 4.6 4.2 7.4H240zM64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V163.9c0-12.7-5.1-24.9-14.1-33.9L254.1 14.1c-9-9-21.2-14.1-33.9-14.1H64zM176 416c0 8.8 7.2 16 16 16s16-7.2 16-16V352h64c8.8 0 16-7.2 16-16s-7.2-16-16-16H208V256c0-8.8-7.2-16-16-16s-16 7.2-16 16v64H112c-8.8 0-16 7.2-16 16s7.2 16 16 16h64v64z"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg></div>
+              <div>
+                <h3 id="addEventFolder-modal-title" class="text-lg leading-6 font-medium text-gray-900"
+                  th:utext="#{label.nationalDocumentRepository.eventFolder.create.modalTitle}">Add New Event</h3>
+                <p class="text-sm text-gray-700"
+                  th:utext="#{label.nationalDocumentRepository.eventFolder.create.modalInstruction}">Enter event details
+                  below</p>
+              </div>
+            </div>
+            <span class="hidden flex-row p-2 mb-2 mt-2 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" 
+                      role="alert" id="addEventFolder-error"></span>
+
+            <div class="">
+              <div class="my-5 grid grid-cols-1 gap-y-6 sm:grid-cols-12 sm:gap-x-5">
+                <div class="sm:col-span-6">
+                  <label for="folderNameEng" class="info-label block text-sm font-medium text-gray-700" th:inline="text">
+                    [[#{label.nationalDocumentRepository.eventFolder.eventName}]]
+                    <span class="mt-1 text-sm text-red-600">*</span>
+                    <span class="error-msg" th:attr="id=${userLocale.language == 'en' ? 'folderNameEng-error' : 'folderNameFrc-error'}"></span>
+                    <!-- div class="hidden p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+                        <span class="font-medium">Danger alert!</span> 
+                      </div -->
+                  </label>
+                  <div class="mt-1">
+                    <input id="folderNameEng" aria-required="true" th:if="${userLocale.language}=='en'" type="text" th:field="*{folderNameEng}"
+                      class="mt-1 block w-full sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white">
+                    <input id="folderNameFrc" th:if="${userLocale.language}=='en'" type="hidden" th:field="*{folderNameFrc}">
+
+                    <input id="folderNameEng" aria-required="true" th:unless="${userLocale.language}=='en'" type="text" th:field="*{folderNameFrc}"
+                      class="mt-1 block w-full sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white">
+                    <input id="folderNameFrc" th:unless="${userLocale.language}=='en'" type="hidden" th:field="*{folderNameEng}">
+                  </div>
+                </div>
+
+                <div class="sm:col-span-6">
+                  <label for="status" class="block text-sm font-medium text-gray-700" th:inline="text">
+                    [[#{label.nationalDocumentRepository.eventFolder.eventStatus}]]
+                    <span class="mt-1 text-sm text-red-600">*</span>
+                    <span class="error-msg" id="status-error"></span>
+                  </label>
+                  <div class="mt-1">
+                    <select id="status" th:field="*{status}" aria-required="true"
+                      class="mt-1 block w-full sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white">
+                      <option value='' th:utext="#{label.nationalDocumentRepository.eventFolder.ddlInstruction}">Please
+                        select a status </option>
+                      <option value="1" th:utext="#{label.eventStatus.active.option}">Active</option>
+                      <option value="2" th:utext="#{label.eventStatus.archived.option}">Archived</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="sm:col-span-6">
+                  <label for="eventType" class="block text-sm font-medium text-gray-700" th:inline="text">
+                    [[#{label.nationalDocumentRepository.eventFolder.eventType}]]
+                    <span class="mt-1 text-sm text-red-600">*</span>
+                    <span class="error-msg" id="eventType-error"></span>
+                  </label>
+                  <div class="mt-1">
+                    <select id="eventType" th:field="*{eventType}" aria-required="true"
+                      class="mt-1 block w-full sm:text-sm border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white">
+                      <option value='' th:utext="#{label.nationalDocumentRepository.eventFolder.eventTypeInstruction}">
+                        Please select a type </option>
+                      <option th:if="${userLocale.language}=='en'" th:each="type : ${eventTypesList}"
+                        th:value="${type.eventTypeId}" th:utext="${type.eventTypeNameEng}"></option>
+                      <option th:unless="${userLocale.language}=='en'" th:each="type : ${eventTypesList}"
+                        th:value="${type.eventTypeId}" th:utext="${type.eventTypeNameFrc}"></option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 -mx-6 -mb-6 bg-gray-100 px-6 py-6 sm:py-3 sm:flex sm:flex-row-reverse">
+            <div class="sm:flex sm:flex-row">
+              <button id="addEventFolder_submitBtn" type="button" th:utext="#{button.nationalDocumentRepository.addFolder}"
+                class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-800 text-base font-medium text-white hover:bg-green-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 sm:mr-3 sm:w-auto sm:text-sm">
+                <svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4 my-auto" fill="currentColor" viewBox="0 0 384 512"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path clip-rule="evenodd"
+                    d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zm49 281L177 409c-9.4 9.4-24.6 9.4-33.9 0L79 345c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L271 247c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"
+                    fill-rule="evenodd"></path>
+                </svg>
+                Add Folder</button>
+              <button id="addEventFolder_cancelBtn" th:utext="#{button.responseHub.cancel}"
+                class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div th:fragment="manageEventFolder" th:id="eventFolderList" class="sticky z-30 inset-0 overflow-y-auto hidden"
+    aria-labelledby="manageEventFolder-modal-title" aria-hidden="false" tabindex="-1" role="dialog" aria-modal="true">
+    <form th:if="${isAdmin}" id="manageEventFolderSubmit" name="manageEventFolderSubmit" class="" method="post"
+      th:action=@{/manageEventFolderSubmit}>
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity" aria-hidden="true"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&ZeroWidthSpace;</span>
+        <div class="inline-block bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl relative transition-all lg:max-w-4xl md:max-w-[768px] sm:max-w-[640px]  sm:my-8 w-full sm:p-6">
+          <div class="sm:block absolute top-0 right-0 pt-4 pr-4">
+            <button type="button" id="manageEventFolder_dismissBtn"
+              class="continue_btn bg-white rounded-md text-gray-600 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700">
+              <span class="sr-only">[[#{label.modal.close}]]</span>
+              <!-- Close Icon -->
+              <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                </path>
+              </svg>
+            </button>
+          </div>
+          <div class="">
+            <div class="flex flex-row space-x-3">
+              <div class="pt-1">
+                <svg class="mx-auto h-9 w-9 text-gray-900 opacity-50" fill="currentColor" viewBox="0 0 384 512"
+                  aria-hidden="true">
+                  <path
+                    d="M320 480H64c-17.7 0-32-14.3-32-32V64c0-17.7 14.3-32 32-32H192V144c0 26.5 21.5 48 48 48H352V448c0 17.7-14.3 32-32 32zM240 160c-8.8 0-16-7.2-16-16V32.5c2.8 .7 5.4 2.1 7.4 4.2L347.3 152.6c2.1 2.1 3.5 4.6 4.2 7.4H240zM64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V163.9c0-12.7-5.1-24.9-14.1-33.9L254.1 14.1c-9-9-21.2-14.1-33.9-14.1H64zM176 416c0 8.8 7.2 16 16 16s16-7.2 16-16V352h64c8.8 0 16-7.2 16-16s-7.2-16-16-16H208V256c0-8.8-7.2-16-16-16s-16 7.2-16 16v64H112c-8.8 0-16 7.2-16 16s7.2 16 16 16h64v64z"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 id="manageEventFolder-modal-title" class="text-lg leading-6 font-medium text-gray-900"
+                  th:utext="#{label.nationalDocumentRepository.eventFolder.manage.modalTitle}">Manage New Event</h3>
+                <p class="text-sm text-gray-500"
+                  th:utext="#{label.nationalDocumentRepository.eventFolder.manage.modalInstruction}">Manage event
+                  details below</p>
+              </div>
+            </div>
+            <div id="eventFolderDiv">
+              <!-- event folder list -->
+              <table class="display w-full" id="eventFolderTable" style="width:100%">
+                <thead>
+                  <tr class="bg-green-100">
+                    <th th:id="eventFolderNameHeader" th:text="#{label.datatable.header.eventFolderName}"
+                      class="px-2 align-middle py-3 text-sm uppercase whitespace-nowrap font-semibold text-left">Event
+                      Name</th>
+                    <th th:id="eventFolderNumberOfFilesHeader"
+                      th:text="#{label.datatable.header.eventFolder_numberOfFiles}"
+                      class="px-2 align-middle py-3 text-sm uppercase whitespace-nowrap font-semibold text-left">Files
+                    </th>
+                    <th th:id="eventFolderSizeHeader" th:text="#{label.datatable.header.eventFolder_size}"
+                      class="px-2 align-middle py-3 text-sm uppercase whitespace-nowrap font-semibold text-left">Size
+                    </th>
+                    <th th:id="eventFolderCreatedDateHeader"
+                      th:text="#{label.datatable.header.eventFolderCreatedDate}"
+                      class="px-2 align-middle py-3 text-sm uppercase whitespace-nowrap font-semibold text-left">
+                      Created</th>
+                    <th th:id="eventFolderLastUpdatedHeader"
+                      th:text="#{label.datatable.header.eventFolder_lastUpdated}"
+                      class="px-2 align-middle py-3 text-sm uppercase whitespace-nowrap font-semibold text-left">Last
+                      Updated</th>
+                    <th th:id="eventFolderStatusHeader" th:text="#{label.datatable.header.eventFolderStatus}"
+                      class="px-2 align-middle py-3 text-sm uppercase whitespace-nowrap font-semibold text-left">
+                      Status</th>
+                    <th th:id="eventFolderDeleteHeader" th:text="#{label.datatable.header.eventFolderDelete}"
+                      class="px-2 align-middle py-3 text-sm uppercase whitespace-nowrap font-semibold text-left">
+                      Delete</th>
+                    <th th:utext="#{label.datatable.header.moreInfo}"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- tr name="activeEventFolder"
+                    th:each="rec:${docMgrFolderFormList}"
+                    th:attr="data-eventfolderid=${rec.folderId}">
+                    <td th:utext="${rec.folderNameEng}" 
+                        class="px-2 align-middle text-sm text-gray-700 font-medium whitespace-nowrap p-4 text-left border-t-0 border-l-0 border-r-0 border border-gray-50"></td>
+                    <td class="px-2 align-middle text-sm text-gray-700 font-medium whitespace-nowrap p-4 text-left border-t-0 border-l-0 border-r-0 border border-gray-50"></td>
+                    <td class="px-2 align-middle text-sm text-gray-700 font-medium whitespace-nowrap p-4 text-left border-t-0 border-l-0 border-r-0 border border-gray-50"></td>
+                    <td class="px-2 align-middle text-sm text-gray-700 font-medium whitespace-nowrap p-4 text-left border-t-0 border-l-0 border-r-0 border border-gray-50"></td>
+                    <td class="px-2 align-middle text-sm text-gray-700 font-medium whitespace-nowrap p-4 text-left border-t-0 border-l-0 border-r-0 border border-gray-50"></td>
+                    <td th:if="${(defaultEventFolderId == rec.folderId) && (1 == rec.status)}"
+                        name="statusColumn"
+                        class="px-2 align-middle text-sm text-gray-700 font-medium whitespace-nowrap p-10 text-left border-t-0 border-l-0 border-r-0 border border-gray-50" 
+                        th:utext="#{label.eventStatus.active.option}">Active</td>
+                    <td th:if="${(defaultEventFolderId == rec.folderId) && (2 == rec.status)}"
+                        name="statusColumn"
+                        class="px-2 align-middle text-sm text-gray-700 font-medium whitespace-nowrap p-10 text-left border-t-0 border-l-0 border-r-0 border border-gray-50" 
+                        th:utext="#{label.eventStatus.archived.option}">Archived</td>    
+                    <td th:if="${defaultEventFolderId != rec.folderId}"
+                        name="statusColumn"
+                        class="px-2 align-middle text-sm text-gray-700 whitespace-nowrap p-4 text-left border-t-0 border-l-0 border-r-0 border border-gray-100">
+                      <select class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-xs">
+                        <option value="1" th:selected="1 == ${rec.status}"
+                            th:utext="#{label.eventStatus.active.option}">Active</option>
+                        <option value="2" th:selected="2 == ${rec.status}"
+                            th:utext="#{label.eventStatus.archived.option}">Archived</option>
+                      </select>
+                      <input type="hidden" th:value="${rec.status}">
+                    </td>                  
+                </tr -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div tabindex="0" id="deleteEventFolderConfirmation" class="fixed no-scroll z-30 inset-0 hidden"
+            aria-modal="true" aria-labelledby="deletefolder-modal-title" aria-describedby="deletefolder-modal-desc"
+            role="dialog">
+            <div class="flex lg:w-[80%] items-start justify-center min-h-screen m-5 pt-4 px-4 pb-20 text-center sm:px-6">
+              <div class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity" aria-hidden="true"></div>
+              <!-- Controls orientation of modal window -->
+              <span class="hidden fixed sm:inline-block sm:align-top sm:h-screen sm:v-screen" aria-hidden="true">&ZeroWidthSpace;</span>
+              <div class="inline-block align-middle bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+                <div class="sm:block absolute top-0 right-0 pt-4 pr-4">
+                  <!-- The close icon on the top right -->
+                  <button type="button" id="deleteFolder_dismissBtn"
+                    class="btn bg-white rounded-md text-gray-600 hover:text-gray-700 hover:outline-none hover:ring-2 hover:ring-offset-2 hover:ring-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700">
+                    <span class="sr-only">[[#{label.nationalDocumentRepository.removeFolder.modalClose}]]</span>
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                      </path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="">
+                  <div class="flex flex-row space-x-3">
+                    <div class="pt-1">
+                      <!-- Icon on top left -->
+                      <svg aria-hidden="true" class="-ml-1 mr-1 h-4 w-4 my-auto" fill="currentColor"
+                        viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd"
+                          d="M0 84V56c0-13.3 10.7-24 24-24h112l9.4-18.7c4-8.2 12.3-13.3 21.4-13.3h114.3c9.1 0 17.4 5.1 21.5 13.3L312 32h112c13.3 0 24 10.7 24 24v28c0 6.6-5.4 12-12 12H12C5.4 96 0 90.6 0 84zm415.2 56.7L394.8 467c-1.6 25.3-22.6 45-47.9 45H101.1c-25.3 0-46.3-19.7-47.9-45L32.8 140.7c-.4-6.9 5.1-12.7 12-12.7h358.5c6.8 0 12.3 5.8 11.9 12.7z"
+                          fill-rule="evenodd"></path>
+                      </svg>
+                    </div>
+                    <!-- The title -->
+                    <div>
+                      <h3 id="deletefolder-modal-title" class="text-lg leading-6 font-bold text-gray-900" aria-hidden="true">
+                        [[#{label.nationalDocumentRepository.removeFolder.modalTitle}]]</h3>
+                    </div>
+                  </div>
+                  <div class="mt-4 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                    <div class="sm:col-span-6">
+                      <div
+                        class="mt-1 flex justify-center px-6 pt-5 pb-6 border-0 border-gray-300 border-dashed rounded-md transition ease-in-out">
+                        <div id="deletefolder-modal-desc" class="text-sm sm:text-base space-y-1 text-left">
+                          <!-- The desc -->
+                          <p id="deleteEventFolder-desc" class="text-gray-900 py-2">
+                            [[#{label.nationalDocumentRepository.removeFolder.modalDesc}]]
+                          </p>
+                          <span id="deleteEventFolder-warning"
+                                class="hidden flex flex-row p-2 mb-2 mt-2 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400">
+                            [[#{error.msg.eventFolder.NotEmpty}]]
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-5 -mx-6 -mb-6 bg-gray-100 px-6 py-6 sm:py-3 sm:flex sm:flex-row-reverse">
+                  <div class="sm:flex sm:flex-row">
+                    <!-- OK Button -->
+                    <button id="deleteFolder_okBtn" type="button" aria-describedby="deleteEventFolder-warning"
+                      class="hidden w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-700 text-base font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 sm:mr-3 sm:w-auto sm:text-sm">
+                      [[#{label.nationalDocumentRepository.removeFolder.modalConfirm}]]
+                    </button>
+                    <!-- Delete Folder -->
+                    <button id="deleteFolder_confirmBtn" type="button"
+                            class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-700 text-base font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 sm:mr-3 sm:w-auto sm:text-sm">
+                      <svg aria-hidden="true" class="-ml-1 mr-1 h-4 w-4 my-auto" fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd" d="M0 84V56c0-13.3 10.7-24 24-24h112l9.4-18.7c4-8.2 12.3-13.3 21.4-13.3h114.3c9.1 0 17.4 5.1 21.5 13.3L312 32h112c13.3 0 24 10.7 24 24v28c0 6.6-5.4 12-12 12H12C5.4 96 0 90.6 0 84zm415.2 56.7L394.8 467c-1.6 25.3-22.6 45-47.9 45H101.1c-25.3 0-46.3-19.7-47.9-45L32.8 140.7c-.4-6.9 5.1-12.7 12-12.7h358.5c6.8 0 12.3 5.8 11.9 12.7z" fill-rule="evenodd"></path>
+                      </svg>
+                      [[#{label.datatable.header.eventFolderDelete}]]
+                    </button>
+                    <!-- Keep Folder -->
+                    <button id="deleteFolder_cancelBtn" type="button"
+                            class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm">
+                      [[#{label.fileupload.cancel}]]
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 -mx-6 -mb-6 bg-gray-100 px-6 py-6 sm:py-3 sm:flex sm:flex-row-reverse">
+            <div class="sm:flex sm:flex-row">
+              <button id="manageEventFolder_submitBtn" type="button"
+                th:utext="#{button.nationalDocumentRepository.confirmChanges}"
+                class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-800 text-base font-medium text-white hover:bg-green-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 sm:mr-3 sm:w-auto sm:text-sm">
+                <svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4 my-auto" fill="currentColor" viewBox="0 0 384 512"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path clip-rule="evenodd"
+                    d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zm49 281L177 409c-9.4 9.4-24.6 9.4-33.9 0L79 345c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L271 247c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"
+                    fill-rule="evenodd"></path>
+                </svg>
+                Manage events</button>
+              <button id="manageEventFolder_cancelBtn" type="button" th:utext="#{button.responseHub.cancel}"
+                class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</body>

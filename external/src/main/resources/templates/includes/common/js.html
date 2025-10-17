@@ -1,0 +1,23 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+	<div th:fragment="js">
+
+		<script th:inline="javascript"> 			
+		    var contextRoot = /*[[@{/}]]*/ '';
+		    var language = /*[[${#locale.language}]]*/ '';
+		    var searchLabel = "[(#{label.js.search})]", 
+	    		allLabel = "[(#{label.js.all})]", 
+	    		naLabel = "[(#{label.js.na})]",
+	    		strongRequired = "<strong class='required'>([(#{label.required})])</strong>";
+	    	var prodTypeFieldLabel = "[(#{label.js.type})]", 
+	    		prodCategoryFieldLabel = "[(#{label.js.category})]", 
+	    		prodManufacturerFieldLabel = "[(#{label.js.manufacturer})]";
+	    	var selectOneOption = "<option value=''>[(#{label.select})]</option>";
+	    	var loadingLabel = "<div class='mrgn-tp-sm mrgn-bttm-sm small text-muted'><img width='20' class='circle mrgn-rght-sm' src='" + contextRoot + "img/ajax-loader.gif'>" + [[#{label.loading}]] + "</div>";
+		</script>
+	</div>
+</body>
+</html>

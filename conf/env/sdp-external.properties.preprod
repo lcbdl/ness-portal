@@ -1,0 +1,48 @@
+#### PreProd - EXTERNAL
+operation.baseUrl=https://ppe-epi-services.preprod.hc-sc.gc.ca/SDPServices
+operation.userNotFoundRedictURL=https://utils.hc-sc.gc.ca/GetAccess/Saml/SSO/Init?GAREASONCODE=-1&GARESOURCEID=ppeepidevAppRes&GAURI=https://ppe-epi.preprod.hc-sc.gc.ca/app&Reason=-1&APPID=ppeepidevAppRes&URI=https://ppe-epi.preprod.hc-sc.gc.ca/app
+operation.logoutURL=https://gateway-passerelle.preprod.hc-sc.gc.ca/HCPortal-PortailSC/logout.jsp
+operation.timeout.values={"inactivity": 1200000, "reactionTime": 180000, "sessionalive": 1200000, "logouturl": "/SGLogout"}
+operation.basePath=./
+operation.addNewAffiliatePath=/affiliate
+operation.clamAVURL=https://int-services3.preprod.hc-sc.gc.ca/SDPServices
+operation.ppeProductGroupsURL=${operation.baseUrl}/ppeProductGroups
+operation.dashboard.ppeRequestForAssistance=${operation.baseUrl}/rfa
+operation.dashboard.defaultEventFolderId=1
+
+#securegateway Filter options
+pathfinder.developmentMode=false
+pathfinder.BASEPROTOCOL_SHAREDENROLLMENTAPP=https://
+pathfinder.BASEDOMAIN_SHAREDENROLLMENTAPP=gateway-passerelle.preprod.hc-sc.gc.ca
+pathfinder.BASEPORT_SHAREDENROLLMENTAPP=443
+pathfinder.BASEURL_SHAREDENROLLMENTAPP=/HCPortal-PortailSC
+pathfinder.BASEURL_SHAREDENROLLMENTAPP_FR=/HCPortal-PortailSC
+pathfinder.BASEPROTOCOL_SASSCAPP=https://
+pathfinder.BASEDOMAIN_SASSCAPP=int-services2.preprod.hc-sc.gc.ca
+pathfinder.BASEPORT_SASSCAPP=443
+pathfinder.BASEURL_SASSCAPP=/SASSCApp
+pathfinder.BASEURL_SASSCAPP_FR=/SASSCApp
+pathfinder.secureGatewayApplicationIdentifier=59c9f37a2dc34789b357f3af01673416
+pathfinder.secureGatewayApplicationMoniker=PPE
+pathfinder.authenticationType=Basic
+pathfinder.authenticationString=cHBlLWFwcDpRd2UxMjMxMg==
+pathfinder.GCCF_LOGOUT_PAGE_URL=https://ers-preauth-ser.hc-sc.gc.ca/GetAccess/Saml/SLO/Init
+pathfinder.GCCF_SESSION_IDLE_TIMEOUT_PAGE_URL=https://ers-preauth-ser.hc-sc.gc.ca/GetAccess/IdleTimeout.html
+pathfinder.contentSecurityPolicy=default-src 'self' www.canada.ca www.googleapis.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' www.canada.ca www.googletagmanager.com www.google-analytics.com; img-src 'self' www.canada.ca data:; font-src www.canada.ca fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' www.canada.ca fonts.googleapis.com;
+pathfinder.exclude-filter=.js,.css,.ico
+pathfinder.secureGatewayDevModeCookieName=PAI_Temp
+pathfinder.secureGatewayLoginPage=/SGLogin
+pathfinder.secureGatewayLogoutPage=/SGLogout
+pathfinder.secureGatewayClearCookiesPage=/SGClearCookies
+
+#These properties are used for the Service Provider for GCCF integration
+pathfinder.GCCF_LOGOUT_USER_AGENT=Mozilla/5.0
+pathfinder.GCCF_HEADER_PAI_NAME=SCSAML_NAME_ID_VALUE
+pathfinder.GCCF_HEADER_ENTITY_ID_NAME=SCSAML_ISSUER_NAME
+pathfinder.SHARED_COOKIE_DOMAIN=hc-sc.gc.ca
+pathfinder.LANGUAGE_COOKIE_NAME=lang
+
+# Max file size.
+spring.servlet.multipart.max-file-size=250MB
+# Max request size.
+spring.servlet.multipart.max-request-size=250MB

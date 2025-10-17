@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{sdpLayouts/portalLayout}">
+<body>
+<div layout:fragment="content">
+  <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+  <!--/// Page Header Section ///-->
+  <div class="bg-gray-800 pb-40 md:pb-32"
+       style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+    <!--///////////////////////-->
+    <!--/// Header Template ///-->
+    <!--///////////////////////-->
+
+    <div th:insert="/menu/template_header :: template_header"></div>
+
+    <!--///////////////////////-->
+    <!--/ END Header Template /-->
+    <!--///////////////////////-->
+
+    <!--/// Page Header Section ///-->
+    <header class="pt-14 pb-8" id="bypass">
+      <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+        <div class="mb-2 md:flex md:items-center md:justify-between">
+          <!--// Left Side //-->
+          <div class="flex-1 min-w-0">
+            <!-- Header Text -->
+            <h1 class="mb-2 text-3xl font-medium leading-7 text-white sm:text-4xl"
+                th:utext="#{label.nationalDocumentRepository.pageTitle}">label.nationalDocumentRepository.pageTitle</h1>
+            <p class="mt-6 text-lg text-gray-400"><span th:utext="#{msg.nationalDocumentRepository.welcome}">msg.nationalDocumentRepository.welcome</span>
+            </p>
+            <p class="text-base mt-1 text-gray-400" th:utext="#{msg.nationalDocumentRepository.warning}">msg.nationalDocumentRepository.warning</p>
+            <p class="text-sm mt-1 text-gray-400" th:utext="#{msg.home.responseHub.subtext}">
+              msg.home.responseHub.subtext</p>                
+            <!-- END Header Text -->
+            <!-- Breadcrumbs -->
+            <!-- nav aria-label="Breadcrumb" class="ml-0.5 sm:flex">
+              <ol class="flex items-center space-x-2">
+                <li>
+                  <div class="flex items-center">
+                    <a class="text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                       href="#" th:utext="#{label.nav.home}">label.nav.home</a>
+                  </div>
+                </li>
+                <li>
+                  <div class="flex items-center">
+                    <svg aria-hidden="true" class="flex-shrink-0 h-5 w-5 text-gray-500"
+                         fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                      <path clip-rule="evenodd"
+                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                            fill-rule="evenodd"></path>
+                    </svg> <a
+                    class="ml-2 text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                    href="#" th:utext="#{label.nav.nationalDocumentRepository.breadcrumb}">label.nav.nationalDocumentRepository.breadcrumb</a>
+                  </div>
+                </li>
+              </ol>
+            </nav --><!-- END Breadcrumbs -->
+          </div>
+          <!--// END Left Side //-->
+          <!--// Right Side //-->
+          <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+            <div class="flex flex-col">
+
+              <!--/////////////////////////////////-->
+              <!--/// User Logout Menu Template ///-->
+              <!--/////////////////////////////////-->
+
+              <div th:insert="/menu/template_userlogout :: template_userlogout"></div>
+
+              <!--/////////////////////////////////-->
+              <!--/ END User Logout Menu Template /-->
+              <!--/////////////////////////////////-->
+
+            </div>
+
+          </div>
+          <!--// END Right Side //-->
+        </div>
+
+      </div>
+    </header>
+  </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+  <!--/// END Page Header Section ///-->
+  <!--/// Main Content of Web Page ///-->
+  <main class="-mt-32">
+
+    <!-- Main Content Wrapper  -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Loading Page -->
+      <div id="loadPage" class="border border-gray-300 bg-gray-900 bg-opacity-50 p-0 shadow-lg rounded-md">
+        <div th:insert="/includes/common/ldrdark :: loadingdark"></div>
+      </div>
+
+      <!-- Main 2 column grid -->
+      <div id="mainCols" class="grid grid-cols-1 gap-4 items-start lg:grid-cols-3 lg:gap-8" style="display: none;">
+        <!-- Left column -->
+        <div class="grid grid-cols-1 gap-4 lg:col-span-2">
+
+
+
+
+          <section aria-labelledby="quick_links_heading_nationaldocumentrepository"
+            class="bg-white overflow-hidden shadow-md rounded-lg divide-y divide-gray-200">
+            <div class="px-4 py-5 sm:px-6 lg:bg-gray-50 flex flex-col md:flex-row justify-between">
+              <!-- Content goes here -->
+
+
+              <div class="flex">
+                <h2 id="quick_links_heading_nationaldocumentrepository" class="text-lg leading-6 font-medium text-gray-900"
+                  th:utext="#{label.nav.nationalDocumentRepository.breadcrumb}">National Document Repository
+                </h2>
+              </div>
+
+              <div class="flex">
+                <span id="nationalDocumentRepositoryLatestRefresh" class="text-sm text-gray-600">Refreshed May 1, 2024 at 3:30pm
+                  EST</span>
+              </div>
+
+
+
+            </div>
+            
+            
+            <!-- event creation area -->
+            <div th:replace="/responseHub/eventComponent :: addEventFolder"></div>
+            
+            <!-- manage events -->
+            <div th:replace="/responseHub/eventComponent :: manageEventFolder"></div>
+
+
+            <!-- Active Events Folder Selector -->
+            <!-- div th:replace="/responseHub/nationalDocumentRepository :: activeEventFolderSelector"></div -->
+            <div th:replace="/responseHub/eventFolderComponent :: activeEventFolderSelector"></div>
+
+            <!-- Folder controls bar -->
+            <div th:replace="/responseHub/nationalDocumentRepository :: folderControlBar"></div>
+            
+            <!-- file upload area -->
+            <div th:replace="/responseHub/fileUploadComponent :: fileUpload"></div>
+
+            <div th:replace="/responseHub/nationalDocumentRepository :: attachmentList"></div>
+
+            <div th:replace="/responseHub/nationalDocumentRepository :: deleteFileConfirmation"></div>
+          </section>
+
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+
+        <!-- Right column -->
+        <div class="grid grid-cols-1 gap-4 order-last">
+
+
+
+
+
+
+          <!-- Shared Calendar links-->
+
+          <section aria-labelledby="quick_links_heading_sharedcalendar"
+            class="bg-white overflow-hidden shadow rounded-lg divide-y divide-gray-200">
+            <div class="px-4 py-5 sm:px-6 bg-gray-50 flex justify-between">
+              <!-- Content goes here -->
+              <h2 id="quick_links_heading_sharedcalendar" class="text-lg leading-6 font-medium text-gray-900"
+                th:utext="#{msg.home.sharedcalendartitle}">Shared Calendar</h2>
+              <button id="calendarEventAdd"
+                class="flex-shrink-1 inline-flex items-center px-3 py-.5 rounded-full shadow-sm text-sm border border-gray-400 font-semibold text-gray-700 hover:bg-slate-700 hover:text-white hover:border-transparent focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                type="button"><svg aria-hidden="true" class="-ml-1 mr-2 h-3 w-3" fill="currentColor"
+                  viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                  <path clip-rule="evenodd"
+                    d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"
+                    fill-rule="evenodd"></path>
+                </svg> <span th:utext="#{button.nationalDocumentRepository.event.addNew}">Add new</span>
+              </button>
+
+            </div>
+            <div class="px-4 py-5 sm:p-6 bg-white">
+              <div class="flow-root">
+                <div class="pb-4">
+                  <p class="text-sm" th:text="#{msg.nationalDocumentRepository.bluedot}"></p>
+                </div>                
+                <!-- Calendar Component -->
+                <div id="rhCalendar" class="text-center -mt-2">
+                  <!-- calcomponents -->
+                </div>                
+
+                <!-- Upcoming Events -->
+                <div class="flex justify-between mt-10 align-middle -mb-4">
+                  <p class="text-lg font-semibold my-auto pb-5" th:utext="#{msg.nationalDocumentRepository.upcomingevents}">Upcoming Events</p>
+                  <!-- p class="text-sm text-gray-500 my-auto">E-mail Alerts
+                    Bell icon
+                    <span class="inline-block float-right"><svg aria-hidden="true" class="ml-2 h-5 w-5 pt-.5 text-gray-400" fill="currentColor" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd" d="M439.39 362.29c-19.32-20.76-55.47-51.99-55.47-154.29 0-77.7-54.48-139.9-127.94-155.16V32c0-17.67-14.32-32-31.98-32s-31.98 14.33-31.98 32v20.84C118.56 68.1 64.08 130.3 64.08 208c0 102.3-36.15 133.53-55.47 154.29-6 6.45-8.66 14.16-8.61 21.71.11 16.4 12.98 32 32.1 32h383.8c19.12 0 32-15.6 32.1-32 .05-7.55-2.61-15.27-8.61-21.71zM67.53 368c21.22-27.97 44.42-74.33 44.53-159.42 0-.2-.06-.38-.06-.58 0-61.86 50.14-112 112-112s112 50.14 112 112c0 .2-.06.38-.06.58.11 85.1 23.31 131.46 44.53 159.42H67.53zM224 512c35.32 0 63.97-28.65 63.97-64H160.03c0 35.35 28.65 64 63.97 64z" fill-rule="evenodd"></path>
+                  </svg></span>
+                    
+                  </p-->
+                </div>
+
+                <!-- Events List -->
+                <!-- div id="eventPanel" class="divide-y divide-gray-100 mb-3">
+                </div -->
+                <div th:replace="/responseHub/eventCalendarComponent :: eventsPanel"></div>
+
+                <div th:replace="/responseHub/eventCalendarComponent :: deleteCalendarEventConfirmation"></div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- calendar event add area -->
+          <div th:replace="/responseHub/eventCalendarComponent :: addEvent"></div>
+
+          <!-- Member Directory -->
+
+
+          <section class="bg-white overflow-hidden shadow rounded-lg divide-y divide-gray-200">
+            <div class="px-4 py-5 sm:px-6 bg-gray-50">
+              <label for="memberDirectoryInput">
+                <span class="text-lg leading-6 font-medium text-gray-900 block"
+                th:utext="#{msg.nationalDocumentRepository.memberDirectory}">Member Directory</span>
+                <span class="text-sm block" th:utext="#{msg.nationalDocumentRepository.memberDirectory.placeholder}"></span>
+              </label>
+              <input id="memberDirectoryInput"
+                class="border-black-500 w-full text-gray-700 mb-3 mt-2 leading-tight border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white"
+                type="text" oninput="filterMemberDirectory()">
+              <div id="member-result-info" class="text-sm" role="status" aria-live="polite"></div>
+            </div>
+            <div id="memberDirectory" class="h-80 overflow-y-auto w-full" aria-label="Directory">
+              <div class="relative" th:each="num : ${#numbers.sequence(65, 90)}" th:id="${#conversions.convert(num, 'java.lang.Character')} + '-members'">
+
+                <div class="sticky top-0 z-0 border-y border-b-gray-200 border-t-gray-100 bg-gray-50 px-6 py-1.5 text-sm font-semibold leading-6 text-gray-900">
+                  <span class="sr-only" th:text="#{msg.nationalDocumentRepository.memberDirectory.description(${#conversions.convert(num, 'java.lang.Character')})}"></span>
+                  <span th:text="${#conversions.convert(num, 'java.lang.Character')}"></span>
+                </div>
+                <!-- MEMBERS of Alphabet Letter -->
+                <div class="divide-y divide-gray-100"></div>
+                <!-- END MEMBERS  of Alphabet Letter-->
+
+              </div>
+
+            </div>
+          </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <!--/// END Main Content of Web Page ///-->
+
+
+
+
+
+
+
+
+
+
+
+  <!--///////////////////////-->
+  <!--/// Footer Template ///-->
+  <!--///////////////////////-->
+
+
+  <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+  <!--///////////////////////-->
+  <!--/ END Footer Template /-->
+  <!--///////////////////////-->
+
+
+
+
+
+
+
+
+
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script>
+          jQuery('#clear-filters-btn').click(function () {
+              jQuery('.table-filter').val('');
+              jQuery('input.global_filter').val('');
+              table.columns().search('').draw();
+              filterGlobal();
+              updateClearAllFiltersButtonVisibility();
+          });
+    </script>
+    <script th:inline="javascript">
+      /*<![CDATA[*/
+          var memberDirectory = /*[[${memberDirectoryList}]]*/;
+          var prop = /*[[${mimeProperties}]]*/;
+      /*]]>*/
+    </script>
+  </div>
+</body>
+
+</html>

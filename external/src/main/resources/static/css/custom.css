@@ -1,0 +1,268 @@
+#productTypeFilterInHomePage {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+#productTypeFilterInHomePage label {
+  color: rgba(75, 85, 99);
+  margin-right: 1rem;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+#productTypeFilterInHomePage select {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-property: background-color, border-color, color, fill, stroke,
+    opacity, box-shadow, transform, filter, -webkit-backdrop-filter;
+  transition-property: background-color, border-color, color, fill, stroke,
+    opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-property: background-color, border-color, color, fill, stroke,
+    opacity, box-shadow, transform, filter, backdrop-filter,
+    -webkit-backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  width: 100%;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  display: block;
+  border-width: 1px;
+  border-radius: 0.375rem;
+  border-color: rgba(107, 114, 128, 0.8);
+  color: inherit;
+  text-transform: none;
+  background-color: #fff;
+}
+
+#productTypeFilterInHomePage select:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgba(16, 185, 129, var(--tw-ring-opacity));
+  --tw-ring-offset-width: 2px;
+  --tw-ring-offset-color: #f3f4f6;
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+    var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+    calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+    var(--tw-shadow, 0 0 #0000);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.rfaAuthorizationJuridiction {
+  font-weight: 700;
+}
+
+.main-navigation {
+  overflow: hidden;
+  position: relative;
+  padding: 0.25rem 1rem 0.25rem 1rem;
+  /* &::after {
+		 content: "";
+		 position: absolute;
+		 bottom: 16px;
+		 left: 0;
+		 width: 798px;
+		 height: 12px;
+		 background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2));
+		 z-index: 5;
+	}
+	*/
+}
+.main-navigation ul {
+  list-style: none;
+  padding: 0;
+}
+.main-navigation li {
+  float: left;
+  width: 12rem;
+  height: 4rem;
+  margin: 0.25rem 0 0 1rem;
+  position: relative;
+}
+.main-navigation li.active {
+  z-index: 6;
+  font-weight: bold;
+}
+.main-navigation a {
+  position: relative;
+  display: inline-block;
+  /*color: black;*/
+  width: 100%;
+  height: 100%;
+  /*font-family: 'Oswald', sans-serif;*/
+  /*text-transform: uppercase;*/
+  font-size: 1rem;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+.main-navigation svg {
+  width: 80%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.main-navigation span {
+  position: relative;
+  padding: 1rem 0 0 2rem;
+  z-index: 2;
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+.main-navigation .tab-1 {
+  z-index: 4;
+}
+.main-navigation .tab-1 svg {
+  /*fill: url(#tab-1-bg);*/
+}
+.main-navigation .tab-2 {
+  z-index: 3;
+}
+.main-navigation .tab-2 svg {
+  /*fill: url(#tab-2-bg);*/
+}
+.main-navigation .tab-3 {
+  z-index: 2;
+}
+.main-navigation .tab-3 svg {
+  /*fill: url(#tab-3-bg);*/
+}
+.main-navigation .tab-4 {
+  z-index: 1;
+}
+.main-navigation .tab-4 svg {
+  /*fill: url(#tab-4-bg);*/
+}
+
+.hide {
+  display: none !important;
+}
+
+.show {
+  display: block !important;
+}
+
+.btn-main:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* used for boxes around radio buttons when invalid */
+.radio-main {
+  padding-left: 0.25rem; /* 4px */
+  padding-right: 0.25rem; /* 4px */
+  border-width: 0px;
+  display: inline;
+}
+
+.radio-invalid {
+  padding-left: 0.25rem; /* 4px */
+  padding-right: 0.25rem; /* 4px */
+  border-width: 1px;
+  border-color: rgb(239 68 68);
+  display: inline;
+}
+
+.select2-container--default .select2-selection--multiple {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.select2-container--default.select2-container--focus
+  .select2-selection--multiple {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.select2-dropdown--above {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.select2-dropdown--below {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.select-invalid-custom {
+  border: 1px solid #ef4444 !important;
+}
+
+.tableQuantity {
+  width: 3em;
+  outline: solid;
+  outline-color: #9ca3af;
+}
+
+[id^="progressBar"] {
+  height: 1rem;
+}
+
+/* full Calendar overrides */
+.fc-daygrid-day-top {
+  display: block !important;
+}
+
+.fc-daygrid-day-events {
+  min-height: 1em !important;
+  margin-bottom: 0.5em !important;
+}
+
+.fc-daygrid-event-dot {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.blocker {
+  z-index: 3;
+}
+
+.fc-toolbar-title {
+  font-size: 1.125em !important;
+  font-weight: 600 !important;
+}
+.full-width-table {
+  width: 100% !important; /* Ensures the table takes up the full width of its container */
+}
+/*
+.fc-icon-chevron-left:before {
+  content: '\<' !important;
+}
+
+.fc-icon-chevron-right:before {
+  content: '\>' !important;
+}
+*/
+
+.fc .fc-scrollgrid-section-sticky > * {
+  z-index: auto !important;
+}
+
+#filter_global .dataTables_info {
+  background-color: #1c2534;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 25% 75%;
+}
+
+.file-name-ellipse {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#procurementDatatable td,
+tr {
+  min-width: 5rem;
+}

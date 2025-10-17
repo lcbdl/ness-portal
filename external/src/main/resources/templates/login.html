@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}">
+<head>
+<title>Secure Gateway developer login</title>
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+
+<!-- jQuery library -->
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+<!-- Latest compiled JavaScript -->
+<script
+	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+</head>
+<body>
+	<div layout:fragment="content">
+
+		<section>
+			<h1>Temporary Login</h1>
+			<h3>Dear Visitor,</h3>
+			<p>Enter an username to access the Portal and Secure Gateway.
+				UserName mimics the identifier from GCKey.</p>
+
+			<div class="wb-frmvld">
+				<form id="SGLoginForm" th:action="@{/SGLoginSubmit}"
+					th:object="${SGLoginForm}" method="post">
+
+					<div class="form-group">
+						<label for="username"><span class="field-name">User
+								name</span> <strong class="required">(required)</strong></label> <input
+							type="text" class="form-control" id="username" name="username" style="text-transform: uppercase;"
+							required="required" data-rule-maxlength="40"
+							data-rule-minlength="3" data-rule-maxWords="1" data-rule-alphanumeric="true" data-rule-nowhitespace="true"/>
+					</div>
+
+					<button class="btn btn-primary" type="submit">Submit</button>
+					<a class="btn btn-default" href="/SGClearCookies" role="button">clear
+						cookies</a>
+
+				</form>
+
+
+			</div>
+	</div>
+
+</body>
+</html>

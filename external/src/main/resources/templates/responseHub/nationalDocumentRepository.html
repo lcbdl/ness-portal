@@ -1,0 +1,292 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+<body>
+
+  <div th:fragment="activeEventFolderSelector" id="activeEventFolderSelector" class="bg-slate-200/70 px-4 py-5 sm:px-6 shadow-inner shadow-slate-200">
+
+              <!-- Title Section -->
+
+              
+              <div class="flex flex-row justify-between">
+                <p class="text-gray-900 text-base font-semibold my-auto flex flex-row"><span class="my-auto"><svg aria-hidden="true" class="mr-2 h-5 w-5 mt-.5 text-red-600" fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                  <path clip-rule="evenodd" d="M16 288c-11.4-19.8-11.4-44.2 0-64L108.3 64.2c11.4-19.8 32.6-32 55.4-32H348.3c22.9 0 44 12.2 55.4 32L496 224c11.4 19.8 11.4 44.2 0 64L403.7 447.8c-11.4 19.8-32.6 32-55.4 32H163.7c-22.9 0-44-12.2-55.4-32L16 288zm27.7-48c-5.7 9.9-5.7 22.1 0 32L136 431.8c5.7 9.9 16.3 16 27.7 16H348.3c11.4 0 22-6.1 27.7-16L468.3 272c5.7-9.9 5.7-22.1 0-32L376 80.2c-5.7-9.9-16.3-16-27.7-16l-184.6 0c-11.4 0-22 6.1-27.7 16L43.7 240zM256 128c8.8 0 16 7.2 16 16V272c0 8.8-7.2 16-16 16s-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM232 352a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z" fill-rule="evenodd"></path>
+                </svg></span><span class="my-auto">Active Events</span></p>
+                
+                <div class="flex flex-row space-x-3">
+                  <p class="text-gray-700 text-xs font-semibold my-auto">Archived events <span class="inline-block float-right"><svg aria-hidden="true" class="ml-2 h-5 w-5 text-gray-500" fill="currentColor" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd" d="M160 48V96H352V48c0-8.8-7.2-16-16-16H176c-8.8 0-16 7.2-16 16zM128 96V48c0-26.5 21.5-48 48-48H336c26.5 0 48 21.5 48 48V96h64c35.3 0 64 28.7 64 64v32.7c-5.3-.5-10.6-.7-16-.7s-10.7 .2-16 .7V160c0-17.7-14.3-32-32-32H368 144 64c-17.7 0-32 14.3-32 32v96H176h32H352h8.2c-8.1 9.8-15.2 20.6-21 32H208v48H322.9c-1.9 10.4-2.9 21.1-2.9 32H208c-17.7 0-32-14.3-32-32V288H32V416c0 17.7 14.3 32 32 32H339.2c5.9 11.4 12.9 22.2 21 32H64c-35.3 0-64-28.7-64-64V160c0-35.3 28.7-64 64-64h64zM496 480a112 112 0 1 0 0-224 112 112 0 1 0 0 224zm0-256a144 144 0 1 1 0 288 144 144 0 1 1 0-288zm0 64c8.8 0 16 7.2 16 16v48h32c8.8 0 16 7.2 16 16s-7.2 16-16 16H496c-8.8 0-16-7.2-16-16V304c0-8.8 7.2-16 16-16z" fill-rule="evenodd"></path>
+                  </svg></span></p>
+                <select id="archive" name="archive"
+                  class="transition ease-in-out duration-200 block w-min rounded-md border-0 py-1 pl-2 pr-10 text-gray-900 bg-gray-100 hover:bg-white ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-green-600 sm:text-sm sm:leading-6">
+                  <option selected="">Select archived event</option>
+                  <option>MPox Activation 2024</option>
+                  <option>Test Event 2</option>
+                </select>
+              </div>
+
+
+              </div>
+
+              <!-- Folder Buttons -->
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-5 mt-5">
+
+                <!-- Button ACTIVE -->
+                <a class="p-3 flex items-start rounded-lg bg-white border-2 border-green-600 shadow-md transition duration-200 ease-in-out"
+                  href="#"><svg aria-hidden="true" class="flex-shrink-0 h-10 w-10 text-yellow-600" data-icon="truck"
+                    data-prefix="fal" focusable="false" role="img" viewBox="0 0 576 512"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class=""
+                      d="M527.95 224H480v-48c0-26.51-21.49-48-48-48H272l-64-64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h385.057c28.068 0 54.135-14.733 68.599-38.84l67.453-112.464C588.24 264.812 565.285 224 527.95 224zM48 96h146.745l64 64H432c8.837 0 16 7.163 16 16v48H171.177c-28.068 0-54.135 14.733-68.599 38.84L32 380.47V112c0-8.837 7.163-16 16-16zm493.695 184.232l-67.479 112.464A47.997 47.997 0 0 1 433.057 416H44.823l82.017-136.696A48 48 0 0 1 168 256h359.975c12.437 0 20.119 13.568 13.72 24.232z"
+                      fill="currentColor"></path>
+                  </svg>
+                  <div class="ml-5">
+                    <p class="text-sm font-medium text-gray-900">NESS Steady State</p>
+                    <p class="mt-1 text-xs text-gray-500 ">1,203 Files - 1.8GB</p>
+                    <p class="mt-1 text-gray-400" style="font-size: 11px">Modified September 2, 2024</p>
+                  </div>
+                </a>
+                <!-- END Button -->
+
+                <!-- Button -->
+                <a class="p-3 flex items-start rounded-lg bg-white hover:bg-gray-50 border border-gray-300 hover:border-gray-500 transition duration-200  ease-in-out"
+                  href="#"><svg aria-hidden="true" class="flex-shrink-0 h-10 w-10 text-indigo-600/50" data-icon="truck"
+                    data-prefix="fal" focusable="false" role="img" viewBox="0 0 576 512"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class=""
+                      d="M194.74 96l54.63 54.63c6 6 14.14 9.37 22.63 9.37h192c8.84 0 16 7.16 16 16v224c0 8.84-7.16 16-16 16H48c-8.84 0-16-7.16-16-16V112c0-8.84 7.16-16 16-16h146.74M48 64C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48H272l-54.63-54.63c-6-6-14.14-9.37-22.63-9.37H48z"
+                      fill="currentColor"></path>
+                  </svg>
+                  <div class="ml-5">
+                    <p class="text-sm font-medium text-gray-900">COVID-19 Responsive</p>
+                    <p class="mt-1 text-xs text-gray-500">421 Files - 21.4GB</p>
+                    <p class="mt-1 text-xs text-gray-400" style="font-size: 11px">Modified April 29, 2024</p>
+                  </div>
+                </a>
+                <!-- END Button -->
+
+                <!-- Button -->
+                <a class="p-3 flex items-start rounded-lg bg-white hover:bg-gray-50 border border-gray-200 hover:border-gray-500 transition duration-200 ease-in-out"
+                  href="#"><svg aria-hidden="true" class="flex-shrink-0 h-10 w-10 text-red-600/50" data-icon="truck"
+                    data-prefix="fal" focusable="false" role="img" viewBox="0 0 576 512"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class=""
+                      d="M194.74 96l54.63 54.63c6 6 14.14 9.37 22.63 9.37h192c8.84 0 16 7.16 16 16v224c0 8.84-7.16 16-16 16H48c-8.84 0-16-7.16-16-16V112c0-8.84 7.16-16 16-16h146.74M48 64C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48H272l-54.63-54.63c-6-6-14.14-9.37-22.63-9.37H48z"
+                      fill="currentColor"></path>
+                  </svg>
+                  <div class="ml-5">
+                    <p class="text-sm font-medium text-gray-900">Wildfire Response</p>
+                    <p class="mt-1 text-xs text-gray-500">12 Files - 0.4GB</p>
+                    <p class="mt-1 text-xs text-gray-400" style="font-size: 11px">Modified April 4, 2024</p>
+                  </div>
+                </a>
+                <!-- END Button -->
+
+
+              </div>
+  </div>
+
+  <div th:fragment="folderControlBar" id="folderControlBar" class="flex flex-col md:flex-row md:justify-between px-4 py-5 sm:px-6 bg-gray-50">
+
+              <div class="flex flex-shrink-0 w-full md:max-w-[75%]">
+                <div class="mr-4 my-auto">
+                  <svg aria-hidden="true" class="flex-shrink-0 h-8 w-8 text-gray-400" data-icon="truck"
+                    data-prefix="fal" focusable="false" role="img" viewBox="0 0 576 512"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class=""
+                      d="M32 16C32 7.2 24.8 0 16 0S0 7.2 0 16v96V368c0 26.5 21.5 48 48 48H256V384H48c-8.8 0-16-7.2-16-16V128H256V96H32V16zM394.7 32l21.7 21.7C423 60.3 432 64 441.3 64H544V192H320V32l74.7 0zM288 32V192c0 17.7 14.3 32 32 32H544c17.7 0 32-14.3 32-32V64c0-17.7-14.3-32-32-32H441.3c-.8 0-1.7-.3-2.3-.9L417.4 9.4c-6-6-14.1-9.4-22.6-9.4H320c-17.7 0-32 14.3-32 32zm32 288h74.7l21.7 21.7C423 348.3 432 352 441.3 352H544V480H320V320zm-32 0V480c0 17.7 14.3 32 32 32H544c17.7 0 32-14.3 32-32V352c0-17.7-14.3-32-32-32H441.3c-.8 0-1.7-.3-2.3-.9l-21.7-21.7c-6-6-14.1-9.4-22.6-9.4H320c-17.7 0-32 14.3-32 32z"
+                      fill="currentColor"></path>
+                  </svg>
+                </div>
+
+                <div class="overflow-hidden">
+                  <p id="eventFolderName" class="font-medium text-base truncate">NESS Steady State</p>
+                </div>
+              </div>
+
+
+              <div th:if="${isAdmin}" class="flex flex-row space-x-3 mt-5 md:my-auto">
+                <!--<button
+                  class="flex-shrink-0  md:ml-3 inline-flex items-center px-4 py-1.5 border border-transparent rounded-md  text-sm font-medium text-gray-700 hover:text-gray-900 bg-gray-50 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                  type="button"><svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4" fill="currentColor"
+                    viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                      d="M257.5 445.1l-22.2 22.2c-9.4 9.4-24.6 9.4-33.9 0L7 273c-9.4-9.4-9.4-24.6 0-33.9L201.4 44.7c9.4-9.4 24.6-9.4 33.9 0l22.2 22.2c9.5 9.5 9.3 25-.4 34.3L136.6 216H424c13.3 0 24 10.7 24 24v32c0 13.3-10.7 24-24 24H136.6l120.5 114.8c9.8 9.3 10 24.8.4 34.3z"
+                      fill-rule="evenodd"></path>
+                  </svg> <span th:utext="#{button.back}">Back</span></button>
+
+                <button
+                  class="flex-shrink-0  md:ml-3 inline-flex items-center px-4 py-1.5 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-yellow-700 hover:bg-yellow-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                  type="button"><svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4" fill="currentColor"
+                    viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                      d="M464 128H272l-64-64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48zm-96 168c0 8.84-7.16 16-16 16h-72v72c0 8.84-7.16 16-16 16h-16c-8.84 0-16-7.16-16-16v-72h-72c-8.84 0-16-7.16-16-16v-16c0-8.84 7.16-16 16-16h72v-72c0-8.84 7.16-16 16-16h16c8.84 0 16 7.16 16 16v72h72c8.84 0 16 7.16 16 16v16z"
+                      fill-rule="evenodd"></path>
+                  </svg> <span th:utext="#{button.nationalDocumentRepository.addFolder}">Add folder</span></button>-->
+
+                <button id="addFile"
+                class="flex-shrink-0 mt-2 md:ml-3 inline-flex items-center px-4 py-1.5 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-cyan-800 hover:bg-cyan-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                type="button"><svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4" fill="currentColor"
+                    viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                      d="M384 121.9v6.1H256V0h6.1c6.4 0 12.5 2.5 17 7l97.9 98c4.5 4.5 7 10.6 7 16.9zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm48 140c0-6.6-5.4-12-12-12h-60v-60c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v60h-60c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h60v60c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12v-60h60c6.6 0 12-5.4 12-12v-40z"
+                      fill-rule="evenodd"></path>
+                  </svg> <!-- a href="#fileUploadArea" rel="modal:open"--><span th:utext="#{button.nationalDocumentRepository.addFile}">Add file</span><!--/a--></button>
+              </div>
+  </div>
+
+  <div th:fragment="calendarEventAddArea" id="calendarEventAddArea" tabindex="-1" aria-hidden="true" class="modal">
+    <h3>Add Event</h3>
+    <input type="text" id="eventTitle" placeholder="Event Title" />
+    <input type="text" id="eventTopic" placeholder="Event Topic" />
+    <input type="text" id="eventOrganizer" placeholder="Event Organizer" />
+    <input type="text" id="eventLocation" placeholder="Event Location" />
+    <div>Start time:
+      <input type="text" id="eventStart" value="" placeholder="Start Date" />
+    </div>
+    <div>Duration:
+      <select style="border-width: thin;" id="eventDurationList">
+        <option value="0" selected disabled></option>
+        <option value="1">30min</option>
+        <option value="2">1hr</option>
+        <option value="3">2hr</option>
+      </select>
+    </div>
+    <div>End time:
+      <input type="text" id="eventEnd" value="" placeholder="End Date" />
+    </div>
+    <div class="pt-8">
+      <div class="flex justify-end">
+        <a href="#" rel="modal:close"><button type="button" id="addEvent_cancelBtn" class="flex-shrink-0 mb-4 md:mb-0 inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm hover:shadow-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-gray-600 transition ease-in-out">
+          Cancel
+        </button></a>
+        <a href="#" rel="modal:close"><button type="button" id="addEvent_submitBtn" class="btn-main flex-shrink-0 mb-4 md:mb-0 ml-3 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm hover:shadow-md text-sm font-medium text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-green-700 transition ease-in-out"><svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4" fill="currentColor" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+          <path d="M384 121.941V128H256V0h6.059c6.365 0 12.47 2.529 16.971 7.029l97.941 97.941A24.005 24.005 0 0 1 384 121.941zM248 160h136v328c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V24C0 10.745 10.745 0 24 0h200v136c0 13.2 10.8 24 24 24zm65.296 109.732l-28.169-28.398c-4.667-4.705-12.265-4.736-16.97-.068L162.12 346.45l-45.98-46.352c-4.667-4.705-12.266-4.736-16.971-.068L70.772 328.2c-4.705 4.667-4.736 12.265-.068 16.97l82.601 83.269c4.667 4.705 12.265 4.736 16.97.068l142.953-141.805c4.705-4.667 4.736-12.265.068-16.97z" fill-rule="evenodd" clip-rule="evenodd"></path>
+        </svg> <span>Add event</span></button></a>
+      </div>
+    </div>
+  </div>
+
+  <div th:fragment="deleteFileConfirmation" id="deleteFileConfirmation" class="fixed no-scroll z-30 inset-0 overflow-y-auto hidden" aria-modal="true" aria-labelledby="deletefile-modal-title" aria-describedby="deletefile-modal-desc" aria-label="" role="alertdialog">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity" aria-hidden="true"></div>
+      <!-- Controls orientation of modal window -->
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen sm:v-screen" aria-hidden="true">&ZeroWidthSpace;</span>
+      <div
+        class="inline-block align-middle bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+        <div class="sm:block absolute top-0 right-0 pt-4 pr-4">
+          <!-- The close icon on the top right -->
+          <button type="button" id="deleteFile_dismissBtn"
+                  class="btn bg-white rounded-md text-gray-600 hover:text-gray-700 hover:outline-none hover:ring-2 hover:ring-offset-2 hover:ring-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700">
+            <span class="sr-only">[[#{label.nationalDocumentRepository.removeFile.modalClose}]]</span>
+            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+              </path>
+            </svg>
+          </button>
+        </div>
+        <div class="">
+          <div class="flex flex-row space-x-3">
+            <div class="pt-1">
+              <!-- Icon on top left -->
+              <svg aria-hidden="true" class="-ml-1 mr-1 h-4 w-4 my-auto" fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M0 84V56c0-13.3 10.7-24 24-24h112l9.4-18.7c4-8.2 12.3-13.3 21.4-13.3h114.3c9.1 0 17.4 5.1 21.5 13.3L312 32h112c13.3 0 24 10.7 24 24v28c0 6.6-5.4 12-12 12H12C5.4 96 0 90.6 0 84zm415.2 56.7L394.8 467c-1.6 25.3-22.6 45-47.9 45H101.1c-25.3 0-46.3-19.7-47.9-45L32.8 140.7c-.4-6.9 5.1-12.7 12-12.7h358.5c6.8 0 12.3 5.8 11.9 12.7z" fill-rule="evenodd"></path>
+              </svg>
+            </div>
+            <!-- The title -->
+            <div>
+              <h3 id="deletefile-modal-title" class="text-lg leading-6 font-bold text-gray-900">[[#{label.nationalDocumentRepository.removeFile.modalTitle}]]</h3>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+            <div class="sm:col-span-6">
+              <div
+                class="mt-1 flex justify-center px-6 pt-5 pb-6 border-0 border-gray-300 border-dashed rounded-md transition ease-in-out">
+                <div id="deletefile-modal-desc" class="text-sm sm:text-base space-y-1 text-left">
+                  <!-- The desc -->
+                  <p class="text-gray-900 py-2">
+                    [[#{label.nationalDocumentRepository.removeFile.modalDesc}]]
+                  </p>
+                  <!-- The selected file -->
+                  <label for="currentSelectedFile" class="block text-sm font-medium text-gray-700">[[#{label.nationalDocumentRepository.removeFile.modalSelectedFile}]]</label>
+                  <div class="mt-1">
+                    <textarea id="currentSelectedFile" name="currentSelectedFile" aria-readonly="true" readonly
+                              class="mt-1 block w-full border border-black-600 ring-1 ring-gray-500 rounded-md shadow-sm py-1.5 px-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700"
+                              style="height: 40px;"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 -mx-6 -mb-6 bg-gray-100 px-6 py-6 sm:py-3 sm:flex sm:flex-row-reverse">
+          <div class="sm:flex sm:flex-row">
+            <!-- Delete File -->
+            <button id="deleteFile_confirmBtn" type="button"
+                    class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-700 text-base font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 sm:mr-3 sm:w-auto sm:text-sm">
+              <svg aria-hidden="true" class="-ml-1 mr-1 h-4 w-4 my-auto" fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M0 84V56c0-13.3 10.7-24 24-24h112l9.4-18.7c4-8.2 12.3-13.3 21.4-13.3h114.3c9.1 0 17.4 5.1 21.5 13.3L312 32h112c13.3 0 24 10.7 24 24v28c0 6.6-5.4 12-12 12H12C5.4 96 0 90.6 0 84zm415.2 56.7L394.8 467c-1.6 25.3-22.6 45-47.9 45H101.1c-25.3 0-46.3-19.7-47.9-45L32.8 140.7c-.4-6.9 5.1-12.7 12-12.7h358.5c6.8 0 12.3 5.8 11.9 12.7z" fill-rule="evenodd"></path>
+              </svg>
+              [[#{label.nationalDocumentRepository.removeFile.modalConfirm}]]
+            </button>
+            <!-- Keep File -->
+            <button id="deleteFile_cancelBtn" type="button"
+               class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm">
+              [[#{label.nationalDocumentRepository.removeFile.modalAbandon}]]
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:fragment="attachmentList" id="attachmentList" class="attachmentlist">
+    <!-- Table -->
+        <div th:replace="/includes/dashboard/paginateSimple :: paginateData"></div>
+        <table class="display divide-y divide-gray-300" style="width: 100%;" id="attachmentTable">
+          <thead>
+          <tr>
+            <th scope="col" th:id="fileName" class="py-3.5 pl-4 pr-3 text-left text-base font-semibold text-gray-900 sm:pl-6 lg:pl-8" th:utext="#{label.responseHub.file.file_name}">File name</th>
+            <th scope="col" th:id="mimeType" class="px-1 py-3.5 text-left text-base font-semibold text-gray-900" th:utext="#{label.responseHub.file.file_type}">File type</th>
+            <th scope="col" th:id="owner" class="px-1 py-3.5 text-left text-base font-semibold text-gray-900" th:utext="#{label.responseHub.file.owner}">Owner</th>
+            <th scope="col" th:id="lastUpdateDate" class="px-1 py-3.5 text-left text-base font-semibold text-gray-900" th:utext="#{label.responseHub.file.modified}">Modified</th>
+            <th scope="col" class="py-3.5 text-left text-base font-semibold text-gray-900" th:utext="#{label.datatable.header.action}">Action</th>
+            <th scope="col" class="text-wrap py-3.5 text-left text-base font-semibold text-gray-900" th:utext="#{label.datatable.header.moreInfo}">More Info</th>
+          </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 bg-white">
+            <!-- FILE ROW  -->
+            <tr th:each="attachment, iStat:${requestAttachments}">
+              <td class="whitespace-nowrap py-5 pl-4 pr-3 text-sm  text-gray-900 sm:pl-16 lg:pl-18">
+                <div class="flex flex-row">
+                  <img th:alt="${mimeConfig.getMimeIcon(attachment.mimeType)}" class="-ml-1 mr-1 h-4 w-4 my-auto" th:src="@{'/img/'+${mimeConfig.getMimeIcon(attachment.mimeType)}}">
+                  <span th:text="${attachment.fileName}"></span>
+                </div>
+              </td>
+              <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"><span th:text="${#strings.toUpperCase(attachment.fileType)}"></span></td>
+              <td class="whitespace-nowrap px-2 py-3 text-sm text-gray-500">NESS</td>
+              <td class="whitespace-nowrap px-2 py-3 text-sm text-gray-500 "><span th:text="${attachment.lastUpdateDate}"></span></td>
+              <td th:id="${'action-' + iStat.index}" th:attr="data-testid=${iStat.index}" class="control relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6 lg:pr-8"></td>
+              <td class="control relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6 lg:pr-8"></td>
+            </tr>
+            <!-- END FILE ROW  -->
+          </tbody>
+        </table>
+    <script th:inline="javascript">
+      /*<![CDATA[*/
+      var crid = /*[[${crid}]]*/;
+      var isAdmin = /*[[${isAdmin}]]*/;
+      var messageButtonCollapserow = [[#{button.collapserow}]];
+      var messageButtonExpandrow = [[#{button.expandrow}]];
+      var messageButtonRow = [[#{button.row}]];
+      var messageMoreInfo = [[#{label.datatable.header.moreInfo}]];
+      jQuery(document).ready(function(){
+        refreshTable();
+      });
+      /*]]>*/
+    </script>
+
+  </div>
+
+</body>

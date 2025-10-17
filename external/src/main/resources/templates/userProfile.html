@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{sdpLayouts/masterLayout}">
+<body>
+	<div layout:fragment="sdpContent">
+
+		<p>--------Ref: https://github.com/thymeleaf/thymeleaf-extras-springsecurity--------</p>
+		<div sec:authorize="isAuthenticated()">User is authenticated</div>
+		<div sec:authorize="hasRole('ROLE_MANAGER')">content is for MANAGER only <a th:href="@{/manager/home}">Manager Home</a></div>
+		<div sec:authorize="hasRole('ROLE_USER')">content for all USERs</div>
+
+		<p>User info:</p>
+		<div>Name (sec:authentication="name"): <span sec:authentication="name">Bob</span></div>
+		<div>Name (${#authentication.name}): <span th:utext="${#authentication.name}"></span></div>
+		<!-- <div>Roles (sec:authentication="principal.authorities"): <span sec:authentication="principal.authorities">[ROLE_A, ROLE_B]</span></div> -->		
+
+	</div>
+</body>
+</html>

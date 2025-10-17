@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{sdpLayouts/portalLayout}">
+
+<body>
+<svg th:replace="/includes/dashboard/rfaTabs :: svgs"></svg>
+<div layout:fragment="content">
+  <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+  <!--/// Page Header Section ///-->
+  <div class="bg-gray-800 pb-40 md:pb-32"
+       style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+    <!--///////////////////////-->
+    <!--/// Header Template ///-->
+    <!--///////////////////////-->
+
+    <div th:insert="/menu/template_header :: template_header"></div>
+
+    <!--///////////////////////-->
+    <!--/ END Header Template /-->
+    <!--///////////////////////-->
+
+    <!--/// Page Header Section ///-->
+    <header class="pt-14 pb-8" id="bypass">
+      <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+        <div class="mb-2 md:flex md:items-center md:justify-between">
+          <!--// Left Side //-->
+          <div class="flex-1 min-w-0">
+            <!-- Header Text -->
+            <h1 class="mb-2 text-3xl font-medium leading-7 text-white sm:text-4xl" th:text="#{label.rfa.title}">RFA POC</h1>
+            <!-- END Header Text -->
+            <!-- Breadcrumbs -->
+            <nav aria-label="Breadcrumb" class="ml-0.5 sm:flex">
+              <ol class="flex items-center space-x-2">
+                <!-- Hyperlinked Line Item -->
+                <li>
+                  <div class="flex items-center">
+                    <a class="text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                       th:href="@{/}" th:utext="#{label.nav.home}">label.nav.home</a>
+                  </div>
+                </li><!-- END Hyperlinked Line Item -->
+                <!-- Hyperlinked Line Item (Current Page) -->
+                <li>
+                  <div class="flex items-center">
+                    <svg aria-hidden="true" class="flex-shrink-0 h-5 w-5 text-gray-500"
+                         fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                      <path clip-rule="evenodd"
+                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                            fill-rule="evenodd"></path>
+                    </svg> <a
+                    class="ml-2 text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                    href="#" th:text="#{label.rfa.title}">RFA POC</a>
+                  </div>
+                </li><!-- END Hyperlinked Line Item (Current Page) -->
+              </ol>
+            </nav><!-- END Breadcrumbs -->
+          </div>
+          <!--// END Left Side //-->
+          <!--// Right Side //-->
+          <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+            <div class="flex flex-col">
+
+              <!--/////////////////////////////////-->
+              <!--/// User Logout Menu Template ///-->
+              <!--/////////////////////////////////-->
+
+              <div th:insert="/menu/template_userlogout :: template_userlogout"></div>
+
+              <!--/////////////////////////////////-->
+              <!--/ END User Logout Menu Template /-->
+              <!--/////////////////////////////////-->
+
+            </div>
+
+          </div>
+          <!--// END Right Side //-->
+        </div>
+
+      </div>
+    </header>
+  </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+  <!--/// END Page Header Section ///-->
+  <!--/// Main Content of Web Page ///-->
+  <main class="-mt-32">
+
+    <!-- Main Content Wrapper  -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- //// File Upload Section //// -->
+
+      <!-- // General File Upload Content Container // -->
+      <div id="rfaMainContainer" class="bg-white rounded-lg overflow-hidden shadow-lg">
+
+        <!-- Header -->
+        <div class="px-4 py-5 sm:px-6 bg-gray-100 border-b border-gray-200">
+          <div class="flex">
+            <nav role="navigation" class="main-navigation">
+              <ul>
+                <li class="tab-1">
+                  <a class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out" href="/authorization">
+                    <span th:text="#{label.rfa.authorization}">Authorization</span>
+                    <svg viewBox="0 0 122 40">
+                      <use xlink:href="#tab-shape"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="tab-2">
+                  <a class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out" href="/contactInformation">
+                    <span th:text="#{label.rfa.contactinfo}">Contact Information</span>
+                    <svg viewBox="0 0 122 40">
+                      <use xlink:href="#tab-shape"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="tab-3">
+                  <a class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out" href="/requestForm">
+                    <span th:text="#{label.rfa.requestform}">Request Form</span>
+                    <svg viewBox="0 0 122 40">
+                      <use xlink:href="#tab-shape"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="tab-4 active">
+                    <span th:text="#{label.rfa.review}">Review</span>
+                    <svg viewBox="0 0 122 40">
+                      <use xlink:href="#tab-shape"></use>
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+        <!-- END Header -->
+
+
+        <div class="main-content">
+
+          <section id="review" class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8 show">
+            <div class="">
+              <form th:action="@{/confirmation}" class="space-y-8 divide-y divide-gray-200">
+                <div class="space-y-8">
+                  <div>
+                    <h3 class="text-lg leading-6 font-medium text-gray-900" th:text="#{label.rfa.review}">Review</h3>
+                    <p class="mt-1 text-sm text-gray-500" th:text="#{label.rfa.review.message1}">Please review the items below and ensure everything is correct
+                      before submitting.</p>
+                  </div>
+                  <h4 class="text-md leading-7 font-medium text-gray-900" th:text="#{label.rfa.contactinfo.request}">Official Request for Assistance</h4>
+
+                  <div class="grid grid-cols-6 gap-6">
+
+                    <div class="col-span-6 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700" th:text="#{label.rfa.review.message2}">Date requested assets are needed
+                        for</label>
+                    </div>
+                    <div class="col-span-6 sm:col-span-2">
+                      <span><label id="pg4RequestedDate" class="block text-sm font-medium text-gray-700"></label></span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-6 gap-6">
+
+                    <div class="col-span-6 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700" th:text="#{label.rfa.contactinfo.request.authority}">Provincial Authority/OGD
+                        Authority</label>
+
+                    </div>
+                    <div class="col-span-6 sm:col-span-2">
+                      <span><label id="pg4ProvincialAuthority" class="block text-sm font-medium text-gray-700"></label></span>
+                    </div>
+
+
+                  </div>
+
+                  <div class="grid grid-cols-6 gap-6">
+
+                    <div class="col-span-6 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700" th:text="#{label.rfa.contactinfo.request.name}">Name of Requestor</label>
+
+                    </div>
+                    <div class="col-span-6 sm:col-span-2">
+                      <span><label id="pg4RequestorName" class="block text-sm font-medium text-gray-700"></label></span>
+                    </div>
+
+
+                  </div>
+
+                  <div class="grid grid-cols-6 gap-6">
+
+                    <div class="col-span-6 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700" th:text="#{label.rfa.review.email}">Contact Email</label>
+
+                    </div>
+                    <div class="col-span-6 sm:col-span-2">
+                      <span><label id="pg4ContactEmail" class="block text-sm font-medium text-gray-700"></label></span>
+                    </div>
+
+
+                  </div>
+
+                  <div class="grid grid-cols-6 gap-6">
+
+                    <div class="col-span-6 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700" th:text="#{label.rfa.review.phone}">Contact Phone Number</label>
+
+                    </div>
+                    <div class="col-span-6 sm:col-span-2">
+                      <span><label id="pg4ContactPhone" class="block text-sm font-medium text-gray-700"></label></span>
+                    </div>
+
+
+                  </div>
+
+                  <hr />
+
+                  <h4 class="text-md leading-7 font-medium text-gray-900" th:text="#{label.rfa.review.receipt}">Receipt of Supplies</h4>
+
+                  <div class="grid grid-cols-6 gap-6">
+
+                    <div class="col-span-6 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700" th:text="#{label.rfa.review.recipient}">Name of Recipient</label>
+
+                    </div>
+                    <div class="col-span-6 sm:col-span-2">
+                      <span><label id="pg4RecipientName" class="block text-sm font-medium text-gray-700"></label></span>
+                    </div>
+
+
+                  </div>
+
+                  <div class="grid grid-cols-6 gap-6">
+
+                    <div class="col-span-6 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700" th:text="#{label.rfa.contactinfo.phone}">Phone Number</label>
+
+                    </div>
+                    <div class="col-span-6 sm:col-span-2">
+                      <span><label id="pg4RecipientPhone" class="block text-sm font-medium text-gray-700"></label></span>
+                    </div>
+
+
+                  </div>
+
+                  <div class="grid grid-cols-6 gap-6">
+
+                    <div class="col-span-6 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700" th:text="#{label.rfa.review.address}">Delivery Address</label>
+
+                    </div>
+                    <div class="col-span-6 sm:col-span-2">
+                      <span><label id="pg4DeliveryAddress" class="block text-sm font-medium text-gray-700"></label></span>
+                    </div>
+
+
+                  </div>
+
+                  <hr />
+
+
+                  <h4 class="text-md leading-7 font-medium text-gray-900" th:text="#{label.rfa.requestform.selected_assets}">Selected Assets</h4>
+
+                  <div class="bg-white rounded-lg overflow-hidden shadow-lg" id="dataTableContainer2">
+
+                    <div th:replace="/includes/dashboard/tableCaption :: tableCaptionId ('reviewAssets')"></div>
+                    <table class="display hidden" id="reviewAssetsTable" style="width:100%" aria-labelledby="tableCaption">
+                      <thead>
+                      <tr>
+                        <th th:text="#{label.datatable.quantity}">Quantity</th>
+                        <th data-name="productType" th:text="#{label.datatable.type}">label.datatable.type</th>
+                        <th data-name="category" th:text="#{label.datatable.category}">label.datatable.category</th>
+                        <th data-name="size" th:text="#{label.datatable.size}">label.datatable.size</th>
+                        <th data-name="quality" th:text="#{label.datatable.quality}">label.datatable.quality</th>
+                        <th data-name="supplier" th:text="#{label.datatable.supplier}">label.datatable.supplier</th>
+                        <th th:text="#{label.datatable.manufacturer}">label.datatable.manufacturer</th>
+                        <th th:text="#{label.datatable.attribute}">label.datatable.attribute</th>
+                        <th th:text="#{label.datatable.model}">label.datatable.model</th>
+                      </tr>
+                      </thead>
+                      <tbody>
+                      <tr th:each="rec : ${reviewAssets}">
+                        <td></td>
+                        <td th:text="${rec.assetType}"></td>
+                        <td th:text="${rec.productCategory}"></td>
+                        <td th:text="${rec.productSize}"></td>
+                        <td th:text="${rec.productQuality}"></td>
+                        <td th:text="${rec.supplier}"></td>
+                        <td th:text="${rec.manufacturer}"></td>
+                        <td th:text="${rec.productAttribute}"></td>
+                        <td th:text="${rec.productModel}"></td>
+                      </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="pt-8">
+                    <div class="grid grid-cols-2 gap-4">
+                      <div class="flex items-start col-span-6 sm:col-span-1">
+                        <button type="button" onClick="backReview();" class="bg-gray-100 hover:bg-gray-300 text-black py-2 px-4 text-sm font-medium rounded-md shadow-sm" th:text="#{button.back}">
+                          Go Back
+                        </button>
+                      </div>
+                      <div class="flex justify-end col-span-6 sm:col-span-1">
+                        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm" th:text="#{button.submit}">
+                          Submit
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </section>
+
+
+        </div>
+
+        <!-- END content section-->
+
+
+      </div>
+      <!-- // END General File Upload Content Container // -->
+
+      <!-- //// END File Upload Section //// -->
+
+    </div>
+    <!-- END Main Content Wrapper -->
+
+
+
+  </main>
+  <!--/// END Main Content of Web Page ///-->
+
+
+
+
+
+
+
+
+
+
+
+  <!--///////////////////////-->
+  <!--/// Footer Template ///-->
+  <!--///////////////////////-->
+
+
+  <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+  <!--///////////////////////-->
+  <!--/ END Footer Template /-->
+  <!--///////////////////////-->
+
+  <script th:inline="javascript">
+    var messageButtonCollapserow = [[#{button.collapserow}]];
+    var messageButtonExpandrow = [[#{button.expandrow}]];
+    var messageButtonRow = [[#{button.row}]];
+    var messageMoreInfo = [[#{label.datatable.header.moreInfo}]];
+  </script>
+</div>
+</body>
+
+</html>

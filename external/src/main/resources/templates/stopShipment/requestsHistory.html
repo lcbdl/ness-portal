@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{sdpLayouts/masterLayout}">
+<body>
+	<div layout:fragment="sdpContent">
+
+		<div id="Menu1" style="display: none;">
+			<section class="alert alert-success mrgn-tp-md"
+				style="padding: 5px 0 5px 20px !important;"
+				th:if="${isSSReqSubmitted}">
+				<div class="h3" th:utext="#{msg.confirmation.success}">Success</div>
+				<p th:utext="#{msg.confirmation.submitStopShipmentReqSuccess}">Success
+					message</p>
+			</section>
+		</div>
+
+		<div class="col-md-12 col-lg-12 col-sm-12 mrgn-tp-md">
+			<ul class="list-unstyled accordion">
+
+				<li>
+					<details
+						class="row row mrgn-rght-sm cmmn-hdr-ftr acc-group" open="open">
+						<summary class="wb-toggle tgl-tab">
+							Active Stop shipment requests by product
+						</summary>
+						<section class="in-blck">
+							<form id="stopShipmentReqHistoryForm"
+								th:action="@{/cancelStopShipmentRequests}" method="post">
+
+								<div class="row col-md-12 col-lg-12 col-sm-12 mrgn-tp-lg">
+									<table class="wb-tables table table-striped table-hover"
+										id="activeRequestsTable"
+										data-wb-tables='{ "order": [1, "desc"],
+										"pageLength": 50,
+										"columnDefs": [{
+											"targets": 0,
+											"searchable": false,
+											"orderable": false,
+											"className": "dt-body-center"
+										}]}'>
+										<thead>
+											<tr>
+												<th><input name="select_all" id="selectAll" type="checkbox" value="0"></th>
+												<th th:text="#{label.stopShipment.datatable.reqRefNumber}">Reference number</th>
+												<th th:text="#{label.stopShipment.datatable.type}">ProdType</th>
+												<th th:text="#{label.stopShipment.datatable.category}">ProdCategory</th>
+												<th th:text="#{label.stopShipment.datatable.size}">Size</th>
+												<th th:text="#{label.stopShipment.datatable.quality}">Quality</th>
+												<th th:text="#{label.stopShipment.datatable.manufacturer}">Manufacturer</th>
+												<th th:text="#{label.stopShipment.datatable.modelNumber}">Model Number</th>
+												<th th:text="#{label.stopShipment.datatable.submitter}">Who submitted</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr th:each="rec : ${activeRequests}">
+												<td><label> <input type="checkbox"
+														th:value="${rec.requestDetailId}" th:field="${historyForm.ids}">
+												</label></td>
+												<td th:text="${rec.requestHeaderNumber}"></td>
+												<td th:text="${rec.productType}"></td>
+												<td th:text="${rec.productCategory}"></td>
+												<td th:text="${rec.size}"></td>
+												<td th:text="${rec.quality}"></td>
+												<td th:text="${rec.manufacturer}"></td>
+												<td th:text="${rec.modelNumber}"></td>
+												<td th:text="${rec.submitter}"></td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+								<section class="wb-inview bar-demo text-center"
+									data-inview="bottom-bar">
+									<button class="btn btn-primary" id="calcelReqs" type="button"
+										th:utext="#{button.cancelStopShipmentRequests}">Cancel Stop
+										shipment request(s)</button>
+								</section>
+
+							</form>
+						</section>
+					</details>
+				</li>
+
+				<li>
+					<details
+						class="row row mrgn-rght-sm cmmn-hdr-ftr acc-group">
+						<summary class="wb-toggle tgl-tab">
+							<span>Inactive Stop shipment requests by product</span>
+						</summary>
+						<section class="in-blck">
+
+							<div class="row col-md-12 col-lg-12 col-sm-12 mrgn-tp-lg">
+									<table class="wb-tables table table-striped table-hover"
+										id="inctiveRequestsTable"
+										data-wb-tables='{ "order": [1, "desc"],
+										"pageLength": 50,
+										"columnDefs": [{
+											"targets": 0,
+											"searchable": false,
+											"orderable": false,
+											"className": "dt-body-center"
+										}]}'>
+										<thead>
+											<tr>
+												<th th:text="#{label.stopShipment.datatable.reqRefNumber}">Reference number</th>
+												<th th:text="#{label.stopShipment.datatable.type}">ProdType</th>
+												<th th:text="#{label.stopShipment.datatable.category}">ProdCategory</th>
+												<th th:text="#{label.stopShipment.datatable.size}">Size</th>
+												<th th:text="#{label.stopShipment.datatable.quality}">Quality</th>
+												<th th:text="#{label.stopShipment.datatable.manufacturer}">Manufacturer</th>
+												<th th:text="#{label.stopShipment.datatable.modelNumber}">Model Number</th>
+												<th th:text="#{label.stopShipment.datatable.submitter}">Who submitted</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr th:each="rec : ${inactiveRequests}">
+												<td th:text="${rec.requestHeaderNumber}"></td>
+												<td th:text="${rec.productType}"></td>
+												<td th:text="${rec.productCategory}"></td>
+												<td th:text="${rec.size}"></td>
+												<td th:text="${rec.quality}"></td>
+												<td th:text="${rec.manufacturer}"></td>
+												<td th:text="${rec.modelNumber}"></td>
+												<td th:text="${rec.submitter}"></td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+						</section>
+					</details>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{sdpLayouts/masterLayout}">
+<body>
+	<div layout:fragment="sdpContent">
+			
+		<div class="wb-frmvld">
+
+			<form id="productItemForm" th:action="@{/saveItemRequestToCart}"
+				th:object="${productListForm}" method="post">
+
+				<span class="pull-right" style="color: #cc0000"
+					th:utext="#{label.stopShipment.byItem.itemSelected}"></span>
+
+				<table class="wb-tables table table-striped table-hover"
+					id="produtMasterListTable"
+					data-wb-tables='{ "order": [[1,"asc"], [2,"asc"], [3,"asc"], [4,"asc"], [5,"asc"], [6,"asc"]],
+										"pageLength": 50,
+										"columnDefs": [{
+											"targets": 0,
+											"searchable": false,
+											"orderable": false,
+											"className": "dt-body-center"
+										}]}'>
+					<thead>
+						<tr>
+							<th>
+								<label for="selectAll">
+								<span class="wb-inv" th:text="selectall"></span>
+								<input name="select_all" id="selectAll" type="checkbox" value="0">
+								</label>
+							</th>
+							<th th:utext="#{label.stopShipment.datatable.type}">ProdType</th>
+							<th th:utext="#{label.stopShipment.datatable.category}">ProdCategory</th>
+							<th th:utext="#{label.stopShipment.datatable.size}">Size</th>
+							<th th:utext="#{label.stopShipment.datatable.quality}">Quality</th>
+							<th th:utext="#{label.stopShipment.datatable.manufacturer}">Manufacturer</th>
+							<th th:utext="#{label.stopShipment.datatable.modelNumber}">Model Number</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="rec, idx : ${productList}">
+							<td><label th:for="'product' + ${idx.index}">
+								<span class="wb-inv" th:text="select__${idx.index}__"></span>
+								<input type="checkbox"
+									th:value="${rec.combinedId}" th:id="'product' + ${idx.index}"
+									th:field="*{ids}">
+							</label></td>
+							<td th:utext="${rec.productType}"></td>
+							<td th:utext="${rec.productCategory}"></td>
+							<td th:utext="${rec.size}"></td>
+							<td th:utext="${rec.quality}"></td>
+							<td th:utext="${rec.manufacturer}"></td>
+							<td th:utext="${rec.modelNumber}"></td>
+						</tr>
+					</tbody>
+				</table>
+
+				<section class="wb-inview bar-demo text-center mrgn-tp-lg"
+					data-inview="bottom-bar">
+					<button class="btn btn-primary" id="addReq" type="submit"
+						th:utext="#{button.addToStopShipment}" disabled>Add to Stop
+						shipment</button>
+				</section>
+			</form>
+		</div>
+
+	</div>
+</body>
+
+</html>

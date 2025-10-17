@@ -1,0 +1,5494 @@
+{
+    "data": [
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm495",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-E"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm683",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-F"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm760",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-G"
+        },
+        {
+            "combinedId": "at7-pc43-ps8-pq1-pm492",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "M",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "GOWNS-02 (M)"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq2-man419-pm806",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "WESTCOMB OUTERWEAR INC.",
+            "modelNumber": "20PPE3 (SRG)"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man553-pm703",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHANGZHOU TOKY INDUSTRY CO., LTD.",
+            "modelNumber": "I MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man554-pm703",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "GANSU TOKY INDUSTRY CO, LTD",
+            "modelNumber": "I MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq1-man639-pm156",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "FOSHAN NANHAI PLUS MEDICAL CO. LTD.",
+            "modelNumber": "PM4-58895"
+        },
+        {
+            "combinedId": "",
+            "productType": null,
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at7-pc44-ps17-man619-pm577",
+            "productType": "Protective Clothing",
+            "productCategory": "Shoe Covers",
+            "size": "XXL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHS-6202-BF",
+            "modelNumber": "BLUEMED MEDICAL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man573-pm516",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "HUBEI V-MEDICAL PRODUCTS CO., LTD",
+            "modelNumber": "CAMPBELL - JXI2"
+        },
+        {
+            "combinedId": "at22-pc206-ps70-man543-pm678",
+            "productType": "Needles and Syringes",
+            "productCategory": "Non-Safety Needles",
+            "size": "21 gauge 1 1/2 inch",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "305167"
+        },
+        {
+            "combinedId": "at22-pc206-ps69-man543-pm665",
+            "productType": "Needles and Syringes",
+            "productCategory": "Non-Safety Needles",
+            "size": "21 gauge 1 inch",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "305177"
+        },
+        {
+            "combinedId": "at22-pc109-ps72-man543-pm384",
+            "productType": "Needles and Syringes",
+            "productCategory": "Syringe",
+            "size": "3 mL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "309657"
+        },
+        {
+            "combinedId": "at10-pc201-man620-pm688",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PAMA",
+            "modelNumber": "SWB-0009"
+        },
+        {
+            "combinedId": "at10-pc201-man595-pm677",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "COPAN ITALIA SPA",
+            "modelNumber": "CA503CS01"
+        },
+        {
+            "combinedId": "at10-pc201-man543-pm650",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "BD441357"
+        },
+        {
+            "combinedId": "at10-pc200-man628-pm663",
+            "productType": "Swabs",
+            "productCategory": "Swab Kit",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "COGNA TECHNOLOGY SOLUTIONS L.L.C.",
+            "modelNumber": "M221006"
+        },
+        {
+            "combinedId": "at24-pc222-man607-pm792",
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": "Biohazard Sample Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "COMPAC INTERNATIONAL INC.",
+            "modelNumber": "11217-512"
+        },
+        {
+            "combinedId": "at4-pc198-ps47-man578-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "0.5",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SOPURO",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at4-pc198-ps47-man529-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "0.5",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "10278513 CANADA INC",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at4-pc198-ps47-man530-pm701",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "0.5",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MAXILL INC.",
+            "modelNumber": "62201"
+        },
+        {
+            "combinedId": "at4-pc198-ps21-man530-pm699",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "4",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MAXILL INC.",
+            "modelNumber": "62241"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man613-pm693",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZENITH SAFETY PRODUCTS",
+            "modelNumber": "SGP777"
+        },
+        {
+            "combinedId": "at3-pc22-ps12-man519-pm578",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANDONG INTCO MEDICAL PRODUCTS CO. LTD",
+            "modelNumber": "VGPF3001"
+        },
+        {
+            "combinedId": "at3-pc22-ps6-man549-pm649",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "POLYMED CHIRURGICAL INC.",
+            "modelNumber": "10-0186"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man597-pm656",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-65511"
+        },
+        {
+            "combinedId": "at4-pc197-ps52-man564-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Isopropanol",
+            "size": "1",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ISOPLEX INC",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at7-pc41-man565-pm6",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHENGZHEN TIANDI PACKAGING",
+            "modelNumber": "13261"
+        },
+        {
+            "combinedId": "at7-pc41-man532-pm215",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BAUER HOCKEY LTD (THAILAND)",
+            "modelNumber": "1059234"
+        },
+        {
+            "combinedId": "at7-pc41-man350-pm783",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "POLAR PAK INC",
+            "modelNumber": "POP-FS-1.9 (POLAR-19)"
+        },
+        {
+            "combinedId": "at7-pc41-man408-pm618",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "TORONTO STAMP INC",
+            "modelNumber": "POP-FS-2.5"
+        },
+        {
+            "combinedId": "at7-pc41-man634-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "TALARIA LABORATOIRE D'ORTHESE PLANTAIRES",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at7-pc41-man566-pm483",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "VISI-GUARD",
+            "modelNumber": "5778-01-01"
+        },
+        {
+            "combinedId": "at7-pc41-man611-pm364",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "FORD MOTORS COMPANY OF CANADA, LTD",
+            "modelNumber": "FMCB692020"
+        },
+        {
+            "combinedId": "at7-pc41-man245-pm399",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BURLOAK TECHNOLOGIES INC.",
+            "modelNumber": "101533"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man608-pm518",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-133"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man608-pm769",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-134"
+        },
+        {
+            "combinedId": "at3-pc22-ps8-man608-pm764",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-147"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man597-pm712",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-77702WM"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man614-pm180",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "93776"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man614-pm181",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "93778"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man614-pm603",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "9889A7"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man629-pm546",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "KIMBERLY-CLARK",
+            "modelNumber": "55082"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man629-pm730",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "KIMBERLY-CLARK",
+            "modelNumber": "55083"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm128",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI050/1B"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm78",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI050/1W"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man555-pm778",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "SUZHOU DONGCHENG FABRIC SCIENCE & RESEARCH CO.,LTD",
+            "modelNumber": "CAMPBELL - JXS2"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-pm499",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-445"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-pm646",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-454"
+        },
+        {
+            "combinedId": "at7-pc39-ps17-pq2-man541-pm642",
+            "productType": "Protective Clothing",
+            "productCategory": "Coveralls",
+            "size": "XXL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "8010101 (2)",
+            "modelNumber": "ZHEJIANG HUAFU MEDICAL EQUIPMENT CO., LTD."
+        },
+        {
+            "combinedId": "at8-pc203-ps12-man568-pm592",
+            "productType": "Respirators",
+            "productCategory": "95PFE",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "202614"
+        },
+        {
+            "combinedId": "at10-pc201-man620-pm628",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PAMA",
+            "modelNumber": "SWB-0011"
+        },
+        {
+            "combinedId": "at8-pc47-man613-pm496",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZENITH SAFETY PRODUCTS",
+            "modelNumber": "SAS497"
+        },
+        {
+            "combinedId": "at8-pc47-man521-pm594",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "GUANGZHOU HARLEY COMMODITY COMPANY LIMITED",
+            "modelNumber": "L-288"
+        },
+        {
+            "combinedId": "at8-pc47-man581-pm706",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "RIZHAO SANQI MEDICAL AND HEALTH ARTICLES CO. LTD.",
+            "modelNumber": "SQ100SB"
+        },
+        {
+            "combinedId": "at8-pc47-man581-pm706",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "RIZHAO SANQI MEDICAL AND HEALTH ARTICLES CO. LTD.",
+            "modelNumber": "SQ100SB"
+        },
+        {
+            "combinedId": "at8-pc47-man521-pm690",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "GUANGZHOU HARLEY COMMODITY COMPANY LIMITED",
+            "modelNumber": "L-188"
+        },
+        {
+            "combinedId": "at8-pc47-man601-pm521",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MAKRITE INDUSTRIES INC.",
+            "modelNumber": "SEKURA N95"
+        },
+        {
+            "combinedId": "at8-pc47-man601-pm63",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MAKRITE INDUSTRIES INC.",
+            "modelNumber": "9500-N95"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm740",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2015"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm601",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2072"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man568-pm566",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2140"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man568-pm517",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2142"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm598",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2150"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man568-pm587",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "200415"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm30",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI115/1B"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq2-man522-pm214",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "CONFECTION AVENTURE (INNOTEX INC)",
+            "modelNumber": "M-LVL3GOWN-L"
+        },
+        {
+            "combinedId": "at7-pc43-ps17-pq2-man522-pm625",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XXL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "CONFECTION AVENTURE (INNOTEX INC)",
+            "modelNumber": "M-LVL3GOWN-XXL"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-pm733",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-411"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-pm709",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-414"
+        },
+        {
+            "combinedId": "at7-pc40-ps43-pq1-pm768",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XS/S",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-456"
+        },
+        {
+            "combinedId": "at7-pc40-ps8-pq1-pm768",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "M",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-456"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-pm528",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-457"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm570",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RM90030051-XL"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm683",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-F"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm534",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-I"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm797",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RMJJ718W2 -XL"
+        },
+        {
+            "combinedId": "at7-pc43-ps14-pq1-pm635",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "Universal",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "YELLOW"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-man525-pm334",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "SOLIDWEAR ENTERPRISES",
+            "modelNumber": "81202-C"
+        },
+        {
+            "combinedId": "at7-pc43-ps8-pq1-man572-pm114",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "M",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WAZANA (YJ CARES)",
+            "modelNumber": "GOWNS-01 (M)"
+        },
+        {
+            "combinedId": "at7-pc43-ps17-pq2-man572-pm751",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XXL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "WAZANA (YJ CARES)",
+            "modelNumber": "GOWNS-03 (XXL)"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-man603-pm510",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WINNER SPORTSWEAR",
+            "modelNumber": "20PPE2 (YLW)"
+        },
+        {
+            "combinedId": "at7-pc40-ps17-pq4-man587-pm82",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XXL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "HUAIAN ANGEL MEDICAL INSTRUMENTS CO.",
+            "modelNumber": "HU3403GW"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man640-pm662",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "YANCHENG BAISHENG CLOTHING",
+            "modelNumber": "40026"
+        },
+        {
+            "combinedId": "at22-pc109-ps71-man544-pm777",
+            "productType": "Needles and Syringes",
+            "productCategory": "Syringe",
+            "size": "1 mL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SOL-MILLENNIUM MEDICAL INC",
+            "modelNumber": "P180001PP"
+        },
+        {
+            "combinedId": "at22-pc109-man643-pm782",
+            "productType": "Needles and Syringes",
+            "productCategory": "Syringe",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHENZHEN ANTMED CO.",
+            "modelNumber": "CS0001"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm593",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "200514"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm721",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "200515"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man644-pm308",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "NANJING JIUXIA PHARMACEUTICA CO. LTD",
+            "modelNumber": "DIS-052B"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm775",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "202415"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man623-pm667",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "BENCHMARK PPE",
+            "modelNumber": "BML3ATO"
+        },
+        {
+            "combinedId": "at10-pc201-man627-pm785",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRECISION ADM INC.",
+            "modelNumber": "F17T14B08"
+        },
+        {
+            "combinedId": "at10-pc201-man545-pm692",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SATO KASEI KOUGYOSYO CO., LTD",
+            "modelNumber": "PX1503EZ"
+        },
+        {
+            "combinedId": "at24-pc222-man607-pm588",
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": "Biohazard Sample Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "COMPAC INTERNATIONAL INC.",
+            "modelNumber": "11217-514"
+        },
+        {
+            "combinedId": "at24-pc222-man607-pm779",
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": "Biohazard Sample Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "COMPAC INTERNATIONAL INC.",
+            "modelNumber": "11217-516"
+        },
+        {
+            "combinedId": "at1-pc3-man609-",
+            "productType": "Cleaning Products",
+            "productCategory": "Disinfectant Wipes",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "OPTIM 33TB",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at3-pc22-ps8-man519-pm611",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANDONG INTCO MEDICAL PRODUCTS CO. LTD",
+            "modelNumber": "VGPF3002"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man613-pm645",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZENITH SAFETY PRODUCTS",
+            "modelNumber": "SGP775"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man613-pm714",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZENITH SAFETY PRODUCTS",
+            "modelNumber": "SGP778"
+        },
+        {
+            "combinedId": "at3-pc22-ps6-man519-pm700",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANDONG INTCO MEDICAL PRODUCTS CO. LTD",
+            "modelNumber": "VGPF3003"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man550-pm190",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRIMED CANADA, INC",
+            "modelNumber": "PM6-1608"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man550-pm350",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRIMED CANADA, INC",
+            "modelNumber": "PM6-1609"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man550-pm644",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRIMED CANADA, INC",
+            "modelNumber": "PM6-2207"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man597-pm584",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-65514"
+        },
+        {
+            "combinedId": "at4-pc198-ps59-man562-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "3.8",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "FLUID ENERGY GROUP LTD",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at4-pc197-ps47-man564-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Isopropanol",
+            "size": "0.5",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ISOPLEX INC",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at7-pc107-man579-pm357",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shield Accessories",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SOUTHMEDIC INC.",
+            "modelNumber": "SMI45100FB"
+        },
+        {
+            "combinedId": "at7-pc41-man548-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "EXERGY SOLUTIONS",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man608-pm545",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-060 SMALL"
+        },
+        {
+            "combinedId": "at3-pc22-ps6-man608-pm529",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-148"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man368-pm513",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "RHINO HEALTH INC",
+            "modelNumber": "RHINB5100M"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man597-pm541",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-67704"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man614-pm73",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "93777"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man614-pm651",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "9889A6"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm586",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI050/1G"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-pm528",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-457"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-pm511",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-446"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-pm672",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-450"
+        },
+        {
+            "combinedId": "at8-pc203-ps12-man568-pm801",
+            "productType": "Respirators",
+            "productCategory": "95PFE",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "202914"
+        },
+        {
+            "combinedId": "at10-pc201-pm676",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "25-3316-HNYL"
+        },
+        {
+            "combinedId": "at8-pc47-man222-pm696",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "3M",
+            "modelNumber": "3M 8210"
+        },
+        {
+            "combinedId": "at8-pc47-man222-pm106",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "3M",
+            "modelNumber": "8210"
+        },
+        {
+            "combinedId": "at8-pc47-man582-pm579",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MOLDEX_METRIC, INC.",
+            "modelNumber": "2200N95"
+        },
+        {
+            "combinedId": "at8-pc47-man581-pm706",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "RIZHAO SANQI MEDICAL AND HEALTH ARTICLES CO. LTD.",
+            "modelNumber": "SQ100SB"
+        },
+        {
+            "combinedId": "at8-pc47-man570-pm176",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SAN HUEI UNITED COMPANY LTD.",
+            "modelNumber": "SH3500"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man608-pm158",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-050B"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm759",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2025"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm762",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2057"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm795",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2130"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man568-pm771",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2141"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man538-pm581",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "BREATHE MEDICAL MANUFACTURING LTD",
+            "modelNumber": "SM95-L1-BR"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm128",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI050/1B"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq2-man522-pm538",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "CONFECTION AVENTURE (INNOTEX INC)",
+            "modelNumber": "M-LVL3GOWN-XL"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm758",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-431"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-pm486",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-451"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-pm773",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-452"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-pm728",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-453"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm716",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-402"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-pm716",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-402"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm487",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RM90030051-L"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm639",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-H"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm673",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-H"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm673",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-H"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm660",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "WM-2020-S1"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm784",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "WM-2020-DV"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm736",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "WM-2020-GEO"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man585-pm299",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHEJIAN BAIHAO INDUSTRY & TRADE CO. LTD",
+            "modelNumber": "BHG1"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man553-pm703",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHANGZHOU TOKY INDUSTRY CO., LTD.",
+            "modelNumber": "I MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq2-man587-pm82",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "HUAIAN ANGEL MEDICAL INSTRUMENTS CO.",
+            "modelNumber": "HU3403GW"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man640-pm662",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "YANCHENG BAISHENG CLOTHING",
+            "modelNumber": "40026"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man588-pm267",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "WUXI HONGDOU GROUP CO LTD. (WUXI AMOR APPAREL CO. LTD)",
+            "modelNumber": "MISOGOWN-L"
+        },
+        {
+            "combinedId": "at7-pc42-man539-pm755",
+            "productType": "Protective Clothing",
+            "productCategory": "Goggles",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "JY82002",
+            "modelNumber": "XIAMEN CAREYOU OPTICAL CO., LTD."
+        },
+        {
+            "combinedId": "at22-pc206-ps67-man543-pm756",
+            "productType": "Needles and Syringes",
+            "productCategory": "Non-Safety Needles",
+            "size": "25 gauge 1 1/2 inch",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "305127"
+        },
+        {
+            "combinedId": "at26-pc208-ps82-man642-pm569",
+            "productType": "First Aid Supplies",
+            "productCategory": "Alcohol Swabs",
+            "size": "3.5 cm * 6.5 cm",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LERNAPHARM (LORIS) INC.",
+            "modelNumber": "LP103-3"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man289-pm281",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "GLOBAL HEALTHCARE PRODUCT",
+            "modelNumber": "FE2311"
+        },
+        {
+            "combinedId": "at9-pc50-pq9-pm68",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks Paediatric",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "DIS-05BP"
+        },
+        {
+            "combinedId": "at9-pc50-pq9-man558-pm648",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks Paediatric",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "VIVA HEALTHCARE PACKAGING (CANADA) LTD",
+            "modelNumber": "VM-AL01K"
+        },
+        {
+            "combinedId": "at24-pc222-man608-pm532",
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": "Biohazard Sample Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-028"
+        },
+        {
+            "combinedId": "at1-pc3-man609-",
+            "productType": "Cleaning Products",
+            "productCategory": "Disinfectant Wipes",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "OPTIM 33TB",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man535-pm560",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ANSELL HEALTHCARE PRODUCTS LLC",
+            "modelNumber": "USE-880-S"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man535-pm713",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ANSELL HEALTHCARE PRODUCTS LLC",
+            "modelNumber": "USE-880-M"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man535-pm630",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ANSELL HEALTHCARE PRODUCTS LLC",
+            "modelNumber": "USE-880-XL"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man550-pm46",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRIMED CANADA, INC",
+            "modelNumber": "PM6-1606"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man597-pm711",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-67701"
+        },
+        {
+            "combinedId": "at1-pc67-man608-",
+            "productType": "Cleaning Products",
+            "productCategory": "Microfibre Cloths",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at7-pc107-man353-pm2",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shield Accessories",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRINTEX TRANSPARENT PACKAGING",
+            "modelNumber": "3711"
+        },
+        {
+            "combinedId": "at7-pc41-man337-pm314",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MSB PLASTICS MGF",
+            "modelNumber": "MV15020"
+        },
+        {
+            "combinedId": "at7-pc41-man516-pm216",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "WINDSOR MOLD INC.",
+            "modelNumber": "A1L1"
+        },
+        {
+            "combinedId": "at7-pc41-man413-pm32",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ULTRAMANUFACTURING LTD. DBA MITCHELL PLASTICS",
+            "modelNumber": "MITCHELL PLASTICS"
+        },
+        {
+            "combinedId": "at7-pc41-man387-pm765",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SOMERVILLE MERCHANDISING",
+            "modelNumber": "SM1-FS1"
+        },
+        {
+            "combinedId": "at7-pc41-man567-pm154",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "NMC DYNAPLAS LTD.",
+            "modelNumber": "2020375-A"
+        },
+        {
+            "combinedId": "at7-pc41-man579-pm723",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SOUTHMEDIC INC.",
+            "modelNumber": "SMI1"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man608-pm659",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-125"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man608-pm670",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-127"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man608-pm574",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-128"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man608-pm537",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-132"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man597-pm791",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-77702IN/PF"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man597-pm576",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-77704IN/PF"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man614-pm596",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "98897"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man629-pm501",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "KIMBERLY-CLARK",
+            "modelNumber": "55084"
+        },
+        {
+            "combinedId": "at7-pc40-ps8-pq1-man555-pm493",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "M",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "SUZHOU DONGCHENG FABRIC SCIENCE & RESEARCH CO.,LTD",
+            "modelNumber": "CAMPBELL - MLS2"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man555-pm778",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "SUZHOU DONGCHENG FABRIC SCIENCE & RESEARCH CO.,LTD",
+            "modelNumber": "CAMPBELL - JXS2"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-pm528",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-457"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-pm789",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-398"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm729",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-409"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm499",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-445"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm511",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-446"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-pm646",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-454"
+        },
+        {
+            "combinedId": "at7-pc39-ps8-pq2-man541-pm642",
+            "productType": "Protective Clothing",
+            "productCategory": "Coveralls",
+            "size": "M",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "8010101 (2)",
+            "modelNumber": "ZHEJIANG HUAFU MEDICAL EQUIPMENT CO., LTD."
+        },
+        {
+            "combinedId": "at7-pc39-ps6-pq2-man541-pm642",
+            "productType": "Protective Clothing",
+            "productCategory": "Coveralls",
+            "size": "L",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "8010101 (2)",
+            "modelNumber": "ZHEJIANG HUAFU MEDICAL EQUIPMENT CO., LTD."
+        },
+        {
+            "combinedId": "at7-pc39-ps15-pq2-man541-pm642",
+            "productType": "Protective Clothing",
+            "productCategory": "Coveralls",
+            "size": "XL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "8010101 (2)",
+            "modelNumber": "ZHEJIANG HUAFU MEDICAL EQUIPMENT CO., LTD."
+        },
+        {
+            "combinedId": "at11-pc55-man605-pm571",
+            "productType": "Test Kits/Reagents",
+            "productCategory": "Test Kits",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BD VERITOR",
+            "modelNumber": "256089"
+        },
+        {
+            "combinedId": "at11-pc55-man605-pm776",
+            "productType": "Test Kits/Reagents",
+            "productCategory": "Test Kits",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BD VERITOR",
+            "modelNumber": "256066"
+        },
+        {
+            "combinedId": "at8-pc47-man222-pm520",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "3M",
+            "modelNumber": "3M 9210+"
+        },
+        {
+            "combinedId": "at8-pc47-man537-pm34",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU SANICAL PROTECTIVE PRODUCT MANUFACTURING CO., LTD.",
+            "modelNumber": "MS8225"
+        },
+        {
+            "combinedId": "at8-pc47-man537-pm612",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU SANICAL PROTECTIVE PRODUCT MANUFACTURING CO., LTD.",
+            "modelNumber": "MS6115"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man608-pm158",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-050B"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man568-pm507",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2040"
+        },
+        {
+            "combinedId": "at9-pc50-pq9-man538-pm657",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks Paediatric",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "BREATHE MEDICAL MANUFACTURING LTD",
+            "modelNumber": "SM95-P-L1-BR"
+        },
+        {
+            "combinedId": "at7-pc43-ps8-pq1-man523-pm64",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "M",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "FELLFAB",
+            "modelNumber": "165011"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq1-pm182",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "D333-5"
+        },
+        {
+            "combinedId": "at7-pc43-ps8-pq4-man524-pm530",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "M",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "JOSEPH RIBKOFF",
+            "modelNumber": "500003"
+        },
+        {
+            "combinedId": "at7-pc43-ps17-pq4-man524-pm530",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XXL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "JOSEPH RIBKOFF",
+            "modelNumber": "500003"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-pm767",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-427"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-pm746",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-415"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq2-pm595",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-417"
+        },
+        {
+            "combinedId": "at7-pc43-ps17-pq4-pm716",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XXL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-402"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-pm805",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-443"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm89",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RMJJ712N1-L"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm495",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-E"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm639",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-H"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-man572-pm567",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WAZANA (YJ CARES)",
+            "modelNumber": "GOWNS-01 (XL)"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-pm515",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "GOWNS-02 (XL)"
+        },
+        {
+            "combinedId": "at7-pc43-ps8-pq2-man572-pm562",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "M",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "WAZANA (YJ CARES)",
+            "modelNumber": "GOWNS-03 (M)"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq2-man572-pm626",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "WAZANA (YJ CARES)",
+            "modelNumber": "GOWNS-03 (L)"
+        },
+        {
+            "combinedId": "at7-pc43-ps8-pq1-man603-pm616",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "M",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WINNER SPORTSWEAR",
+            "modelNumber": "20PPE2 (PDB)"
+        },
+        {
+            "combinedId": "at7-pc43-ps14-pq2-man419-pm806",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "Universal",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "WESTCOMB OUTERWEAR INC.",
+            "modelNumber": "20PPE3 (SRG)"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm580",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "WM-2020-MONT"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm627",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "WM-2020-AT"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man617-pm647",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "NINGBO XINRUN TEXTILES CO. LTD",
+            "modelNumber": "III MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man436-pm794",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHEJIANG HUAGA MEDICAL EQUIPMENT CO., LTD.",
+            "modelNumber": "C MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man436-pm794",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHEJIANG HUAGA MEDICAL EQUIPMENT CO., LTD.",
+            "modelNumber": "C MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man436-pm794",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHEJIANG HUAGA MEDICAL EQUIPMENT CO., LTD.",
+            "modelNumber": "C MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-man587-pm82",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "HUAIAN ANGEL MEDICAL INSTRUMENTS CO.",
+            "modelNumber": "HU3403GW"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq13-man639-pm274",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Not rated",
+            "attribute": null,
+            "manufacturer": "FOSHAN NANHAI PLUS MEDICAL CO. LTD.",
+            "modelNumber": "PM4-66895"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man526-pm373",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "WEIHAI JINGRUN CLOTHING CO",
+            "modelNumber": "10001"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-man588-pm102",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "WUXI HONGDOU GROUP CO LTD. (WUXI AMOR APPAREL CO. LTD)",
+            "modelNumber": "MISOGOWN-XL"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man573-pm609",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "HUBEI V-MEDICAL PRODUCTS CO., LTD",
+            "modelNumber": "CAMPBELL - INMI2"
+        },
+        {
+            "combinedId": "at22-pc205-ps64-man543-pm803",
+            "productType": "Needles and Syringes",
+            "productCategory": "Safety Needles",
+            "size": "23 gauge 1 1/4 inch",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "305886"
+        },
+        {
+            "combinedId": "at22-pc205-ps66-man543-pm502",
+            "productType": "Needles and Syringes",
+            "productCategory": "Safety Needles",
+            "size": "25 gauge 1 inch",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "305891"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm684",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "200516"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man614-pm503",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "2220"
+        },
+        {
+            "combinedId": "at10-pc201-man575-pm799",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "GOODWOOD MEDICAL CARE LTD.",
+            "modelNumber": "GW1237NP"
+        },
+        {
+            "combinedId": "at10-pc201-man251-pm685",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "CARDINAL HEALTH",
+            "modelNumber": "018-430"
+        },
+        {
+            "combinedId": "at14-pc14-man577-pm535",
+            "productType": "Bags",
+            "productCategory": "Ziplock Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LD PLASTIQUES",
+            "modelNumber": "SA29231"
+        },
+        {
+            "combinedId": "at24-pc222-man607-pm1",
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": "Biohazard Sample Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "COMPAC INTERNATIONAL INC.",
+            "modelNumber": "7210-BL"
+        },
+        {
+            "combinedId": "at14-pc65-man559-pm553",
+            "productType": "Bags",
+            "productCategory": "Emesis",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MEDLINE",
+            "modelNumber": "NON70600"
+        },
+        {
+            "combinedId": "at14-pc221-man599-pm296",
+            "productType": "Bags",
+            "productCategory": "Body Bag",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "TRIMEDIC",
+            "modelNumber": "900-493"
+        },
+        {
+            "combinedId": "at1-pc3-man610-pm798",
+            "productType": "Cleaning Products",
+            "productCategory": "Disinfectant Wipes",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "DIVERSEY, INC. (FORT MILL)",
+            "modelNumber": "100972004"
+        },
+        {
+            "combinedId": "at1-pc3-man513-pm33",
+            "productType": "Cleaning Products",
+            "productCategory": "Disinfectant Wipes",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "DIVERSEY CANADA INC",
+            "modelNumber": "100906585"
+        },
+        {
+            "combinedId": "at1-pc3-man513-pm33",
+            "productType": "Cleaning Products",
+            "productCategory": "Disinfectant Wipes",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "DIVERSEY CANADA INC",
+            "modelNumber": "100906585"
+        },
+        {
+            "combinedId": "at3-pc22-ps12-man519-pm578",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANDONG INTCO MEDICAL PRODUCTS CO. LTD",
+            "modelNumber": "VGPF3001"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man597-pm638",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-65513"
+        },
+        {
+            "combinedId": "at7-pc41-man565-pm6",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHENGZHEN TIANDI PACKAGING",
+            "modelNumber": "13261"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man608-pm552",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-064 MEDIUM"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man608-pm680",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-131"
+        },
+        {
+            "combinedId": "at3-pc22-ps12-man608-pm509",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-146"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man368-pm715",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "RHINO HEALTH INC",
+            "modelNumber": "RHI-UNB5L1000CT"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man368-pm513",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "RHINO HEALTH INC",
+            "modelNumber": "RHINB5100M"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man597-pm668",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-77701WM"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man597-pm788",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-77704WM"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man546-pm264",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZHONGHONG PULIN MEDICAL PRODUCTS CO., LTD.",
+            "modelNumber": "6970405800045-S"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man614-pm335",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "93779"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man614-pm802",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "9889A9"
+        },
+        {
+            "combinedId": "at7-pc40-ps8-pq2-man589-pm787",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "M",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "JIN XIAN ACTION INDUSTRIAL COMPANY LIMITED",
+            "modelNumber": "CAMPBELL - HHFS3"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-pm631",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-397"
+        },
+        {
+            "combinedId": "at10-pc201-man620-pm557",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PAMA",
+            "modelNumber": "SWB-0005"
+        },
+        {
+            "combinedId": "at11-pc55-man641-pm790",
+            "productType": "Test Kits/Reagents",
+            "productCategory": "Test Kits",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ABBOTT LABORATORIES",
+            "modelNumber": "41FK10"
+        },
+        {
+            "combinedId": "at8-pc47-man615-pm74",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU FANGTIAN INDUSTRIES CO., LTD.",
+            "modelNumber": "FT-N040"
+        },
+        {
+            "combinedId": "at8-pc47-man537-pm34",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU SANICAL PROTECTIVE PRODUCT MANUFACTURING CO., LTD.",
+            "modelNumber": "MS8225"
+        },
+        {
+            "combinedId": "at8-pc47-man537-pm34",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU SANICAL PROTECTIVE PRODUCT MANUFACTURING CO., LTD.",
+            "modelNumber": "MS8225"
+        },
+        {
+            "combinedId": "at8-pc47-man583-pm67",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "FIDO MASKS CO., LTD.",
+            "modelNumber": "F720"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm652",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2000"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm586",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI050/1G"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-pm767",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-427"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq2-pm595",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-417"
+        },
+        {
+            "combinedId": "at7-pc43-ps14-pq2-pm754",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "Universal",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "MSG003"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm623",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-I"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm786",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RMJJ718W2 -L"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm602",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RMJJ709N1-L"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm606",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-E"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm698",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-G"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm534",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-I"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man374-pm774",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "SAMUELSOHN LIMITED",
+            "modelNumber": "003SG"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-man419-pm334",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WESTCOMB OUTERWEAR INC.",
+            "modelNumber": "81202-C"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-man572-pm604",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WAZANA (YJ CARES)",
+            "modelNumber": "GOWNS-01 (L)"
+        },
+        {
+            "combinedId": "at7-pc43-ps17-pq1-man572-pm485",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XXL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WAZANA (YJ CARES)",
+            "modelNumber": "GOWNS-01 (XXL)"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-pm770",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "GOWNS-02 (L)"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq2-man572-pm524",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "WAZANA (YJ CARES)",
+            "modelNumber": "GOWNS-03 (XL)"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-man603-pm616",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WINNER SPORTSWEAR",
+            "modelNumber": "20PPE2 (PDB)"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm563",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "WM-2020-MW"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man585-pm299",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHEJIAN BAIHAO INDUSTRY & TRADE CO. LTD",
+            "modelNumber": "BHG1"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man638-pm793",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "JIANGSU XIANGYU TECHNOLOGICAL WEAVE CO., LTD",
+            "modelNumber": "XY-CA-IG-LV2"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man587-pm82",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "HUAIAN ANGEL MEDICAL INSTRUMENTS CO.",
+            "modelNumber": "HU3403GW"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq2-man587-pm82",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "HUAIAN ANGEL MEDICAL INSTRUMENTS CO.",
+            "modelNumber": "HU3403GW"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq1-man639-pm156",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "FOSHAN NANHAI PLUS MEDICAL CO. LTD.",
+            "modelNumber": "PM4-58895"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man332-pm267",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "JIANGSU SAINTY CORP LTD",
+            "modelNumber": "MISOGOWN-L"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-man332-pm102",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "JIANGSU SAINTY CORP LTD",
+            "modelNumber": "MISOGOWN-XL"
+        },
+        {
+            "combinedId": "at22-pc206-ps66-man543-pm725",
+            "productType": "Needles and Syringes",
+            "productCategory": "Non-Safety Needles",
+            "size": "25 gauge 1 inch",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "305125"
+        },
+        {
+            "combinedId": "at26-pc207-man251-pm497",
+            "productType": "First Aid Supplies",
+            "productCategory": "Adhesive Bandages",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "CARDINAL HEALTH",
+            "modelNumber": "44120"
+        },
+        {
+            "combinedId": "at24-pc210-ps79-man251-pm732",
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": "Sharps Containers",
+            "size": "30.3 L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "CARDINAL HEALTH",
+            "modelNumber": "8980Y"
+        },
+        {
+            "combinedId": "at22-pc109-man643-pm782",
+            "productType": "Needles and Syringes",
+            "productCategory": "Syringe",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHENZHEN ANTMED CO.",
+            "modelNumber": "CS0001"
+        },
+        {
+            "combinedId": "at9-pc51-pq9-man608-pm697",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks w/ Attached Shield",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-051B"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man286-pm766",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "GENERAL MOTORS OF CANADA",
+            "modelNumber": "ASTM LEVEL 1 MASK"
+        },
+        {
+            "combinedId": "at10-pc200-man594-pm582",
+            "productType": "Swabs",
+            "productCategory": "Swab Kit",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ACCUGENE, INC.",
+            "modelNumber": "M61.01N"
+        },
+        {
+            "combinedId": "at10-pc202-man595-pm624",
+            "productType": "Swabs",
+            "productCategory": "Transport Medium",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "COPAN ITALIA SPA",
+            "modelNumber": "CA330C"
+        },
+        {
+            "combinedId": "at10-pc200-man595-pm605",
+            "productType": "Swabs",
+            "productCategory": "Swab Kit",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "COPAN ITALIA SPA",
+            "modelNumber": "CA321C"
+        },
+        {
+            "combinedId": "at6-pc35-man511-pm632",
+            "productType": "Other",
+            "productCategory": "Other",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "NIDEK MEDICAL PRODUCTS, INC.",
+            "modelNumber": "9250-1025"
+        },
+        {
+            "combinedId": "at14-pc4-man576-pm540",
+            "productType": "Bags",
+            "productCategory": "Garbage Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "TOTAL PACKAGING SOLUTIONS, ENKAY",
+            "modelNumber": "CLS-015P"
+        },
+        {
+            "combinedId": "at24-pc222-man559-pm719",
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": "Biohazard Sample Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MEDLINE",
+            "modelNumber": "DYND30261"
+        },
+        {
+            "combinedId": "at14-pc65-man512-pm743",
+            "productType": "Bags",
+            "productCategory": "Emesis",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MEDPRO",
+            "modelNumber": "023-100"
+        },
+        {
+            "combinedId": "at14-pc10-man630-pm633",
+            "productType": "Bags",
+            "productCategory": "Plastic Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "POLYKAR",
+            "modelNumber": "SA2551"
+        },
+        {
+            "combinedId": "at14-pc221-man599-pm183",
+            "productType": "Bags",
+            "productCategory": "Body Bag",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "TRIMEDIC",
+            "modelNumber": "900-498"
+        },
+        {
+            "combinedId": "at4-pc198-man530-pm681",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MAXILL INC.",
+            "modelNumber": "62221"
+        },
+        {
+            "combinedId": "at4-pc199-ps52-man562-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Technical Grade Ethanol",
+            "size": "1",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "FLUID ENERGY GROUP LTD",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at4-pc198-ps56-man562-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "0.95",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "FLUID ENERGY GROUP LTD",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at3-pc20-ps8-pm629",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "6205PF-M"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man614-pm687",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "78886"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man614-pm695",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "78887"
+        },
+        {
+            "combinedId": "at3-pc22-ps8-man519-pm611",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANDONG INTCO MEDICAL PRODUCTS CO. LTD",
+            "modelNumber": "VGPF3002"
+        },
+        {
+            "combinedId": "at3-pc22-ps15-man519-pm565",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANDONG INTCO MEDICAL PRODUCTS CO. LTD",
+            "modelNumber": "VGPF3004"
+        },
+        {
+            "combinedId": "at4-pc198-ps50-man563-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "0.05",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANWEI BYD INDUSTRIAL CO. LTD.",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at7-pc41-man408-pm512",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "TORONTO STAMP INC",
+            "modelNumber": "POP-FS-1.0"
+        },
+        {
+            "combinedId": "at7-pc41-man300-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "HEARTLAND AGROVENT LTD",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at7-pc41-man531-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PROTO3000",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at7-pc41-man396-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "STRATAGEN 3D",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at7-pc41-man566-pm619",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "VISI-GUARD",
+            "modelNumber": "5778-21"
+        },
+        {
+            "combinedId": "at7-pc41-man612-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LEADING EDGE ORTHOTICS LABORATIES INC.",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man608-pm738",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-126"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man597-pm561",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-67702"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man597-pm613",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-77703IN/PF"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man614-pm621",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "98898"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man614-pm500",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "98899"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man629-pm549",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "KIMBERLY-CLARK",
+            "modelNumber": "55081"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq2-man589-pm702",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "JIN XIAN ACTION INDUSTRIAL COMPANY LIMITED",
+            "modelNumber": "CAMPBELL - INMS3"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm789",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-398"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-pm672",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-450"
+        },
+        {
+            "combinedId": "at8-pc191-man568-",
+            "productType": "Respirators",
+            "productCategory": "FFP2 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at8-pc47-man222-pm106",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "3M",
+            "modelNumber": "8210"
+        },
+        {
+            "combinedId": "at8-pc47-man583-pm67",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "FIDO MASKS CO., LTD.",
+            "modelNumber": "F720"
+        },
+        {
+            "combinedId": "at8-pc47-man581-pm706",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "RIZHAO SANQI MEDICAL AND HEALTH ARTICLES CO. LTD.",
+            "modelNumber": "SQ100SB"
+        },
+        {
+            "combinedId": "at8-pc47-man536-pm337",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "XIANTAO ZHONGYI SAFETY PROTECTION PRODUCTS CO., LTD.",
+            "modelNumber": "ZYB-11"
+        },
+        {
+            "combinedId": "at8-pc47-man570-pm115",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SAN HUEI UNITED COMPANY LTD.",
+            "modelNumber": "SH9550"
+        },
+        {
+            "combinedId": "at8-pc47-man636-",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LIAONING SHENDJINGTANG BIOTECHNOLOGY",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at9-pc51-pq9-man551-pm489",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks w/ Attached Shield",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "SHANGHAI HUA EN INDUSTRIAL CO LTD.",
+            "modelNumber": "SMWS"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm622",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2047"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man568-pm744",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2056"
+        },
+        {
+            "combinedId": "at7-pc43-ps14-pq4-man250-pm739",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "CANADA GOOSE INC",
+            "modelNumber": "80U"
+        },
+        {
+            "combinedId": "at7-pc43-ps14-pq4-pm707",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "81"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-man523-pm233",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "FELLFAB",
+            "modelNumber": "165012"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-man523-pm22",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "FELLFAB",
+            "modelNumber": "165013"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm599",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-403"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-pm746",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-415"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-pm768",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-456"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-pm528",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-457"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm786",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RMJJ718W2 -L"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man374-pm232",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "SAMUELSOHN LIMITED",
+            "modelNumber": "002SGL"
+        },
+        {
+            "combinedId": "at7-pc43-ps14-pq1-pm600",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "Universal",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "BLUE"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-man603-pm510",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WINNER SPORTSWEAR",
+            "modelNumber": "20PPE2 (YLW)"
+        },
+        {
+            "combinedId": "at7-pc43-ps17-pq1-man603-pm510",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XXL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WINNER SPORTSWEAR",
+            "modelNumber": "20PPE2 (YLW)"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man638-pm793",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "JIANGSU XIANGYU TECHNOLOGICAL WEAVE CO., LTD",
+            "modelNumber": "XY-CA-IG-LV2"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man638-pm793",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "JIANGSU XIANGYU TECHNOLOGICAL WEAVE CO., LTD",
+            "modelNumber": "XY-CA-IG-LV2"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man638-pm793",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "JIANGSU XIANGYU TECHNOLOGICAL WEAVE CO., LTD",
+            "modelNumber": "XY-CA-IG-LV2"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man617-pm647",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "NINGBO XINRUN TEXTILES CO. LTD",
+            "modelNumber": "III MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man617-pm647",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "NINGBO XINRUN TEXTILES CO. LTD",
+            "modelNumber": "III MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man554-pm703",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "GANSU TOKY INDUSTRY CO, LTD",
+            "modelNumber": "I MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps17-pq2-man587-pm82",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XXL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "HUAIAN ANGEL MEDICAL INSTRUMENTS CO.",
+            "modelNumber": "HU3403GW"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man526-pm373",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "WEIHAI JINGRUN CLOTHING CO",
+            "modelNumber": "10001"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-man640-pm662",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "YANCHENG BAISHENG CLOTHING",
+            "modelNumber": "40026"
+        },
+        {
+            "combinedId": "at7-pc44-ps14-man604-pm577",
+            "productType": "Protective Clothing",
+            "productCategory": "Shoe Covers",
+            "size": "Universal",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHS-0202-BF",
+            "modelNumber": "BLUEMED MEDICAL"
+        },
+        {
+            "combinedId": "at24-pc210-ps76-man543-pm494",
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": "Sharps Containers",
+            "size": "22.7 L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "300483"
+        },
+        {
+            "combinedId": "at22-pc206-ps65-man543-pm671",
+            "productType": "Needles and Syringes",
+            "productCategory": "Non-Safety Needles",
+            "size": "25 gauge 5/8 inch",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "305122"
+        },
+        {
+            "combinedId": "at24-pc210-ps75-man251-pm564",
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": "Sharps Containers",
+            "size": "11.3 L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "CARDINAL HEALTH",
+            "modelNumber": "8537Y"
+        },
+        {
+            "combinedId": "at22-pc109-man643-pm782",
+            "productType": "Needles and Syringes",
+            "productCategory": "Syringe",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHENZHEN ANTMED CO.",
+            "modelNumber": "CS0001"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man568-pm587",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "200415"
+        },
+        {
+            "combinedId": "at9-pc51-pq9-man608-pm697",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks w/ Attached Shield",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-051B"
+        },
+        {
+            "combinedId": "at9-pc51-pq9-man551-pm489",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks w/ Attached Shield",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "SHANGHAI HUA EN INDUSTRIAL CO LTD.",
+            "modelNumber": "SMWS"
+        },
+        {
+            "combinedId": "at10-pc201-man626-pm90",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "HAN-CHANG MEDIC CO., LTD.",
+            "modelNumber": "HCOK8898"
+        },
+        {
+            "combinedId": "at10-pc200-pm772",
+            "productType": "Swabs",
+            "productCategory": "Swab Kit",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ESB-VA50001"
+        },
+        {
+            "combinedId": "at14-pc221-man599-pm184",
+            "productType": "Bags",
+            "productCategory": "Body Bag",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "TRIMEDIC",
+            "modelNumber": "900-500"
+        },
+        {
+            "combinedId": "at4-pc198-ps63-man514-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "0.1",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "DELON LABORATORIES (1990) INC.",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at3-pc22-ps6-man519-pm700",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANDONG INTCO MEDICAL PRODUCTS CO. LTD",
+            "modelNumber": "VGPF3003"
+        },
+        {
+            "combinedId": "at3-pc22-ps15-man519-pm565",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANDONG INTCO MEDICAL PRODUCTS CO. LTD",
+            "modelNumber": "VGPF3004"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man613-pm523",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZENITH SAFETY PRODUCTS",
+            "modelNumber": "SGP772"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man613-pm742",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZENITH SAFETY PRODUCTS",
+            "modelNumber": "SGP779"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-pm548",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "6205PF-L"
+        },
+        {
+            "combinedId": "at3-pc22-ps12-man549-pm664",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "POLYMED CHIRURGICAL INC.",
+            "modelNumber": "10-0184"
+        },
+        {
+            "combinedId": "at3-pc22-ps15-man549-pm620",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "POLYMED CHIRURGICAL INC.",
+            "modelNumber": "10-0187"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man550-pm87",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRIMED CANADA, INC",
+            "modelNumber": "PM6-1607"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man550-pm753",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRIMED CANADA, INC",
+            "modelNumber": "PM6-2208"
+        },
+        {
+            "combinedId": "at1-pc3-man610-pm33",
+            "productType": "Cleaning Products",
+            "productCategory": "Disinfectant Wipes",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "DIVERSEY, INC. (FORT MILL)",
+            "modelNumber": "100906585"
+        },
+        {
+            "combinedId": "at7-pc107-man531-pm539",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shield Accessories",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PROTO3000",
+            "modelNumber": "PROTO3000"
+        },
+        {
+            "combinedId": "at7-pc41-man387-pm741",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SOMERVILLE MERCHANDISING",
+            "modelNumber": "SM1-FS2"
+        },
+        {
+            "combinedId": "at7-pc41-man353-pm51",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRINTEX TRANSPARENT PACKAGING",
+            "modelNumber": "3710"
+        },
+        {
+            "combinedId": "at7-pc41-man408-pm717",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "TORONTO STAMP INC",
+            "modelNumber": "POP-FS"
+        },
+        {
+            "combinedId": "at7-pc41-man350-pm575",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "POLAR PAK INC",
+            "modelNumber": "POP-FS-3.0 (FSU1610)"
+        },
+        {
+            "combinedId": "at7-pc41-man533-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "EXO-S INC.",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at7-pc41-man257-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "DESIGN FUSION",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at7-pc41-man600-pm320",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "J. STERLING INDUSTRIES LTD",
+            "modelNumber": "9710-100-000"
+        },
+        {
+            "combinedId": "at7-pc41-man600-pm615",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "J. STERLING INDUSTRIES LTD",
+            "modelNumber": "9710-100-048"
+        },
+        {
+            "combinedId": "at7-pc41-man317-pm498",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "INKSMITH LIMITED",
+            "modelNumber": "CANADIAN SHIELD"
+        },
+        {
+            "combinedId": "at7-pc41-man580-pm722",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PLAS-TECH INC.",
+            "modelNumber": "PLASFSH100"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man608-pm556",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-066XL"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man608-pm780",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-062 LARGE"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man608-pm724",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-110"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man368-pm715",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "RHINO HEALTH INC",
+            "modelNumber": "RHI-UNB5L1000CT"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man597-pm800",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-77703WM"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man597-pm689",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-77701IN/PF"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man546-pm14",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZHONGHONG PULIN MEDICAL PRODUCTS CO., LTD.",
+            "modelNumber": "6970405800045-XL"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man614-pm747",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "78888"
+        },
+        {
+            "combinedId": "at3-pc20-ps7-man629-pm608",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L - extra long",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "KIMBERLY-CLARK",
+            "modelNumber": "50603"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm30",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI115/1B"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm88",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI110/1W"
+        },
+        {
+            "combinedId": "at7-pc39-ps11-pq2-man540-pm641",
+            "productType": "Protective Clothing",
+            "productCategory": "Coveralls",
+            "size": "Reg",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "PM4-8850",
+            "modelNumber": "FOSHAN NANHAI PLUS MEDICAL CO., LTD."
+        },
+        {
+            "combinedId": "at8-pc191-man402-pm591",
+            "productType": "Respirators",
+            "productCategory": "FFP2 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU BOLISI MEDICAL TEC",
+            "modelNumber": "BOLISI BS-9501L"
+        },
+        {
+            "combinedId": "at8-pc46-man646-pm614",
+            "productType": "Respirators",
+            "productCategory": "KN95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BYD",
+            "modelNumber": "DN1102"
+        },
+        {
+            "combinedId": "at8-pc47-man615-pm174",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU FANGTIAN INDUSTRIES CO., LTD.",
+            "modelNumber": "FT-N058"
+        },
+        {
+            "combinedId": "at8-pc47-man615-pm74",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU FANGTIAN INDUSTRIES CO., LTD.",
+            "modelNumber": "FT-N040"
+        },
+        {
+            "combinedId": "at8-pc47-man537-pm612",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU SANICAL PROTECTIVE PRODUCT MANUFACTURING CO., LTD.",
+            "modelNumber": "MS6115"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm484",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2046"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm597",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2058"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm514",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2088"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm682",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2131"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm558",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2132"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm78",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI050/1W"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm88",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "QBI110/1W"
+        },
+        {
+            "combinedId": "at7-pc43-ps8-pq2-man522-pm745",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "M",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "CONFECTION AVENTURE (INNOTEX INC)",
+            "modelNumber": "M-LVL3GOWN-M"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-pm773",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-452"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-pm733",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-411"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-pm709",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-414"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-pm768",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-456"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm606",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-E"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm760",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-L-G"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm89",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RMJJ712N1-L"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm623",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-I"
+        },
+        {
+            "combinedId": "at7-pc40-ps8-pq4-man374-pm327",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "M",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "SAMUELSOHN LIMITED",
+            "modelNumber": "002SGM"
+        },
+        {
+            "combinedId": "at7-pc40-ps14-pq4-pm282",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "Universal",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "SOS2-GC"
+        },
+        {
+            "combinedId": "at7-pc43-ps17-pq1-pm590",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XXL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "GOWNS-02 (XXL)"
+        },
+        {
+            "combinedId": "at6-pc166-ps83-pq13-pa1-man558-pm734",
+            "productType": "Other",
+            "productCategory": "Pumps",
+            "size": "L/XL",
+            "quality": "Not rated",
+            "attribute": "Latex free",
+            "manufacturer": "VIVA HEALTHCARE PACKAGING (CANADA) LTD",
+            "modelNumber": "2071"
+        },
+        {
+            "combinedId": "at7-pc43-ps17-pq1-man603-pm616",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XXL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WINNER SPORTSWEAR",
+            "modelNumber": "20PPE2 (PDB)"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man586-pm547",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "FUGOU COUNTY SHENXIANG GARMENT CO. LTD",
+            "modelNumber": "20200007"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man586-pm547",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "FUGOU COUNTY SHENXIANG GARMENT CO. LTD",
+            "modelNumber": "20200007"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man436-pm794",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHEJIANG HUAGA MEDICAL EQUIPMENT CO., LTD.",
+            "modelNumber": "C MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man585-pm299",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHEJIAN BAIHAO INDUSTRY & TRADE CO. LTD",
+            "modelNumber": "BHG1"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq1-man586-pm547",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "FUGOU COUNTY SHENXIANG GARMENT CO. LTD",
+            "modelNumber": "20200007"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man586-pm547",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "FUGOU COUNTY SHENXIANG GARMENT CO. LTD",
+            "modelNumber": "20200007"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-man526-pm373",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "WEIHAI JINGRUN CLOTHING CO",
+            "modelNumber": "10001"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-man526-pm373",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "WEIHAI JINGRUN CLOTHING CO",
+            "modelNumber": "10001"
+        },
+        {
+            "combinedId": "at26-pc209-ps84-man251-pm796",
+            "productType": "First Aid Supplies",
+            "productCategory": "Non-Sterile Gauze",
+            "size": "2 in* 2 in",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "CARDINAL HEALTH",
+            "modelNumber": "441400"
+        },
+        {
+            "combinedId": "at9-pc51-pq9-man608-pm697",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks w/ Attached Shield",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-051B"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm781",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2089"
+        },
+        {
+            "combinedId": "at7-pc188-man528-pm607",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Coverings",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUTRIN",
+            "modelNumber": "SU-95-A"
+        },
+        {
+            "combinedId": "at14-pc117-man560-pm637",
+            "productType": "Bags",
+            "productCategory": "Body Bag - Containment",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRODESIGN",
+            "modelNumber": "505-100"
+        },
+        {
+            "combinedId": "at1-pc3-man561-",
+            "productType": "Cleaning Products",
+            "productCategory": "Disinfectant Wipes",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "THE CLOROX COMPANY OF CANADA LTD",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man535-pm550",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ANSELL HEALTHCARE PRODUCTS LLC",
+            "modelNumber": "USE-880-L"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man614-pm747",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "78888"
+        },
+        {
+            "combinedId": "at3-pc22-ps8-man549-pm669",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "POLYMED CHIRURGICAL INC.",
+            "modelNumber": "10-0185"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man597-pm720",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-65512"
+        },
+        {
+            "combinedId": "at4-pc198-ps47-man563-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "0.5",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SHANWEI BYD INDUSTRIAL CO. LTD.",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at4-pc197-ps62-man515-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Isopropanol",
+            "size": "0.946",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "IRVING BLENDING & PACKAGING",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at7-pc107-man387-pm55",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shield Accessories",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SOMERVILLE MERCHANDISING",
+            "modelNumber": "SMI-RFSL"
+        },
+        {
+            "combinedId": "at7-pc41-man547-pm179",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BAUER HOCKEY LTD(CANADA)",
+            "modelNumber": "1059220"
+        },
+        {
+            "combinedId": "at7-pc41-man408-pm761",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "TORONTO STAMP INC",
+            "modelNumber": "POP-FS-2.0"
+        },
+        {
+            "combinedId": "at7-pc41-man228-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ADVANTAGE ENGINEERING INC.",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at7-pc41-man517-pm15",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "IEFFICIENT CANADA INC.",
+            "modelNumber": "COVID3-000002"
+        },
+        {
+            "combinedId": "at7-pc41-man350-pm101",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "POLAR PAK INC",
+            "modelNumber": "POLAR-19"
+        },
+        {
+            "combinedId": "at7-pc41-man518-pm53",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "AXIOM GROUP INC.",
+            "modelNumber": "AXIOM-01"
+        },
+        {
+            "combinedId": "at7-pc41-man534-pm589",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LORADAY",
+            "modelNumber": "SGU285"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man608-pm573",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-063 SMALL"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man608-pm488",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-065L"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man608-pm748",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-061 MEDIUM"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man608-pm505",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-063 X-LARGE"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man608-pm542",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-111"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man608-pm543",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-113"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man546-pm313",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZHONGHONG PULIN MEDICAL PRODUCTS CO., LTD.",
+            "modelNumber": "6970405800045-M"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man614-pm363",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "92886"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man614-pm636",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "98896"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man614-pm555",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUPERMAX GLOVE MANUFACTURING SDN BHD",
+            "modelNumber": "9889A8"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man555-pm675",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "SUZHOU DONGCHENG FABRIC SCIENCE & RESEARCH CO.,LTD",
+            "modelNumber": "CAMPBELL - HHXS2"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm631",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-397"
+        },
+        {
+            "combinedId": "at10-pc202-man542-pm666",
+            "productType": "Swabs",
+            "productCategory": "Transport Medium",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "OXOID COMPANY",
+            "modelNumber": "R12591"
+        },
+        {
+            "combinedId": "at8-pc47-man581-pm706",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "RIZHAO SANQI MEDICAL AND HEALTH ARTICLES CO. LTD.",
+            "modelNumber": "SQ100SB"
+        },
+        {
+            "combinedId": "at8-pc47-ps12-man582-pm674",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MOLDEX_METRIC, INC.",
+            "modelNumber": "1511"
+        },
+        {
+            "combinedId": "at8-pc47-ps8-man582-pm506",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MOLDEX_METRIC, INC.",
+            "modelNumber": "1512"
+        },
+        {
+            "combinedId": "at8-pc47-ps6-man582-pm522",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MOLDEX_METRIC, INC.",
+            "modelNumber": "1513"
+        },
+        {
+            "combinedId": "at8-pc47-man536-pm337",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "XIANTAO ZHONGYI SAFETY PROTECTION PRODUCTS CO., LTD.",
+            "modelNumber": "ZYB-11"
+        },
+        {
+            "combinedId": "at8-pc47-man570-pm115",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SAN HUEI UNITED COMPANY LTD.",
+            "modelNumber": "SH9550"
+        },
+        {
+            "combinedId": "at8-pc47-man601-pm63",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MAKRITE INDUSTRIES INC.",
+            "modelNumber": "9500-N95"
+        },
+        {
+            "combinedId": "at8-pc47-man570-pm115",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SAN HUEI UNITED COMPANY LTD.",
+            "modelNumber": "SH9550"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man571-pm158",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "JIANGSU MEDPLUS NON-WOVEN MANUFACTURER CO., LTD",
+            "modelNumber": "DIS-050B"
+        },
+        {
+            "combinedId": "at9-pc49-pq13-man616-pm213",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "Not rated",
+            "attribute": null,
+            "manufacturer": "HUBEI YUMIN PROTECTIVE EQUIPMENT",
+            "modelNumber": "186771"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm491",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2070"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm734",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2071"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm568",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2133"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm533",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2134"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man369-pm110",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "RITMED, CHINA",
+            "modelNumber": "2215"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-man524-pm530",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "JOSEPH RIBKOFF",
+            "modelNumber": "500003"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm583",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-426"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-pm758",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-431"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-pm486",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-451"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-pm728",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-453"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-pm531",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-410"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-pm752",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-442"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm797",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RMJJ718W2 -XL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm655",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-F"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm698",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-G"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm487",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RM90030051-L"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm570",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RM90030051-XL"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-pm655",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "ROU-D-1-XL-F"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq1-man603-pm616",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "WINNER SPORTSWEAR",
+            "modelNumber": "20PPE2 (PDB)"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq2-man419-pm806",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "WESTCOMB OUTERWEAR INC.",
+            "modelNumber": "20PPE3 (SRG)"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man585-pm299",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "ZHEJIAN BAIHAO INDUSTRY & TRADE CO. LTD",
+            "modelNumber": "BHG1"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq1-man617-pm647",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": "NINGBO XINRUN TEXTILES CO. LTD",
+            "modelNumber": "III MODEL"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-man526-pm373",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "WEIHAI JINGRUN CLOTHING CO",
+            "modelNumber": "10001"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq4-man416-pm102",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "WEIHAI DISHANG MEDICAL TECHNOLOGY CO LTD.",
+            "modelNumber": "MISOGOWN-XL"
+        },
+        {
+            "combinedId": "at22-pc206-ps81-man543-pm610",
+            "productType": "Needles and Syringes",
+            "productCategory": "Non-Safety Needles",
+            "size": "18 gauge 1 1/2 inch",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "305180"
+        },
+        {
+            "combinedId": "at22-pc205-ps65-man543-pm551",
+            "productType": "Needles and Syringes",
+            "productCategory": "Safety Needles",
+            "size": "25 gauge 5/8 inch",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "305760"
+        },
+        {
+            "combinedId": "at22-pc109-ps73-man543-pm554",
+            "productType": "Needles and Syringes",
+            "productCategory": "Syringe",
+            "size": "5 mL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BECTON DICKINSON AND COMPANY",
+            "modelNumber": "309646"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man644-pm308",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "NANJING JIUXIA PHARMACEUTICA CO. LTD",
+            "modelNumber": "DIS-052B"
+        },
+        {
+            "combinedId": "at7-pc188-man286-pm288",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Coverings",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "GENERAL MOTORS OF CANADA",
+            "modelNumber": "FACECOVER1400"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man289-pm382",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "GLOBAL HEALTHCARE PRODUCT",
+            "modelNumber": "FE2211"
+        },
+        {
+            "combinedId": "at10-pc200-man624-pm726",
+            "productType": "Swabs",
+            "productCategory": "Swab Kit",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "YOCON BIOLOGY TECHNOLOGY COMPANY",
+            "modelNumber": "MT0301-1"
+        },
+        {
+            "combinedId": "at10-pc201-man625-pm508",
+            "productType": "Swabs",
+            "productCategory": "Dry Swabs",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "JIANGSU HANHENG MEDICAL TECHNOLOGY CO., LTD.",
+            "modelNumber": "A-04"
+        },
+        {
+            "combinedId": "at10-pc202-man645-pm804",
+            "productType": "Swabs",
+            "productCategory": "Transport Medium",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "COPAN DIAGNOSTICS INC.",
+            "modelNumber": "CA3C047N"
+        },
+        {
+            "combinedId": "at14-pc14-man608-pm710",
+            "productType": "Bags",
+            "productCategory": "Ziplock Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-031"
+        },
+        {
+            "combinedId": "at14-pc10-man630-pm750",
+            "productType": "Bags",
+            "productCategory": "Plastic Bags",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "POLYKAR",
+            "modelNumber": "SA2614"
+        },
+        {
+            "combinedId": "at1-pc3-man610-pm617",
+            "productType": "Cleaning Products",
+            "productCategory": "Disinfectant Wipes",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "DIVERSEY, INC. (FORT MILL)",
+            "modelNumber": "5144708"
+        },
+        {
+            "combinedId": "at4-pc198-ps47-man529-",
+            "productType": "Hand Sanitizer",
+            "productCategory": "Hand Sanitizer - Ethanol",
+            "size": "0.5",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "10278513 CANADA INC",
+            "modelNumber": null
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man613-pm654",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZENITH SAFETY PRODUCTS",
+            "modelNumber": "SGP773"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man613-pm527",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZENITH SAFETY PRODUCTS",
+            "modelNumber": "SGP774"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man613-pm536",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZENITH SAFETY PRODUCTS",
+            "modelNumber": "SGP780"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-pm757",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "6205PF-S"
+        },
+        {
+            "combinedId": "at3-pc20-ps12-man550-pm490",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "S",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRIMED CANADA, INC",
+            "modelNumber": "PM6-2206"
+        },
+        {
+            "combinedId": "at3-pc20-ps15-man550-pm640",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "PRIMED CANADA, INC",
+            "modelNumber": "PM6-2209"
+        },
+        {
+            "combinedId": "at7-pc107-man516-pm216",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shield Accessories",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "WINDSOR MOLD INC.",
+            "modelNumber": "A1L1"
+        },
+        {
+            "combinedId": "at7-pc41-man337-pm230",
+            "productType": "Protective Clothing",
+            "productCategory": "Face Shields",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "MSB PLASTICS MGF",
+            "modelNumber": "MV15021"
+        },
+        {
+            "combinedId": "at3-pc20-ps8-man608-pm552",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-064 MEDIUM"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man608-pm653",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "GLO-112"
+        },
+        {
+            "combinedId": "at3-pc22-ps15-man608-pm559",
+            "productType": "Gloves",
+            "productCategory": "Vinyl PF Gloves",
+            "size": "XL",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "BIO NUCLEAR DIAGNOSTICS INC.",
+            "modelNumber": "DIS-149"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man597-pm737",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "LATOPLAST LTD",
+            "modelNumber": "007-67703"
+        },
+        {
+            "combinedId": "at3-pc20-ps6-man546-pm211",
+            "productType": "Gloves",
+            "productCategory": "Nitrile Gloves",
+            "size": "L",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "ZHONGHONG PULIN MEDICAL PRODUCTS CO., LTD.",
+            "modelNumber": "6970405800045-L"
+        },
+        {
+            "combinedId": "at7-pc40-ps15-pq2-man589-pm643",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "XL",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "JIN XIAN ACTION INDUSTRIAL COMPANY LIMITED",
+            "modelNumber": "CAMPBELL - VMZS3"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-pm729",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-409"
+        },
+        {
+            "combinedId": "at7-pc39-ps6-pq2-man590-pm641",
+            "productType": "Protective Clothing",
+            "productCategory": "Coveralls",
+            "size": "L",
+            "quality": "Lev 3",
+            "attribute": null,
+            "manufacturer": "PM4-8850L",
+            "modelNumber": "FOSHAN NANHAI PLUS MEDICAL CO., LTD."
+        },
+        {
+            "combinedId": "at8-pc203-ps8-man568-pm519",
+            "productType": "Respirators",
+            "productCategory": "95PFE",
+            "size": "M",
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "203014"
+        },
+        {
+            "combinedId": "at8-pc47-man615-pm174",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU FANGTIAN INDUSTRIES CO., LTD.",
+            "modelNumber": "FT-N058"
+        },
+        {
+            "combinedId": "at8-pc47-man537-pm612",
+            "productType": "Respirators",
+            "productCategory": "N95 Masks",
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": "SUZHOU SANICAL PROTECTIVE PRODUCT MANUFACTURING CO., LTD.",
+            "modelNumber": "MS6115"
+        },
+        {
+            "combinedId": "at9-pc49-pq10-man637-pm287",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "EN 14683 Type IIR",
+            "attribute": null,
+            "manufacturer": "MAZZA HEALTH",
+            "modelNumber": "3015"
+        },
+        {
+            "combinedId": "at9-pc49-pq7-man568-pm544",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 2",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2055"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm504",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2059"
+        },
+        {
+            "combinedId": "at9-pc49-pq8-man568-pm718",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 3",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "2152"
+        },
+        {
+            "combinedId": "at9-pc49-pq9-man568-pm705",
+            "productType": "Surgical Masks - All Types",
+            "productCategory": "Surgical Masks",
+            "size": null,
+            "quality": "ASTM F2100 Level 1",
+            "attribute": null,
+            "manufacturer": "AMD MEDICOM",
+            "modelNumber": "200315"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-man524-pm530",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": "JOSEPH RIBKOFF",
+            "modelNumber": "500003"
+        },
+        {
+            "combinedId": "at7-pc43-ps6-pq4-pm686",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-400"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-pm686",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-400"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq4-pm583",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-426"
+        },
+        {
+            "combinedId": "at7-pc43-ps15-pq1-pm531",
+            "productType": "Protective Clothing",
+            "productCategory": "Reusable Gowns",
+            "size": "XL",
+            "quality": "Lev 2",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "61-410"
+        },
+        {
+            "combinedId": "at7-pc40-ps6-pq4-pm602",
+            "productType": "Protective Clothing",
+            "productCategory": "Disposable Gowns",
+            "size": "L",
+            "quality": "Lev 1",
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": "RMJJ709N1-L"
+        }
+    ]
+}

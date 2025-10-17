@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{sdpLayouts/portalLayout}"
+>
+  <body>
+    <div layout:fragment="content">
+      <a class="skip-main" href="#bypass" th:utext="#{label.bypass}"
+        >label.bypass</a
+      >
+      <!--/// Page Header Section ///-->
+      <div
+        class="bg-gray-800 pb-40 md:pb-32"
+        th:style="'background: #1c2534; background-image: url('+@{/img/ness_rays.svg}+'); background-image: url('+@{/img/ness_rays.svg}+'), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;'"
+      >
+        <!--///////////////////////-->
+        <!--/// Header Template ///-->
+        <!--///////////////////////-->
+
+        <div th:insert="/menu/template_header :: template_header"></div>
+
+        <!--///////////////////////-->
+        <!--/ END Header Template /-->
+        <!--///////////////////////-->
+
+        <!--/// Page Header Section ///-->
+        <header
+          th:insert="/assistanceRequest/rfaCommon :: headerText (name=#{label.rfa-authorization.text})"
+        ></header>
+      </div>
+      <!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+      <!--/// END Page Header Section ///-->
+      <!--/// Main Content of Web Page ///-->
+      <main class="-mt-32">
+        <div
+          th:replace="/includes/dashboard/paginateSimple :: paginateData"
+        ></div>
+
+        <!-- Main Content Wrapper  -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+            <!-- Header -->
+            <div
+              th:insert="/assistanceRequest/rfaCommon :: tabBold (tabOneActive=true,tabTwoActive=false,tabThreeActive=false,tabFourActive=false)"
+            ></div>
+            <!-- END Header -->
+            <section
+              id="authorization"
+              class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8 show"
+            >
+              <div class="">
+                <form
+                  id="authorizationForm"
+                  th:action="@{/authorizationSubmitPage}"
+                  th:object="${authorizationForm}"
+                  method="post"
+                  class="space-y-8 divide-y divide-gray-200"
+                >
+                  <input type="hidden" th:field="*{submitAuthorized}" />
+                  <div class="space-y-8">
+                    <div>
+                      <h3
+                        class="text-lg leading-6 font-medium text-gray-900"
+                        th:text="#{label.rfa.authorization}"
+                      >
+                        Authorization
+                      </h3>
+                      <p
+                        class="mt-1 text-sm font-medium text-gray-600"
+                        th:utext="${userPhoneNumber == null} ? #{label.rfa.authorization.message1_2(${userName}, ${ptOgd}, ${userEmail})} : #{label.rfa.authorization.message1_1(${userName}, ${ptOgd}, ${userEmail}, ${userPhoneNumber})}"
+                      >
+                        label.rfa.authorization.message1_1
+                      </p>
+                    </div>
+                    <div>
+                      <p
+                        class="mt-1 text-sm font-medium text-gray-600"
+                        th:utext="#{label.rfa.authorization.message2(${ptOgd})}"
+                      >
+                        I have the authority to submit this request on behalf of
+                        [PT/OGD]
+                      </p>
+                      <div class="mt-1 text-sm font-medium text-gray-600">
+                        <input
+                          type="radio"
+                          id="yes"
+                          value="yes"
+                          name="authorize"
+                          th:checked="*{submitAuthorized}"
+                          onclick="handleAuthRadioClick(this);"
+                        />
+                        <label
+                          for="yes"
+                          class="py-2 pr-3"
+                          th:text="#{label.yes}"
+                          >Yes</label
+                        >
+                        <input
+                          type="radio"
+                          id="no"
+                          value="no"
+                          name="authorize"
+                          onclick="handleAuthRadioClick(this);"
+                        />
+                        <label for="no" class="py-2" th:text="#{label.no}"
+                          >No</label
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pt-8">
+                    <div class="flex justify-end">
+                      <button
+                        id="pg3AuthNext"
+                        type="submit"
+                        th:disabled="*{submitAuthorized == null}"
+                        class="btn-main bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                        th:text="#{label.next}"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+        <!-- END Main Content Wrapper -->
+      </main>
+      <!--/// END Main Content of Web Page ///-->
+
+      <!--///////////////////////-->
+      <!--/// Footer Template ///-->
+      <!--///////////////////////-->
+
+      <div th:insert="/menu/template_footer :: template_footer"></div>
+
+      <!--///////////////////////-->
+      <!--/ END Footer Template /-->
+      <!--///////////////////////-->
+    </div>
+  </body>
+</html>

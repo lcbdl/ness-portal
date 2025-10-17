@@ -1,0 +1,274 @@
+[
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Protective Clothing",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "6299149",
+        "rfa": "46003",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Thermometers and Accessories",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "512540",
+        "rfa": "0",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Biohazard and Sharps Supplies",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "75860",
+        "rfa": "0",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Gloves",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "73378400",
+        "rfa": "0",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Cleaning Products",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "99624",
+        "rfa": "1",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Medical Supplies",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "9100",
+        "rfa": "802",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Hand Sanitizer",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "692454",
+        "rfa": "1002",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Medical Equipment",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "1",
+        "rfa": "17",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Dry Ice Handling Equipment",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "374",
+        "rfa": "0",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Swabs",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "2047673",
+        "rfa": "0",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Respirators",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "3778100",
+        "rfa": "19760",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Other",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "15444",
+        "rfa": "17",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Vaccine Enabling Equipment",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "168",
+        "rfa": "0",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "First Aid Supplies",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "3462000",
+        "rfa": "0",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Surgical Masks - All Types",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "10621850",
+        "rfa": "17100",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Ventilators and Accessories",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "0",
+        "rfa": "475",
+        "donation": null
+    },
+    {
+        "fptName": "British Columbia",
+        "productDTO": {
+            "combinedId": null,
+            "productType": "Needles and Syringes",
+            "productCategory": null,
+            "size": null,
+            "quality": null,
+            "attribute": null,
+            "manufacturer": null,
+            "modelNumber": null
+        },
+        "bp": "7712575",
+        "rfa": "0",
+        "donation": null
+    }
+]

@@ -1,0 +1,9 @@
+CREATE OR REPLACE VIEW PHAC_SMS.CV_MASTER_LIST_ATTRIBUTES_V
+(MASTER_LIST_ATTRIBUTE_ID,MASTER_LIST_ID,PRODUCT_ATTRIBUTE_ID)
+AS
+SELECT master_list_attribute_id,
+       master_list_id,
+       product_attribute_id
+  FROM cv_master_list_attributes;
+
+GRANT SELECT ON PHAC_SMS.CV_MASTER_LIST_ATTRIBUTES_V TO "SDP_USER";

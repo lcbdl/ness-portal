@@ -1,0 +1,985 @@
+<html dir="ltr" lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title th:utext="#{application.home.title}">application.home.title</title>
+
+
+
+  <!-- LOAD FROM CDN, MUST CHANGE AFTER -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+  <!-- END LOAD FROM CDN, MUST CHANGE AFTER -->
+
+  <link href="css/isi-style.css" rel="stylesheet">
+  <!-- This loads custom CSS styling -->
+
+<body class="bg-gray-100">
+  <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+  <!--/// Page Header Section ///-->
+  <div class="bg-gray-800 pb-20 md:pb-32"
+    style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+
+
+
+
+
+
+
+
+
+    <!--///////////////////////-->
+    <!--/// Header Template ///-->
+    <!--///////////////////////-->
+
+    <div th:insert="/menu/template_header :: template_header"></div>
+
+    <!--///////////////////////-->
+    <!--/ END Header Template /-->
+    <!--///////////////////////-->
+
+
+
+
+
+
+
+
+
+
+
+    <!--/// Page Header Section ///-->
+    <header class="pt-14 pb-2" id="bypass">
+      <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+        <div class="mb-2 md:flex md:items-center md:justify-between">
+          <!--// Left Side //-->
+          <div class="flex-1 min-w-0">
+            <!-- Header Text -->
+            <h1 class="mb-2 text-3xl font-medium leading-7 text-white sm:text-4xl"><span
+                th:utext="#{application.home.title}">NESS Requests Manager</span>
+            </h1>
+            <p class="mt-6 text-lg text-gray-400"><span th:utext="#{msg.home.welcome}">Files and resources regarding
+                emergency activations of the National Emergency Strategic Stockpile.
+              </span></p>
+            <p class="text-sm mt-1 text-gray-400" th:utext="#{msg.home.subtext}">Information on this portal is
+              classified Protected B.</p>
+            <!-- END Header Text -->
+          </div>
+          <!--// END Left Side //-->
+          <!--// Right Side //-->
+          <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+            <div class="flex flex-col">
+
+              <!-- Top -->
+              <div
+                class="cursor-pointer flyout-btn hidden md:flex flex-row py-1 px-1 rounded-md font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                tabindex="0">
+                <div class="text-right">
+                  <div class="text-base font-medium leading-none text-gray-200">Vlado
+                    Mazic</div>
+                  <div class="mt-1 text-sm font-medium leading-none text-gray-400">vlado.mazic@canada.ca</div>
+                </div>
+                <div class="ml-4 relative">
+                  <!-- PROVINCIAL FLAG GOES HERE-->
+                  <img src="img/Flag_of_Ontario.svg" class="h-8 shadow-md" alt="">
+                  <span
+                    class="flex items-center absolute h-4 w-4 p-1 bg-gray-900 text-white border border-gray-700 rounded-full overflow-hidden bottom-0.5 right-0 -mb-1 -mr-1">
+                    <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="caret-down" role="img"
+                      xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="h-6 w-6">
+                      <path fill="currentColor"
+                        d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"
+                        class=""></path>
+                    </svg>
+                  </span>
+
+                  <!-- Expandable Dropdown Menu -->
+                  <div
+                    class="origin-top-right absolute right-0 mt-5 -mr-2 w-50 rounded-lg shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden hidden flyout text-left">
+                    <span class="block px-5 pt-3 text-sm font-medium text-gray-900 bg-gray-50">[User_First_Name]
+                      [User_Last_Name]</span>
+                    <span
+                      class="block px-5 pb-3 text-xs font-medium text-gray-500 border-b border-gray-100 bg-gray-50">[User_Email]</span>
+
+                    <div class="block px-5 pt-4 pb-4 ">
+                      <a href="#" class="font-medium text-sm text-gray-700 flex flex-row hover:text-red-600">
+                        <svg aria-hidden="true" focusable="false" data-prefix="fal" data-icon="info-circle" role="img"
+                          xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                          class="flex-shrink-0 h-5 w-5 mr-2 opacity-70">
+                          <path fill="currentColor"
+                            d="M272 112v51.6h-96c-26.5 0-48 21.5-48 48v88.6c0 26.5 21.5 48 48 48h96v51.6c0 42.6 51.7 64.2 81.9 33.9l144-143.9c18.7-18.7 18.7-49.1 0-67.9l-144-144C323.8 48 272 69.3 272 112zm192 144L320 400v-99.7H176v-88.6h144V112l144 144zM96 64h84c6.6 0 12 5.4 12 12v24c0 6.6-5.4 12-12 12H96c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h84c6.6 0 12 5.4 12 12v24c0 6.6-5.4 12-12 12H96c-53 0-96-43-96-96V160c0-53 43-96 96-96z"
+                            class=""></path>
+                        </svg><span th:utext="#{label.nav.signout}">label.nav.signout</span></a>
+                    </div>
+                  </div>
+                  <!-- END Expandable Dropdown Menu -->
+
+                </div>
+
+              </div>
+              <!-- END Top -->
+
+            </div>
+
+          </div>
+          <!--// END Right Side //-->
+        </div>
+
+      </div>
+    </header>
+  </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+  <!--/// END Page Header Section ///-->
+
+
+
+
+
+
+  <!--/// Main Content of Web Page ///-->
+  <main class="-mt-24 pb-8">
+
+    <!-- /// REQUESTS MANAGER /// -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- Requests Manager Section -->
+      <section
+        class="grid grid-cols-1 items-start bg-white overflow-hidden shadow-md rounded-lg divide-y divide-gray-200">
+
+        <!-- Header Section -->
+        <header class="px-4 py-5 sm:px-6 lg:bg-gray-50 flex flex-col md:flex-row justify-between">
+          <h2 class="text-lg leading-6 font-medium text-gray-900 flex flex-row"><svg aria-hidden="true"
+              class="flex-shrink-0 h-7 w-7 text-gray-900 opacity-40 mr-3 -mb-1 mt-2 md:mt-0" data-icon="question-circle"
+              data-prefix="far" focusable="false" role="img" viewBox="0 0 348 512" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M222.6 43.2l-.1 4.8L296 48c48.6 0 88 39.4 88 88s-39.4 88-88 88l-48 0 0-48 48 0c22.1 0 40-17.9 40-40s-17.9-40-40-40l-75 0-6 192 25 0c44.2 0 80 35.8 80 80s-35.8 80-80 80l0-48c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.5 0-3.6 115.5L208.5 495l0 1c-.3 8.9-7.6 16-16.5 16s-16.2-7.1-16.5-16l0-1-1.4-43.5L174 448l-54 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l52.5 0-2-64L144 336c-44.2 0-80-35.8-80-80c0-41.5 31.6-75.6 72-79.6l0 48.6c-13.8 3.6-24 16.1-24 31c0 17.7 14.3 32 32 32l25 0L163 96l-35.6 0c.4 2.6 .6 5.3 .6 8c0 30.9-25.1 56-56 56l-16 0c-30.9 0-56-25.1-56-56S25.1 48 56 48l8 0 8 0 89.5 0-.1-4.8L161 32c0-.7 0-1.3 0-1.9c.5-16.6 14.1-30 31-30s30.5 13.4 31 30c0 .6 0 1.3 0 1.9l-.4 11.2zM64 112a16 16 0 1 0 0-32 16 16 0 1 0 0 32z">
+              </path>
+            </svg> <span>Requests Manager</span>
+          </h2>
+          <time class="flex items-center">
+            <span class="text-sm text-gray-600 ml-10 md:ml-0 -mt-2 md:mt-0" th:utext="#{msg.home.asof}">Refreshed May 1,
+              2024 at 3:30pm
+              EST</span>
+          </time>
+        </header>
+
+
+        <!-- Body Container -->
+        <div class="grid grid-cols-1 lg:grid-cols-[288px_1fr_1fr_1fr]">
+
+          <!-- Left column -->
+          <div class="grid grid-cols-1 gap-4">
+
+            <!-- Requests Manager Navigation -->
+            <div
+              class="flex flex-col gap-y-5 border-r border-gray-200 bg-gray-100 inset-shadow-sm inset-shadow-gray-200/50">
+              <nav class="flex flex-col">
+                <ul role="list" class="flex flex-1 flex-col py-5 px-4">
+                  <li>
+                    <div>
+                      <button type="button"
+                        class="group flex w-full items-center gap-x-3 rounded-md p-2 text-left text-sm/6 font-semibold text-gray-700 hover:bg-white"
+                        aria-controls="sub-menu-1" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                          class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-red-700" fill="currentColor"
+                          aria-hidden="true" data-slot="icon" viewBox="0 0 640 512">
+                          <path
+                            d="M352 32c17.7 0 32 14.3 32 32l0 320-133.5 0c-13.2-37.3-48.7-64-90.5-64s-77.4 26.7-90.5 64L64 384c-17.7 0-32-14.3-32-32L32 64c0-17.7 14.3-32 32-32l288 0zM0 352c0 35.3 28.7 64 64 64c0 53 43 96 96 96s96-43 96-96l128 0c0 53 43 96 96 96s96-43 96-96l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-16 0 0-148.2c0-11.5-4.1-22.5-11.6-31.2l-78.7-91.8C508.6 102.1 495.3 96 481.3 96L416 96l0-32c0-35.3-28.7-64-64-64L64 0C28.7 0 0 28.7 0 64L0 352zM416 128l65.3 0c4.7 0 9.1 2 12.1 5.6L570.9 224 416 224l0-96zm0 216.4l0-88.4 160 0 0 128-5.5 0c-13.2-37.3-48.7-64-90.5-64c-24.6 0-47 9.2-64 24.4zM160 352a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm256 64a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM192 64c-17.7 0-32 14.3-32 32l0 32-32 0c-17.7 0-32 14.3-32 32l0 32c0 17.7 14.3 32 32 32l32 0 0 32c0 17.7 14.3 32 32 32l32 0c17.7 0 32-14.3 32-32l0-32 32 0c17.7 0 32-14.3 32-32l0-32c0-17.7-14.3-32-32-32l-32 0 0-32c0-17.7-14.3-32-32-32l-32 0zm0 32l32 0 0 48c0 8.8 7.2 16 16 16l48 0 0 32-48 0c-8.8 0-16 7.2-16 16l0 48-32 0 0-48c0-8.8-7.2-16-16-16l-48 0 0-32 48 0c4.2 0 8.3-1.7 11.3-4.7s4.7-7.1 4.7-11.3l0-48z" />
+                        </svg>
+                        <span class="leading-4">Emergency Assistance</span>
+                        <div
+                          class="border border-red-700/30 inset-shadow-sm bg-red-50 inset-shadow-gray-200 text-red-700 px-1.5 py-0.5 text-xs rounded-full">
+                          1</div>
+                        <!-- Expanded: "rotate-90 text-gray-500", Collapsed: "text-gray-400" -->
+                        <svg class="ml-auto size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor"
+                          aria-hidden="true" data-slot="icon">
+                          <path fill-rule="evenodd"
+                            d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
+                            clip-rule="evenodd"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      <button type="button"
+                        class="group flex w-full items-center gap-x-3 rounded-md p-2 text-left text-sm/6 font-semibold text-gray-700 hover:bg-white"
+                        aria-controls="sub-menu-2" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                          class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-yellow-700" fill="currentColor"
+                          aria-hidden="true" data-slot="icon" viewBox="0 0 576 512">
+                          <path
+                            d="M208 32l0 96c0 5.5 2.9 10.7 7.6 13.6s10.6 3.2 15.6 .7L288 113.9l56.8 28.4c5 2.5 10.9 2.2 15.6-.7s7.6-8.1 7.6-13.6l0-96 64 0c8.8 0 16 7.2 16 16l0 160c0 8.8-7.2 16-16 16l-288 0c-8.8 0-16-7.2-16-16l0-160c0-8.8 7.2-16 16-16l64 0zM224 0L144 0C117.5 0 96 21.5 96 48l0 160c0 26.5 21.5 48 48 48l288 0c26.5 0 48-21.5 48-48l0-160c0-26.5-21.5-48-48-48L352 0 224 0zm16 32l96 0 0 70.1L295.2 81.7c-4.5-2.3-9.8-2.3-14.3 0L240 102.1 240 32zM195.4 304c-15.8 0-31.2 4.7-44.4 13.4L75.2 368 16 368c-8.8 0-16 7.2-16 16s7.2 16 16 16l64 0 4.8 0 4-2.7 79.9-53.3c7.9-5.3 17.1-8.1 26.6-8.1L344 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-24 0-64 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l64 0 24 0 60.6 0c2.9 0 5.7-.8 8.2-2.3L511.3 355c3.4-2 7.2-3 11.1-3l1.3 0c11.2 0 20.3 9.1 20.3 20.3c0 6.9-3.5 13.3-9.2 17L415.1 467.1c-13 8.4-28.1 12.9-43.6 12.9L16 480c-8.8 0-16 7.2-16 16s7.2 16 16 16l355.5 0c21.7 0 42.9-6.3 61-18.1l119.6-77.8C567 406.5 576 390 576 372.3c0-28.9-23.4-52.3-52.3-52.3l-1.3 0c-9.7 0-19.1 2.6-27.5 7.6L400.2 384l-5.6 0c3.5-7.3 5.4-15.4 5.4-24c0-30.9-25.1-56-56-56l-148.6 0z" />
+                        </svg>
+                        <span class="leading-4">Allocated Inventory</span>
+                        <!-- Expanded: "rotate-90 text-gray-500", Collapsed: "text-gray-400" -->
+                        <svg class="ml-auto size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor"
+                          aria-hidden="true" data-slot="icon">
+                          <path fill-rule="evenodd"
+                            d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
+                            clip-rule="evenodd"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      <button type="button"
+                        class="group flex w-full items-center gap-x-3 rounded-md p-2 text-left text-sm/6 font-semibold text-gray-700 hover:bg-white"
+                        aria-controls="sub-menu-2" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                          class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-green-700" fill="currentColor"
+                          aria-hidden="true" data-slot="icon" viewBox="0 0 512 512">
+                          <path
+                            d="M352 222.7c0 18.4 14.9 33.3 33.3 33.3c8.4 0 16.4-3.1 22.6-8.8l99-91.4c3.3-3 5.1-7.3 5.1-11.8s-1.9-8.7-5.1-11.8l-99-91.4c-6.1-5.7-14.2-8.8-22.6-8.8C366.9 32 352 46.9 352 65.3l0 62.7L16 128c-8.8 0-16 7.2-16 16s7.2 16 16 16l336 0 0 62.7zm33.3 1.3c-.7 0-1.3-.6-1.3-1.3l0-157.5c0-.7 .6-1.3 1.3-1.3c.3 0 .6 .1 .9 .3L472.4 144l-86.3 79.7c-.2 .2-.5 .3-.9 .3zM126.7 480c18.4 0 33.3-14.9 33.3-33.3l0-62.7 336 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-336 0 0-62.7c0-18.4-14.9-33.3-33.3-33.3c-8.4 0-16.4 3.1-22.6 8.8l-99 91.4C1.9 359.3 0 363.5 0 368s1.9 8.7 5.1 11.8l99 91.4c6.1 5.7 14.2 8.8 22.6 8.8zm1.3-33.3c0 .7-.6 1.3-1.3 1.3c-.3 0-.6-.1-.9-.3L39.6 368l86.3-79.7c.2-.2 .5-.3 .9-.3c.7 0 1.3 .6 1.3 1.3l0 157.5z" />
+                        </svg>
+                        <span class="leading-4">Loaned Assets</span>
+                        <div
+                          class="border border-gray-300 bg-white inset-shadow-sm inset-shadow-gray-200  px-1.5 py-0.5 text-xs rounded-full">
+                          14</div>
+                        <!-- Expanded: "rotate-90 text-gray-500", Collapsed: "text-gray-400" -->
+                        <svg class="ml-auto size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor"
+                          aria-hidden="true" data-slot="icon">
+                          <path fill-rule="evenodd"
+                            d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
+                            clip-rule="evenodd"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </li>
+                  <li>
+                    <a href="#"
+                      class="group flex w-full items-center gap-x-3 rounded-md p-2 text-left text-sm/6 font-semibold text-gray-700 hover:bg-white">
+                      <svg xmlns="http://www.w3.org/2000/svg"
+                        class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-cyan-700" fill="currentColor"
+                        aria-hidden="true" data-slot="icon" viewBox="0 0 576 512">
+                        <path
+                          d="M320 32L64 32C46.3 32 32 46.3 32 64l0 384c0 17.7 14.3 32 32 32l232.2 0c9.8 11.8 21 22.3 33.5 31.3c-3.2 .5-6.4 .7-9.7 .7L64 512c-35.3 0-64-28.7-64-64L0 64C0 28.7 28.7 0 64 0L320 0c35.3 0 64 28.7 64 64l0 134.6c-11.2 3.2-21.9 7.4-32 12.6L352 64c0-17.7-14.3-32-32-32zM64 144c0-8.8 7.2-16 16-16l224 0c8.8 0 16 7.2 16 16s-7.2 16-16 16L80 160c-8.8 0-16-7.2-16-16zm16 80l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16L80 256c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 96l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16L80 352c-8.8 0-16-7.2-16-16s7.2-16 16-16zm464 48a112 112 0 1 0 -224 0 112 112 0 1 0 224 0zm-256 0a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-32a24 24 0 1 1 0-48 24 24 0 1 1 0 48zm-32 96c0-8.8 7.2-16 16-16l0-32c-8.8 0-16-7.2-16-16s7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 48s0 0 0 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0-16 0c-8.8 0-16-7.2-16-16z" />
+                      </svg>
+                      <span class="leading-4">Information and Data</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      class="group flex w-full items-center gap-x-3 rounded-md p-2 text-left text-sm/6 font-semibold text-gray-700 hover:bg-white">
+                      <svg xmlns="http://www.w3.org/2000/svg"
+                        class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-violet-700" fill="currentColor"
+                        aria-hidden="true" data-slot="icon" viewBox="0 0 576 512">
+                        <path
+                          d="M384 32c17.7 0 32 14.3 32 32l0 128 32 0 0-128c0-35.3-28.7-64-64-64L320 0 256 0 192 0c-35.3 0-64 28.7-64 64l0 128 32 0 0-128c0-17.7 14.3-32 32-32l32 0 0 56c0 22.1 17.9 40 40 40l48 0c22.1 0 40-17.9 40-40l0-56 32 0zM256 32l64 0 0 56c0 4.4-3.6 8-8 8l-48 0c-4.4 0-8-3.6-8-8l0-56zm71.6 480L512 512c35.3 0 64-28.7 64-64l0-160c0-35.3-28.7-64-64-64l-64 0-64 0-56.4 0c8.3 9.2 14.8 20.1 19 32l5.5 0 0 31.9c0 0 0 0 0 .1l0 24c0 22.1 17.9 40 40 40l48 0c22.1 0 40-17.9 40-40l0-56 32 0c17.7 0 32 14.3 32 32l0 160c0 17.7-14.3 32-32 32l-165.5 0c-4.2 11.9-10.7 22.8-19 32zM384 256l64 0 0 56c0 4.4-3.6 8-8 8l-48 0c-4.4 0-8-3.6-8-8l0-56zm-128 0c17.7 0 32 14.3 32 32l0 160c0 17.7-14.3 32-32 32L64 480c-17.7 0-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32l32 0 0 56c0 22.1 17.9 40 40 40l48 0c22.1 0 40-17.9 40-40l0-56 32 0zM128 312l0-56 64 0 0 56c0 4.4-3.6 8-8 8l-48 0c-4.4 0-8-3.6-8-8zm128-88l-32 0-32 0-64 0-32 0-32 0c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-160c0-35.3-28.7-64-64-64z" />
+                      </svg>
+                      <span class="leading-4">Surplus Inventory</span>
+                    </a>
+                  </li>
+                  <div class="pt-5 mt-5 -mx-5 border-t border-t-gray-200"></div>
+
+                  <li><!-- If active: font-bold -->
+                    <button type="button"
+                      class="flex w-full items-center gap-x-3 rounded-md p-2 text-left text-sm/6 font-bold text-gray-700 hover:bg-white"
+                      aria-controls="sub-menu-1" aria-expanded="false">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 text-sky-700" fill="currentColor"
+                        aria-hidden="true" data-slot="icon" viewBox="0 0 576 512">
+                        <path
+                          d="M366.6 155c6.7-15.9 9.4-27.6 9.4-35c0-48.6-39.4-88-88-88s-88 39.4-88 88c0 7.4 2.7 19 9.4 35c6.5 15.4 15.7 32.4 26.4 49.7c17.1 27.8 36.9 54.7 52.2 74.4c15.3-19.7 35.1-46.6 52.2-74.4c10.7-17.3 19.9-34.3 26.4-49.7zM302.8 312c-7.7 9.6-22 9.6-29.6 0C241.1 271.9 168 174.6 168 120C168 53.7 221.7 0 288 0s120 53.7 120 120c0 54.6-73.1 151.9-105.2 192zm103.1-89.1c-.8 .3-1.7 .6-2.5 .8c8.2-14.2 15.7-28.7 21.8-42.9l117.9-47.2c15.8-6.3 32.9 5.3 32.9 22.3l0 270.8c0 9.8-6 18.6-15.1 22.3l-155 62c-3.3 1.3-6.9 1.5-10.3 .5L176.9 448.9l-144 57.6C17.1 512.8 0 501.2 0 484.2L0 213.4c0-9.8 6-18.6 15.1-22.3l123.2-49.3c2.1 10.4 5.4 20.8 9.2 30.8L32 218.8l0 253.5 128-51.2L160 304c0-8.8 7.2-16 16-16s16 7.2 16 16l0 115.9 192 54.9L384 304c0-8.8 7.2-16 16-16s16 7.2 16 16l0 168.4 128-51.2 0-253.5L405.9 222.9zM288 88a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" />
+                      </svg>
+                      <span class="leading-4">Delivery Site Manager</span>
+                      <!-- Expanded: "rotate-90 text-gray-500", Collapsed: "text-gray-400" -->
+                      <svg class="ml-auto size-5 shrink-0 text-gray-400 rotate-90" viewBox="0 0 20 20"
+                        fill="currentColor" aria-hidden="true" data-slot="icon">
+                        <path fill-rule="evenodd"
+                          d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
+                          clip-rule="evenodd"></path>
+                      </svg>
+                    </button>
+                    <!-- Expandable link section, show/hide based on state. -->
+                    <ul class="my-1 px-2" id="sub-menu-1">
+                      <li>
+                        <!-- Active State -->
+                        <a href="#"
+                          class="block py-0.5 ml-3 pl-6 pr-2 text-sm/6 text-gray-700 border-l border-gray-700 hover:bg-gray-50">View
+                          All Delivery Sites</a>
+                      </li>
+
+                      <li>
+                        <!-- Inactive State -->
+                        <a href="#"
+                          class="block py-0.5 ml-3 pl-6 pr-2 text-sm/6 text-gray-700 border-l border-gray-300 hover:bg-gray-50">Create
+                          New</a>
+                      </li>
+
+                    </ul>
+                  </li>
+
+
+                  <li>
+                    <a href="#"
+                      class="group flex w-full items-center gap-x-3 rounded-md p-2 text-left text-sm/6 font-semibold text-gray-700 hover:bg-white">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 text-gray-400" fill="currentColor"
+                        aria-hidden="true" data-slot="icon" viewBox="0 0 576 512">
+                        <path
+                          d="M240 64l102.4 0c12.6 0 24.1 7.4 29.2 19l34.2 77L240 160l0-96zm0 128l112 0 64 0 16 0 16 0 0-2.4c0-9-1.9-17.8-5.5-26L400.9 70c-10.3-23.1-33.2-38-58.5-38L105.6 32C80.3 32 57.4 46.9 47.1 70L5.5 163.6c-3.6 8.2-5.5 17-5.5 26L0 416c0 35.3 28.7 64 64 64l232.2 0c-8.1-9.8-15.2-20.6-21-32L64 448c-17.7 0-32-14.3-32-32l0-224 176 0 32 0zm-32-32L42.1 160 76.3 83c5.1-11.6 16.6-19 29.2-19L208 64l0 96zm224 96a112 112 0 1 1 0 224 112 112 0 1 1 0-224zm0 256a144 144 0 1 0 0-288 144 144 0 1 0 0 288zm67.3-187.3c-6.2-6.2-16.4-6.2-22.6 0L416 385.4l-28.7-28.7c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6l40 40c6.2 6.2 16.4 6.2 22.6 0l72-72c6.2-6.2 6.2-16.4 0-22.6z" />
+                      </svg>
+                      <span class="leading-4">Stop Shipment Manager</span></a>
+                  </li>
+                </ul>
+
+              </nav>
+            </div>
+
+          </div>
+          <!-- END Left column -->
+
+
+
+
+          <!-- Right column -->
+          <div class="grid grid-cols-1 gap-4 lg:col-span-3 bg-white">
+
+            <div>
+
+              <!-- Right column header -->
+              <div
+                class="flex flex-col md:flex-row md:justify-between px-4 py-5 sm:px-6 bg-white border-t lg:border-t-0 border-gray-200">
+
+                <div class="flex flex-shrink-0">
+                  <div class="mr-4 my-auto">
+                    <svg aria-hidden="true" class="flex-shrink-0 h-8 w-8 text-gray-500" data-icon="truck"
+                      data-prefix="fal" focusable="false" role="img" viewBox="0 0 576 512"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path class=""
+                        d="M366.6 155c6.7-15.9 9.4-27.6 9.4-35c0-48.6-39.4-88-88-88s-88 39.4-88 88c0 7.4 2.7 19 9.4 35c6.5 15.4 15.7 32.4 26.4 49.7c17.1 27.8 36.9 54.7 52.2 74.4c15.3-19.7 35.1-46.6 52.2-74.4c10.7-17.3 19.9-34.3 26.4-49.7zM302.8 312c-7.7 9.6-22 9.6-29.6 0C241.1 271.9 168 174.6 168 120C168 53.7 221.7 0 288 0s120 53.7 120 120c0 54.6-73.1 151.9-105.2 192zm103.1-89.1c-.8 .3-1.7 .6-2.5 .8c8.2-14.2 15.7-28.7 21.8-42.9l117.9-47.2c15.8-6.3 32.9 5.3 32.9 22.3l0 270.8c0 9.8-6 18.6-15.1 22.3l-155 62c-3.3 1.3-6.9 1.5-10.3 .5L176.9 448.9l-144 57.6C17.1 512.8 0 501.2 0 484.2L0 213.4c0-9.8 6-18.6 15.1-22.3l123.2-49.3c2.1 10.4 5.4 20.8 9.2 30.8L32 218.8l0 253.5 128-51.2L160 304c0-8.8 7.2-16 16-16s16 7.2 16 16l0 115.9 192 54.9L384 304c0-8.8 7.2-16 16-16s16 7.2 16 16l0 168.4 128-51.2 0-253.5L405.9 222.9zM288 88a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"
+                        fill="currentColor"></path>
+                    </svg>
+                  </div>
+
+                  <div>
+                    <p class="font-medium text-xl">Delivery Site Manager</p>
+                    <div class="flex flex-row text-xs text-gray-700 space-x-2 tracking-tight">
+                      <a class="hover:text-sky-800" href="">Home </a>
+                      <span>/</span>
+                      <p>View All Delivery Sites </p>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="flex flex-row space-x-3 mt-5 md:my-auto">
+
+
+                  <button
+                    class="flex-shrink-0  md:ml-3 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                    type="button"><svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4" fill="currentColor"
+                      viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                      <path clip-rule="evenodd"
+                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"
+                        fill-rule="evenodd"></path>
+                    </svg><span>Add delivery site</span></button>
+
+
+                </div>
+
+
+              </div>
+
+
+
+              <!-- Right Column Contents -->
+
+              <div class="bg-gray-50/70 border-t border-gray-200">
+                <div class="px-4 sm:px-6 lg:px-8">
+                  <div class="sm:flex sm:items-center py-5 lg:py-8">
+                    <div class="flex-auto">
+                      <h3 class="text-lg leading-6 font-medium text-gray-900">Delivery site list</h3>
+                      <p class="mt-1 text-sm text-gray-500">Below are all of the deilivery sites configured for your
+                        jurisdiction.</p>
+                    </div>
+
+                  </div>
+
+                  <div class="flex md:flex-row justify-between mb-5">
+                    <div class="flex flex-col sm:flex-row items-left sm:items-center" id="filter_global">
+                      <label class="sr-only" for="global_filter">Search full table</label>
+                      <div class="relative mr-0 sm:mr-4 text-gray-600">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center">
+                          <svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                              d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                              fill-rule="evenodd"></path>
+                          </svg>
+                        </div><input
+                          class="global_filter transition duration-150 block w-full bg-white border border-gray-300 hover:border-gray-400 rounded-md shadow-xs py-2 pl-10 pr-3 text-sm"
+                          name="search" placeholder="Search full table" value="" type="text"
+                          aria-describedby="productShipped_info">
+                      </div><!-- Showing X of X Text -->
+                      <!--Changed from span to div-->
+                      <div aria-live="polite" class="flex-shrink mt-3 sm:mt-0 text-gray-600 text-sm mr-3 break-words"
+                        id="outside">
+                        <div class="" id="" role="status" aria-live="polite">Showing 1 to 25 of 1141 entries</div>
+                      </div>
+                    </div>
+                    <div id="filters" class="flex flex-col md:flex-row items-end sm:items-start">
+                      <button
+                        class="flex-shrink-0 mb-4 md:mb-0 md:ml-3 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-sky-700 hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-white transition ease-in-out"
+                        type="button" data-download="productShipped"><svg aria-hidden="true" class="-ml-1 mr-2 h-4 w-4"
+                          fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd"
+                            d="M40 64C24.2 64 9.9 73.3 3.5 87.7s-3.8 31.3 6.8 43L112 243.8 112 368c0 10.1 4.7 19.6 12.8 25.6l64 48c9.7 7.3 22.7 8.4 33.5 3s17.7-16.5 17.7-28.6l0-172.2 101.7-113c10.6-11.7 13.2-28.6 6.8-43S327.8 64 312 64L40 64zM352 384c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-128 0zM320 256c0 17.7 14.3 32 32 32l128 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-128 0c-17.7 0-32 14.3-32 32zM416 64c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0z"
+                            fill-rule="evenodd"></path>
+                        </svg> <span>Filters</span>
+                        <div
+                          class="ml-3 text-sky-800 font-bold bg-white inset-shadow-sm inset-shadow-gray-200  px-1.5 py-0.5 text-xs rounded-full">
+                          2</div>
+                      </button>
+                    </div>
+                  </div>
+
+
+                  <!-- /// Filter Dropdown /// -->
+                  <div
+                    class="right-0 z-10 mr-16 absolute w-84 flex-col bg-sky-50 divide-y divide-sky-700/20 ring ring-sky-700 rounded-md mb-5 overflow-hidden shadow-lg shadow-sky-900/30">
+
+                    <div class="flex justify-between p-2.5 bg-sky-700">
+                      <div class="font-semibold text-white flex flex-row my-auto">
+
+                        <svg aria-hidden="true" class="flex-shrink-0 h-4 w-4 text-white ml-1.5 mt-1 mr-2.5"
+                          fill="currentColor" data-icon="question-circle" data-prefix="far" focusable="false" role="img"
+                          viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd"
+                            d="M41.2 64C18.5 64 0 82.5 0 105.2c0 10.4 3.9 20.4 11 28.1l93 100.1 0 126c0 13.4 6.7 26 18 33.4l75.5 49.8c5.3 3.5 11.6 5.4 18 5.4c18 0 32.6-14.6 32.6-32.6l0-182 93-100.1c7.1-7.6 11-17.6 11-28.1C352 82.5 333.5 64 310.8 64L41.2 64zM145.6 207.7L56.8 112l238.5 0-88.8 95.7c-4.1 4.4-6.4 10.3-6.4 16.3l0 162.8-48-31.7L152 224c0-6.1-2.3-11.9-6.4-16.3zM344 392c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0zM320 256c0 13.3 10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0c-13.3 0-24 10.7-24 24zM408 72c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0z"
+                            fill-rule="evenodd"></path>
+                        </svg>
+
+                        <span class="mt-0.5 text-sm">Filter selection</span>
+                      </div>
+                      <div>
+
+                        <button type="button"
+                          class="transition duration-100 cursor-pointer inline-flex items-center rounded-full text-sky-100 hover:text-white hover:bg-gray-700 hover:ring-gray-900 hover:shadow-gray-800/10 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white">
+                          <svg aria-hidden="true" class="p-1.5 h-6 w-6" fill="currentColor" viewBox="0 0 448  512"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M41 39C31.6 29.7 16.4 29.7 7 39S-2.3 63.6 7 73l183 183L7 439c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l183-183L407 473c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-183-183L441 73c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-183 183L41 39z"
+                              fill-rule="evenodd" clip-rule="evenodd">
+                            </path>
+                          </svg>
+                        </button>
+
+                      </div>
+                    </div>
+
+                    <div class="divide-y divide-sky-800/10 bg-white">
+
+
+                      <!-- Section: Status -->
+                      <h3>
+<button type="button" class="w-full flex justify-between items-center py-2 px-4 text-sky-800 text-sm font-medium hover:bg-sky-50" aria-expanded="false" aria-controls="panel-status" id="accordion-status">
+                          <span>Status</span>
+
+                          <div class="flex flex-row items-center space-x-2">
+                            <div class="bg-sky-700  text-white h-5 px-1.5 py-0.5 text-xs font-medium rounded-full">
+                              1</div>
+                            <div> <svg class="w-6 h-6 transform transition-transform" data-icon="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path fill="currentColor" d="M5.23 7.21a.75.75 0 011.06.02L10 10.939l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z"></path>
+                              </svg>
+                            </div>
+                          </div>
+                        </button>
+                      </h3>
+
+                      <!-- Contents-->
+                      <div id="panel-price" role="region" aria-labelledby="accordion-status"
+                        class="px-4 py-2 space-y-1 max-h-48 overflow-y-auto inset-shadow-sm inset-shadow-sky-200/10  text-gray-700 bg-sky-50/60 text-sm">
+
+                        <!-- Checkbox -->
+                        <div class="flex gap-3">
+                          <div class="flex h-6 shrink-0 items-center">
+                            <div class="group grid size-4 grid-cols-1">
+                              <input id="comments" aria-describedby="comments-description" name="comments"
+                                type="checkbox" checked=""
+                                class="col-start-1 row-start-1 appearance-none rounded-sm bg-white border border-gray-400 bg-white checked:border-sky-600 checked:bg-sky-600 indeterminate:border-sky-600 indeterminate:bg-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto">
+                              <svg
+                                class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-disabled:stroke-gray-950/25"
+                                viewBox="0 0 14 14" fill="none">
+                                <path class="opacity-0 group-has-checked:opacity-100" d="M3 8L6 11L11 3.5"
+                                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path class="opacity-0 group-has-indeterminate:opacity-100" d="M3 7H11" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round"></path>
+                              </svg>
+                            </div>
+                          </div>
+                          <div class="text-sm/6">
+                            <label for="filter_name" class="text-gray-800">Active</label>
+                          </div>
+                        </div>
+
+                        <!-- Checkbox -->
+                        <div class="flex gap-3">
+                          <div class="flex h-6 shrink-0 items-center">
+                            <div class="group grid size-4 grid-cols-1">
+                              <input id="comments" aria-describedby="comments-description" name="comments"
+                                type="checkbox"
+                                class="col-start-1 row-start-1 appearance-none rounded-sm bg-white border border-gray-400 bg-white checked:border-sky-600 checked:bg-sky-600 indeterminate:border-sky-600 indeterminate:bg-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto">
+                              <svg
+                                class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-disabled:stroke-gray-950/25"
+                                viewBox="0 0 14 14" fill="none">
+                                <path class="opacity-0 group-has-checked:opacity-100" d="M3 8L6 11L11 3.5"
+                                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path class="opacity-0 group-has-indeterminate:opacity-100" d="M3 7H11" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round"></path>
+                              </svg>
+                            </div>
+                          </div>
+                          <div class="text-sm/6">
+                            <label for="filter_name" class="text-gray-800">Offline</label>
+                          </div>
+                        </div>
+
+                        <!-- Checkbox -->
+                        <div class="flex gap-3">
+                          <div class="flex h-6 shrink-0 items-center">
+                            <div class="group grid size-4 grid-cols-1">
+                              <input id="comments" aria-describedby="comments-description" name="comments"
+                                type="checkbox" checked=""
+                                class="col-start-1 row-start-1 appearance-none rounded-sm bg-white border border-gray-400 bg-white checked:border-sky-600 checked:bg-sky-600 indeterminate:border-sky-600 indeterminate:bg-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto">
+                              <svg
+                                class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-disabled:stroke-gray-950/25"
+                                viewBox="0 0 14 14" fill="none">
+                                <path class="opacity-0 group-has-checked:opacity-100" d="M3 8L6 11L11 3.5"
+                                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path class="opacity-0 group-has-indeterminate:opacity-100" d="M3 7H11" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round"></path>
+                              </svg>
+                            </div>
+                          </div>
+                          <div class="text-sm/6">
+                            <label for="filter_name" class="text-gray-800">Unknown</label>
+                          </div>
+                        </div>
+
+                        <!-- Checkbox -->
+                        <div class="flex gap-3">
+                          <div class="flex h-6 shrink-0 items-center">
+                            <div class="group grid size-4 grid-cols-1">
+                              <input id="comments" aria-describedby="comments-description" name="comments"
+                                type="checkbox"
+                                class="col-start-1 row-start-1 appearance-none rounded-sm bg-white border border-gray-400 bg-white checked:border-sky-600 checked:bg-sky-600 indeterminate:border-sky-600 indeterminate:bg-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto">
+                              <svg
+                                class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-disabled:stroke-gray-950/25"
+                                viewBox="0 0 14 14" fill="none">
+                                <path class="opacity-0 group-has-checked:opacity-100" d="M3 8L6 11L11 3.5"
+                                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path class="opacity-0 group-has-indeterminate:opacity-100" d="M3 7H11" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round"></path>
+                              </svg>
+                            </div>
+                          </div>
+                          <div class="text-sm/6">
+                            <label for="filter_name" class="text-gray-800">Classified</label>
+                          </div>
+                        </div>
+
+
+
+
+                      </div>
+
+
+                      <!-- Section: City -->
+                      <h3>
+                        <button type="button"
+                          class="w-full flex justify-between items-center py-2 px-4 text-sky-800 text-sm font-medium hover:bg-sky-50"
+                          aria-expanded="false" aria-controls="panel-city" id="accordion-city">
+                          <span>City</span>
+                          <div></div>
+                          <svg class="w-6 h-6 transform transition-transform" data-icon aria-hidden="true"
+                            focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <path fill="currentColor"
+                              d="M5.23 7.21a.75.75 0 011.06.02L10 10.939l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z" />
+                          </svg>
+                        </button>
+                      </h3>
+
+                      <!-- Section: Features -->
+                      <h3>
+                        <button type="button"
+                          class="w-full flex justify-between items-center py-2 px-4 text-sky-800 text-sm font-medium hover:bg-sky-50"
+                          aria-expanded="false" aria-controls="panel-features" id="accordion-features">
+                          <span>Features</span>
+                          <div></div>
+                          <svg class="w-6 h-6 transform transition-transform" data-icon aria-hidden="true"
+                            focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <path fill="currentColor"
+                              d="M5.23 7.21a.75.75 0 011.06.02L10 10.939l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z" />
+                          </svg>
+                        </button>
+                      </h3>
+
+
+
+                    </div>
+
+                    <div class="flex space-x-2 p-3 justify-end bg-sky-100/30">
+                      <button type="button"
+                        class="transition duration-150 cursor-pointer items-center rounded-md  px-2.5 py-1.5 text-sm font-semibold text-sky-900/80 hover:text-sky-900">
+
+                        Clear all
+                      </button>
+
+                      <button type="button"
+                        class="transition duration-150 cursor-pointer inline-flex items-center rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-sky-900 ring-1 ring-inset ring-sky-700 hover:bg-sky-700 hover:text-white">
+
+                        Apply filters
+                      </button>
+                    </div>
+
+
+
+                  </div>
+
+
+                  <!-- END OF FILTER -->
+
+
+
+                  <!-- Active Filters -->
+                  <div class="space-x-2 space-y-2 sm:space-y-0 mb-3">
+                    <p class="inline-block text-sm leading-4 text-gray-600 font-semibold my-auto mr-2">
+                      <!-- <svg aria-hidden="true" class="inline-flex -mt-1 mr-1 h-3 w-3 " fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd" d="M3.9 54.9C10.5 40.9 24.5 32 40 32l432 0c15.5 0 29.5 8.9 36.1 22.9s4.6 30.5-5.2 42.5L320 320.9 320 448c0 12.1-6.8 23.2-17.7 28.6s-23.8 4.3-33.5-3l-64-48c-8.1-6-12.8-15.5-12.8-25.6l0-79.1L9 97.3C-.7 85.4-2.8 68.8 3.9 54.9z" fill-rule="evenodd"></path>
+                      </svg> -->Active Filters:
+                    </p>
+
+
+                    <!-- Filter Pill -->
+                    <div
+                      class="inline-flex items-center pl-2.5 pr-1 py-1  border border-sky-700 text-sm
+                                        leading-4 font-medium rounded-full text-sky-700 bg-white 
+                                        focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-sky-700">
+                      ULT Freezer
+                      <a href="#" alt="remove filter"
+                        class="transition ml-1 p-0.5 rounded-full hover:bg-sky-700 hover:text-white">
+                        <svg aria-hidden="true" class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 384  512"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"
+                            fill-rule="evenodd" clip-rule="evenodd">
+                          </path>
+                        </svg>
+                      </a>
+                    </div>
+
+                    <!-- Filter Pill -->
+                    <div
+                      class="inline-flex items-center pl-2.5 pr-1 py-1  border border-sky-700 text-sm
+                                        leading-4 font-medium rounded-full text-sky-700 bg-white 
+                                        focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-sky-700">
+                      Racking
+                      <a href="#" alt="remove filter"
+                        class="transition ml-1 p-0.5 rounded-full hover:bg-sky-700 hover:text-white">
+                        <svg aria-hidden="true" class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 384  512"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"
+                            fill-rule="evenodd" clip-rule="evenodd">
+                          </path>
+                        </svg>
+                      </a>
+                    </div>
+
+                  </div>
+                  <!-- END Active Filters -->
+
+
+                  <!-- TABLE -->
+                  <div class="flow-root">
+                    <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                      <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                        <table class="min-w-full bg-white divide-y divide-gray-300 ring ring-gray-300 sm:rounded-lg">
+                          <thead class="">
+                            <tr>
+                              <th scope="col"
+                                class="py-3.5 pl-4 pr-3 text-left text-base font-semibold text-gray-900 sm:pl-5">
+                                <a href="#" class="group inline-flex">
+                                  Location name
+                                  <!-- Active: "bg-gray-200 text-gray-900 group-hover:bg-gray-300", Not Active: "invisible text-gray-400 group-hover:visible group-focus:visible" -->
+                                  <span
+                                    class="invisible ml-2 flex-none rounded text-gray-500 group-hover:visible group-focus:visible">
+                                    <svg class="size-5 mt-0.5 mx-0.5" viewBox="0 0 20 20" fill="currentColor"
+                                      aria-hidden="true" data-slot="icon">
+                                      <path fill-rule="evenodd"
+                                        d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                                        clip-rule="evenodd"></path>
+                                    </svg>
+                                  </span>
+                                </a>
+                              </th>
+                              <th scope="col" class="px-3 py-3.5 text-left text-base font-semibold text-gray-900">
+                                <a href="#" class="group inline-flex">
+                                  Status
+                                  <!-- Active: "bg-gray-200 text-gray-900 group-hover:bg-gray-300", Not Active: "invisible text-gray-400 group-hover:visible group-focus:visible" -->
+                                  <span
+                                    class="ml-2 flex-none rounded bg-gray-100 text-gray-900 group-hover:bg-gray-200">
+                                    <svg class="size-5 mt-0.5 mx-0.5" viewBox="0 0 20 20" fill="currentColor"
+                                      aria-hidden="true" data-slot="icon">
+                                      <path fill-rule="evenodd"
+                                        d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                                        clip-rule="evenodd"></path>
+                                    </svg>
+                                  </span>
+                                </a>
+                              </th>
+                              <th scope="col" class="px-3 py-3.5 text-left text-base font-semibold text-gray-900">
+                                <a href="#" class="group inline-flex">
+                                  City
+                                  <!-- Active: "bg-gray-200 text-gray-900 group-hover:bg-gray-300", Not Active: "invisible text-gray-400 group-hover:visible group-focus:visible" -->
+                                  <span
+                                    class="invisible ml-2 flex-none rounded text-gray-500 group-hover:visible group-focus:visible">
+                                    <svg class="size-5 mt-0.5 mx-0.5" viewBox="0 0 20 20" fill="currentColor"
+                                      aria-hidden="true" data-slot="icon">
+                                      <path fill-rule="evenodd"
+                                        d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                                        clip-rule="evenodd"></path>
+                                    </svg>
+                                  </span>
+                                </a>
+                              </th>
+                              <th scope="col"
+                                class="px-3 py-3.5 text-left text-base font-semibold text-gray-900 sm:pr-5">
+                                <a href="#" class="group inline-flex">
+                                  Features
+                                  <!-- Active: "bg-gray-200 text-gray-900 group-hover:bg-gray-300", Not Active: "invisible text-gray-400 group-hover:visible group-focus:visible" -->
+                                  <span
+                                    class="invisible ml-2 flex-none rounded text-gray-500 group-hover:visible group-focus:visible">
+                                    <svg class="size-5 mt-0.5 mx-0.5" viewBox="0 0 20 20" fill="currentColor"
+                                      aria-hidden="true" data-slot="icon">
+                                      <path fill-rule="evenodd"
+                                        d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                                        clip-rule="evenodd"></path>
+                                    </svg>
+                                  </span>
+                                </a>
+                              </th>
+                              <th scope="col" class="relative py-3.5 pl-3 pr-0">
+                                <span class="sr-only">Table actions</span>
+                              </th>
+                            </tr>
+                          </thead>
+
+
+                          <!-- Table Contents -->
+                          <tbody class="divide-y divide-gray-200">
+
+                            <!-- Good Button Set Dark-->
+                            <tr>
+                              <td class="whitespace-pre-line py-1 pl-4 pr-3 text-sm text-gray-900 sm:pl-5">
+                                <div class="flex flex-col ">
+
+                                  <span class="text-sm leading-4 font-medium text-gray-900">East Canada Warehouse
+                                  </span>
+                                  <span class="text-xs mt-0.5 font-medium text-gray-500">123 Skyburry Street</span>
+                                  <span class="text-xs text-gray-500 pt-0.5">Site No. 100249 </span>
+                                </div>
+                              </td>
+                              <td class="whitespace-nowrap px-3 py-1 text-sm text-gray-500"><span
+                                  class="px-3 py-0.5 font-medium text-green-900  bg-green-500/10 rounded-md">Active</span>
+                              </td>
+                              <td class="whitespace-nowrap px-3 py-1 text-sm text-gray-500">Calgary</td>
+                              <td class="px-3 py-1 text-sm text-gray-500">ULT Freezer<br>Racking</td>
+                              <td
+                                class="relative whitespace-nowrap py-1 pl-3 pr-4 text-right text-sm sm:pr-5 space-x-1">
+
+                                <button type="button"
+                                  class="transition duration-100 cursor-pointer inline-flex items-center rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:text-white hover:bg-gray-700 hover:ring-gray-900 hover:shadow-gray-800/10 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white">
+                                  <svg aria-hidden="true" class="mr-2 h-4 w-4" fill="currentColor" viewBox="0 0 576 512"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path clip-rule="evenodd"
+                                      d="M288 80c-65.2 0-118.8 29.6-159.9 67.7C89.6 183.5 63 226 49.4 256c13.6 30 40.2 72.5 78.6 108.3C169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256c-13.6-30-40.2-72.5-78.6-108.3C406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1c3.3 7.9 3.3 16.7 0 24.6c-14.9 35.7-46.2 87.7-93 131.1C433.5 443.2 368.8 480 288 480s-145.5-36.8-192.6-80.6C48.6 356 17.3 304 2.5 268.3c-3.3-7.9-3.3-16.7 0-24.6C17.3 208 48.6 156 95.4 112.6zM288 336c44.2 0 80-35.8 80-80s-35.8-80-80-80c-.7 0-1.3 0-2 0c1.3 5.1 2 10.5 2 16c0 35.3-28.7 64-64 64c-5.5 0-10.9-.7-16-2c0 .7 0 1.3 0 2c0 44.2 35.8 80 80 80zm0-208a128 128 0 1 1 0 256 128 128 0 1 1 0-256z"
+                                      fill-rule="evenodd"></path>
+                                  </svg>
+                                  View<span class="sr-only">, Delivery Site</span>
+                                </button>
+                                <button type="button"
+                                  class="transition duration-100 cursor-pointer inline-flex items-center rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:text-white hover:bg-gray-700 hover:ring-gray-900 hover:shadow-gray-800/10 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white">
+                                  <svg aria-hidden="true" class="mr-2 h-4 w-4" fill="currentColor" viewBox="0 0 512 512"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path clip-rule="evenodd"
+                                      d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152L0 424c0 48.6 39.4 88 88 88l272 0c48.6 0 88-39.4 88-88l0-112c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 112c0 22.1-17.9 40-40 40L88 464c-22.1 0-40-17.9-40-40l0-272c0-22.1 17.9-40 40-40l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L88 64z"
+                                      fill-rule="evenodd"></path>
+                                  </svg>
+                                  Edit<span class="sr-only">, Delivery Site</span>
+                                </button>
+                              </td>
+                            </tr>
+
+                            <!-- Good Button Set Dark-->
+                            <tr>
+                              <td class="whitespace-pre-line py-1 pl-4 pr-3 text-sm text-gray-900 sm:pl-5">
+                                <div class="flex flex-col ">
+
+                                  <span class="text-sm leading-4 font-medium text-gray-900">East Canada Warehouse
+                                  </span>
+                                  <span class="text-xs mt-0.5 font-medium text-gray-500">123 Skyburry Street</span>
+                                  <span class="text-xs text-gray-500 pt-0.5">Site No. 100249 </span>
+                                </div>
+                              </td>
+                              <td class="whitespace-nowrap px-3 py-1 text-sm text-gray-500"><span
+                                  class="px-3 py-0.5 font-medium text-red-900 bg-red-500/10 rounded-md">Offline</span>
+                              </td>
+                              <td class="whitespace-nowrap px-3 py-1 text-sm text-gray-500">Calgary</td>
+                              <td class="px-3 py-1 text-sm text-gray-500">ULT Freezer</td>
+                              <td
+                                class="relative whitespace-nowrap py-1 pl-3 pr-4 text-right text-sm sm:pr-5 space-x-1">
+
+                                <button type="button"
+                                  class="transition duration-100 cursor-pointer inline-flex items-center rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:text-white hover:bg-gray-700 hover:ring-gray-900 hover:shadow-gray-800/10 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white">
+                                  <svg aria-hidden="true" class="mr-2 h-4 w-4" fill="currentColor" viewBox="0 0 576 512"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path clip-rule="evenodd"
+                                      d="M288 80c-65.2 0-118.8 29.6-159.9 67.7C89.6 183.5 63 226 49.4 256c13.6 30 40.2 72.5 78.6 108.3C169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256c-13.6-30-40.2-72.5-78.6-108.3C406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1c3.3 7.9 3.3 16.7 0 24.6c-14.9 35.7-46.2 87.7-93 131.1C433.5 443.2 368.8 480 288 480s-145.5-36.8-192.6-80.6C48.6 356 17.3 304 2.5 268.3c-3.3-7.9-3.3-16.7 0-24.6C17.3 208 48.6 156 95.4 112.6zM288 336c44.2 0 80-35.8 80-80s-35.8-80-80-80c-.7 0-1.3 0-2 0c1.3 5.1 2 10.5 2 16c0 35.3-28.7 64-64 64c-5.5 0-10.9-.7-16-2c0 .7 0 1.3 0 2c0 44.2 35.8 80 80 80zm0-208a128 128 0 1 1 0 256 128 128 0 1 1 0-256z"
+                                      fill-rule="evenodd"></path>
+                                  </svg>
+                                  View<span class="sr-only">, Delivery Site</span>
+                                </button>
+                                <button type="button"
+                                  class="transition duration-100 cursor-pointer inline-flex items-center rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:text-white hover:bg-gray-700 hover:ring-gray-900 hover:shadow-gray-800/10 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white">
+                                  <svg aria-hidden="true" class="mr-2 h-4 w-4" fill="currentColor" viewBox="0 0 512 512"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path clip-rule="evenodd"
+                                      d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152L0 424c0 48.6 39.4 88 88 88l272 0c48.6 0 88-39.4 88-88l0-112c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 112c0 22.1-17.9 40-40 40L88 464c-22.1 0-40-17.9-40-40l0-272c0-22.1 17.9-40 40-40l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L88 64z"
+                                      fill-rule="evenodd"></path>
+                                  </svg>
+                                  Edit<span class="sr-only">, Delivery Site</span>
+                                </button>
+                              </td>
+                            </tr>
+
+                            <!-- More delivery sites... -->
+
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <!-- Table Pagination -->
+                    <div class="flex items-center justify-between pb-4 lg:pb-8 pt-5 ">
+                      <div class="flex flex-1 justify-between sm:hidden">
+                        <a href="#"
+                          class="relative inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Previous</a>
+                        <a href="#"
+                          class="relative ml-3 inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Next</a>
+                      </div>
+                      <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+                        <div>
+                          <p class="text-sm text-gray-700">
+                            Showing
+                            <span class="font-medium">1</span>
+                            to
+                            <span class="font-medium">10</span>
+                            of
+                            <span class="font-medium">97</span>
+                            results
+                          </p>
+                        </div>
+                        <div>
+                          <nav class="isolate inline-flex -space-x-px rounded-md bg-white" aria-label="Pagination">
+                            <a href="#"
+                              class="relative inline-flex items-center rounded-l-md px-2 py-1.5 text-gray-500 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0">
+                              <span class="sr-only">Previous</span>
+                              <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"
+                                data-slot="icon">
+                                <path fill-rule="evenodd"
+                                  d="M11.78 5.22a.75.75 0 0 1 0 1.06L8.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z"
+                                  clip-rule="evenodd"></path>
+                              </svg>
+                            </a>
+                            <a href="#" aria-current="page"
+                              class="relative z-10 inline-flex items-center bg-slate-800 px-3  text-sm font-semibold text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">1</a>
+                            <a href="#"
+                              class="relative inline-flex items-center px-3  text-sm text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0">2</a>
+                            <a href="#"
+                              class="relative hidden items-center px-3  text-sm text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0 md:inline-flex">3</a>
+                            <span
+                              class="relative inline-flex items-center px-3  text-sm text-gray-700 ring-1 ring-inset ring-gray-300 focus:outline-offset-0">...</span>
+                            <a href="#"
+                              class="relative hidden items-center px-3  text-sm  text-gray-600 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0 md:inline-flex">8</a>
+                            <a href="#"
+                              class="relative inline-flex items-center px-3  text-sm text-gray-600 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0">9</a>
+                            <a href="#"
+                              class="relative inline-flex items-center px-3  text-sm text-gray-600 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0">10</a>
+                            <a href="#"
+                              class="relative inline-flex items-center rounded-r-md px-3 text-gray-500 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0">
+                              <span class="sr-only">Next</span>
+                              <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"
+                                data-slot="icon">
+                                <path fill-rule="evenodd"
+                                  d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
+                                  clip-rule="evenodd"></path>
+                              </svg>
+                            </a>
+                          </nav>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- END Pagination -->
+
+
+
+                  </div>
+                  <!-- END TABLE -->
+
+                </div>
+              </div>
+              <!-- END Right Column Contents -->
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+          </div>
+        </div>
+
+        <!-- Right column -->
+
+      </section>
+    </div>
+  </main>
+  <!--/// END Main Content of Web Page ///-->
+
+
+
+
+
+
+
+
+
+
+
+  <!--///////////////////////-->
+  <!--/// Footer Template ///-->
+  <!--///////////////////////-->
+
+
+  <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+  <!--///////////////////////-->
+  <!--/ END Footer Template /-->
+  <!--///////////////////////-->
+
+
+
+</body>
+
+</html>

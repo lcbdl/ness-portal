@@ -1,0 +1,35 @@
+plugins {
+	id 'java-library'
+}
+
+test {
+	useJUnitPlatform()
+}
+
+ext {
+	GSON_VERSION = "2.8.5" // for JSON support
+	JACKSON_FASTERXML_VERSION = "2.17.1"
+	JACKSON_FASTERXML_VERSION = "2.17.1"
+}
+
+dependencies {
+	compileOnly "org.projectlombok:lombok"
+	implementation "com.google.code.gson:gson:$GSON_VERSION"
+	implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:$JACKSON_FASTERXML_VERSION") {
+		exclude group: "com.fasterxml.jackson.datatype", module: "jackson-annotations"
+	}
+	implementation "com.fasterxml.jackson.core:jackson-annotations:$JACKSON_FASTERXML_VERSION"
+	annotationProcessor "org.projectlombok:lombok"
+	testImplementation "org.junit.jupiter:junit-jupiter-api:5.3.1"
+	testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.3.1"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.4.1"
+	implementation 'com.fasterxml.jackson.core:jackson-annotations:2.17.1'
+}
+
+bootJar {
+	enabled = false
+}
+
+bootBuildImage{
+	enabled = false
+}

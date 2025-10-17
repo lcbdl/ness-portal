@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!--[if lt IE 9]>
+<html class="no-js lt-ie9" dir="ltr"><![endif]-->
+<!--[if gt IE 8]><!-->
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  class="no-js"
+  lang="en"
+  data-th-lang="#{lang}"
+  dir="ltr"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <!--<![endif]-->
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title
+      th:utext="${contentTitle}? ${contentTitle} : #{application.error.label}"
+    >
+      Page Title
+    </title>
+    <script th:src="@{/js/jquery-3.5.1.js}"></script>
+    <!-- This is jQuery -->
+    <script th:src="@{/js/jquery.dataTables.min.js}"></script>
+    <!-- This is Datatables js -->
+    <script>
+      jQuery.noConflict();
+    </script>
+    <script th:src="@{/js/dataTables.select.min.js}"></script>
+    <!-- This enables Datatables selection feature -->
+    <script th:src="@{/js/dataTables.responsive.min.js}"></script>
+    <!-- This enables Datatables responsive table feature -->
+    <script th:src="@{/js/dataTables.fixedHeader.min.js}"></script>
+    <!-- This enables Datatables fixed header feature -->
+    <script th:src="@{/js/highcharts/v9.1.2/highcharts.js}"></script>
+    <!-- This is Highcharts js-->
+    <script th:src="@{/js/highcharts/v9.1.2/modules/accessibility.js}"></script>
+    <!-- This is Highcharts js-->
+    <script th:src="@{/js/highcharts/v9.1.2/modules/pattern-fill.js}"></script>
+    <!-- This is Highcharts js-->
+    <script th:src="@{/js/jszip.min.js}"></script>
+    <script th:src="@{/js/jquery.inputmask.min.js}"></script>
+    <!-- This is InputMask js-->
+
+    <script th:src="@{/js/select2/4.0.13/select2.min.js}"></script>
+
+    <script th:src="@{/js/dataTables.buttons.min.js}"></script>
+    <script th:src="@{/js/buttons.html5.min.js}"></script>
+
+    <script th:src="@{/js/jquery.modal.min.js}"></script>
+
+    <script th:src="@{/js/common.js}"></script>
+    <script th:src="@{/js/timeZone.js}"></script>
+
+    <script th:src="@{/js/tailwindcss.min.3.4.3.js}"></script>
+    <link th:href="@{/css/buttons.dataTables.min.css}" rel="stylesheet" />
+    <link th:href="@{/css/tailwind.min.css}" rel="stylesheet" />
+    <link th:href="@{/css/select2.min.css}" rel="stylesheet" />
+    <!-- This is the default Tailwind CSS stylesheet -->
+    <link th:href="@{/css/jquery.dataTables.min.css}" rel="stylesheet" />
+    <!-- This loads default Datatables CSS styling -->
+    <link th:href="@{/css/select.dataTables.min.css}" rel="stylesheet" />
+    <!-- This loads select Datatables CSS styling -->
+    <link th:href="@{/css/responsive.dataTables.min.css}" rel="stylesheet" />
+    <!-- This loads responsive Datatables CSS styling -->
+    <link th:href="@{/css/fixedHeader.dataTables.min.css}" rel="stylesheet" />
+
+    <link th:href="@{/fontawesome6.6.0/css/all.min.css}" rel="stylesheet" />
+    <!-- This loads fixed header Datatables CSS styling -->
+    <link th:href="@{/css/isi-style.css}" rel="stylesheet" />
+    <!-- This loads custom CSS styling -->
+    <link th:href="@{/css/jquery.modal.min.css}" rel="stylesheet" />
+    <link th:href="@{/css/fullcalendar.min.css}" rel="stylesheet" />
+    <link th:href="@{/css/hover-box.css}" rel="stylesheet" />
+    <link th:href="@{/css/fullCalendarOverride.css}" rel="stylesheet" />
+    <script
+      th:src="@{/webjars/htmx.org/1.9.12/dist/htmx.min.js}"
+      defer
+    ></script>
+    <script th:inline="javascript">
+      const token = /*[[${_csrf?.token}]]*/ "token";
+    </script>
+    <script th:src="@{/js/sanitize-filename.js}"></script>
+  </head>
+
+  <body class="bg-gray-100">
+    <input type="hidden" id="_csrf" th:value="${_csrf?.token}" />
+
+    <!--///////////////////////-->
+    <!--/// Modal Template ///-->
+    <!--///////////////////////-->
+    <div
+      id="session_timeout"
+      class="fixed z-50 inset-0 overflow-y-auto hidden"
+      aria-labelledby="modal-title"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0"
+      >
+        <!--            Background overlay, show/hide based on modal state.                  Entering: "ease-out duration-300"              From: "opacity-0"              To: "opacity-100"            Leaving: "ease-in duration-200"              From: "opacity-100"              To: "opacity-0"          -->
+        <div
+          class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity"
+          aria-hidden="true"
+        ></div>
+        <!-- This element is to trick the browser into centering the modal contents. -->
+        <span
+          class="hidden sm:inline-block sm:align-middle sm:h-screen"
+          aria-hidden="true"
+          >&ZeroWidthSpace;</span
+        >
+        <!--            Modal panel, show/hide based on modal state.                  Entering: "ease-out duration-300"              From: "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"              To: "opacity-100 translate-y-0 sm:scale-100"            Leaving: "ease-in duration-200"              From: "opacity-100 translate-y-0 sm:scale-100"              To: "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"          -->
+        <div
+          class="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl border-1 border-gray-900 transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6"
+        >
+          <div class="sm:block absolute top-0 right-0 pt-4 pr-4">
+            <button
+              type="button"
+              id="dismiss_btn"
+              class="continue_btn bg-white rounded-md text-gray-600 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-700"
+            >
+              <span class="sr-only" th:utext="#{label.sessiontimeout.close}"
+                >Close</span
+              >
+              <!-- Close Icon -->
+              <svg
+                class="h-6 w-6"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="sm:flex sm:items-start">
+            <div
+              class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-lg bg-white sm:mx-0 sm:h-30 sm:w-30"
+            >
+              <!-- Warning Icon -->
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                data-prefix="fas"
+                data-icon="exclamation-triangle"
+                role="img"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 576 512"
+                class="text-red-600 h-8 w-8"
+              >
+                <path
+                  fill="currentColor"
+                  d="M569.517 440.013C587.975 472.007 564.806 512 527.94 512H48.054c-36.937 0-59.999-40.055-41.577-71.987L246.423 23.985c18.467-32.009 64.72-31.951 83.154 0l239.94 416.028zM288 354c-25.405 0-46 20.595-46 46s20.595 46 46 46 46-20.595 46-46-20.595-46-46-46zm-43.673-165.346l7.418 136c.347 6.364 5.609 11.346 11.982 11.346h48.546c6.373 0 11.635-4.982 11.982-11.346l7.418-136c.375-6.874-5.098-12.654-11.982-12.654h-63.383c-6.884 0-12.356 5.78-11.981 12.654z"
+                  class=""
+                ></path>
+              </svg>
+            </div>
+            <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+              <h3
+                th:utext="#{label.sessiontimeout.header}"
+                class="text-xl leading-6 font-medium text-gray-900 mt-1"
+                id="modal-title"
+              >
+                Session Timeout
+              </h3>
+              <div class="mt-3">
+                <p id="session_text" class="text-sm leading-5 text-gray-700">
+                  <span th:utext="#{label.sessiontimeout.message_1}"
+                    >Your session will expire automatically in</span
+                  >
+                  <span id="min">3</span> min <span id="sec">00</span> sec.
+                  <span th:utext="#{label.sessiontimeout.message_2}"
+                    >Select "Continue session" to extend your session.</span
+                  >
+                </p>
+                <p
+                  id="session_text_login"
+                  class="text-sm leading-5 text-gray-700 hidden"
+                  th:utext="#{label.sessiontimeout.loginMessage}"
+                >
+                  Sorry, your session has expired. Please log in again.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 sm:flex sm:flex-row-reverse">
+            <div class="sm:flex sm:flex-row">
+              <button
+                id="continue_session"
+                th:utext="#{label.sessiontimeout.continue}"
+                type="button"
+                class="continue_btn w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-700 text-base font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 sm:mr-3 sm:w-auto sm:text-sm"
+              >
+                Continue session
+              </button>
+              <a
+                th:utext="#{label.sessiontimeout.logout}"
+                th:href="@{/logout}"
+                id="logOut"
+                class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm"
+                >Log out</a
+              >
+              <a
+                th:utext="#{label.sessiontimeout.leaveportal}"
+                th:href="@{/logout}"
+                id="leavePortal"
+                class="mt-3 w-full hidden justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm"
+                >Leave portal</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 sm:flex sm:flex-row-reverse">
+        <div class="sm:flex sm:flex-row">
+          <button
+            id="continue_session"
+            th:utext="#{label.sessiontimeout.continue}"
+            type="button"
+            class="continue_btn w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-700 text-base font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 sm:mr-3 sm:w-auto sm:text-sm"
+          >
+            Continue session
+          </button>
+          <a
+            th:utext="#{label.sessiontimeout.logout}"
+            th:href="@{/logout}"
+            id="logOut"
+            class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm"
+            >Log out</a
+          >
+          <a
+            th:utext="#{label.sessiontimeout.leaveportal}"
+            th:href="@{/logout}"
+            id="leavePortal"
+            class="mt-3 w-full hidden justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:w-auto sm:text-sm"
+            >Leave portal</a
+          >
+        </div>
+      </div>
+    </div>
+    <!--///////////////////////////-->
+    <!--/// END Modal Template ///-->
+    <!--//////////////////////////-->
+    <script th:inline="javascript">
+      var messageButtonCollapserow = [[#{button.collapserow}]];
+      var messageButtonExpandrow = [[#{button.expandrow}]];
+      var messageButtonRow = [[#{button.row}]];
+      var messageMoreInfo = [[#{label.datatable.header.moreInfo}]];
+      var messageLoading = [[#{label.datatable.loading}]];
+      var messageModelNumbersPlaceholder = [[#{label.rfa.requestform.searchby_modelNumber}]];
+      var messageVirusWarned = [[#{label.virus.warned}]];
+      var RELATIVE_CONTEXT = /*[[@{/}]]*/ '/';
+      var DASHBOARD_PRODUCTS_SHIPPED_URL_MAPPING=[[#{DASHBOARD_PRODUCTS_SHIPPED_URL_MAPPING}]];
+      var DASHBOARD_CURRENT_ALLOCATIONS_URL_MAPPING=[[#{DASHBOARD_CURRENT_ALLOCATIONS_URL_MAPPING}]];
+      var DASHBOARD_FUTURE_EXPECTED_SHIPMENTS_URL_MAPPING=[[#{DASHBOARD_FUTURE_EXPECTED_SHIPMENTS_URL_MAPPING}]];
+      var DASHBOARD_STOP_SHIPMENTS_URL_MAPPING=[[#{DASHBOARD_STOP_SHIPMENTS_URL_MAPPING}]];
+      var DASHBOARD_RESPONSE_HUB_URL_MAPPING=[[#{DASHBOARD_RESPONSE_HUB_URL_MAPPING}]];
+      var FAQ_URL_MAPPING=[[#{FAQ_URL_MAPPING}]];
+    </script>
+    <div layout:fragment="content">Main content goes here.</div>
+
+    <!--/*/ <th:block th:each="jsInclude : ${jsIncludes}"> /*/-->
+    <script type="text/javascript" data-th-src="@{__${jsInclude}__}"></script>
+    <!--/*/ </th:block> /*/-->
+
+    <!--/*/ <th:block th:each="jsModule : ${jsModules}"> /*/-->
+    <script data-th-src="@{__${jsModule}__}" type="module"></script>
+    <!--/*/ </th:block> /*/-->
+
+    <!--/*/ <th:block th:each="cssInclude : ${cssIncludes}"> /*/-->
+    <link th:href="@{__${cssInclude}__}" rel="stylesheet" />
+    <!--/*/ </th:block> /*/-->
+
+    <script>
+      sessionTimeout();
+    </script>
+  </body>
+</html>

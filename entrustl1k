@@ -1,0 +1,16 @@
+#!/bin/bash
+
+### BEGIN INIT INFO
+# import entrust L1K certificate into JDK, i.e. $JAVA_HOME/jre/lib/security/cacerts
+### END INIT INFO
+
+if [ -z $JAVA_HOME ]
+then
+	#JAVA_HOME=/c/oracle/Java/jdk1.8.0_291
+	JAVA_HOME=/c/azul/java/zulu11.68.17-ca-jdk11.0.21-win_x64
+	export JAVA_HOME
+fi
+
+$JAVA_HOME/bin/keytool -import -alias "entrustl1k [jdk]" -file /c/git/sdp/conf/cert/entrustl1k.crt -keystore $JAVA_HOME/lib/security/cacerts -storepass changeit;
+
+exit 0;

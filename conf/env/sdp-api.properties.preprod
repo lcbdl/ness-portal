@@ -1,0 +1,21 @@
+#### PREPROD - API
+spring.datasource.url=jdbc:oracle:thin:@orasade09:1521/HCCATE04
+spring.datasource.username=
+spring.datasource.password=
+spring.datasource.continue-on-error=true
+spring.datasource.max-active=3
+spring.jpa.properties.hibernate.default_schema=PHAC_SMS
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.Oracle12cDialect
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.properties.org.hibernate.envers.store_data_at_delete=true
+email.smtp-host=smta01.hc-sc.gc.ca
+email.smtp-port=25
+email.from-address=Do not reply / Ne pas répondre <hc.donotreply-nepasrepondre.sc@canada.ca>
+server.port=8888
+operation.originURL=http://localhost:8080/
+# Max file size.
+spring.servlet.multipart.max-file-size=250MB
+# Max request size.
+spring.servlet.multipart.max-request-size=250MB
+spring.mvc.pathmatch.matching-strategy=ant_path_matcher

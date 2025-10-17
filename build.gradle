@@ -1,0 +1,332 @@
+buildscript{
+	repositories {
+		// the order of declaration determines where Gradle will look for dependencies
+		// start with the one provided in the gradle.properties file from JACK, then
+		// try a public one
+		maven {
+			url pluginrepo_url
+		}
+		mavenCentral()
+	}
+	dependencies {
+		classpath 'com.diffplug.spotless:spotless-plugin-gradle:5.3.0'
+	}
+}
+
+// define common plugins
+// NOTE: we need to 'apply false' since we don't want to apply to this project, only subprojects
+plugins {
+	id 'org.springframework.boot' version '2.7.18' apply true // sets up gradle boot* tasks
+	id 'io.spring.dependency-management' version '1.1.5' // defines all spring libraries to use the version specified by Spring Boot
+	id 'eclipse' // easier use in eclipse and other IDEs
+	id 'java'
+	id 'jacoco'
+	id 'jacoco-report-aggregation'
+	id "com.jfrog.artifactory" version "5.2.0" apply false
+}
+
+// pulls out properties from a global properties file
+Properties env = new Properties()
+File propertiesFile = new File("$projectDir/env.properties")
+propertiesFile.withInputStream {
+	env.load(it)
+}
+
+ext.gradleVersion = env.GRADLE_VERSION
+
+// define default spring profile
+ext.localProfileName = 'local'
+ext.defaultProfile = localProfileName
+ext.profiles = project.hasProperty('profiles')
+		? project.getProperty('profiles')
+		: defaultProfile
+
+// set build expansion parameters
+ext.buildDate = new Date().format('yyyy-MM-dd') // shows build date in footer on pages
+ext.testcontainersVersion='1.19.0'
+
+// if you change the gradle version in env.properties, you'll need to rerun `gradle wrapper`
+wrapper {
+	gradleVersion env.GRADLE_VERSION
+	distributionUrl "https://services.gradle.org/distributions/gradle-${env.GRADLE_VERSION}-bin.zip"
+}
+
+
+allprojects {
+	apply plugin: com.diffplug.gradle.spotless.SpotlessPlugin
+	repositories {
+		// see note about resolution order from the 'buildscript' section
+		mavenLocal()
+		maven {
+			url = 'https://jack.hc-sc.gc.ca/artifactory/dev'
+		}
+		flatDir {
+			dirs 'libs'
+		}
+	}
+	spotless {
+		// optional: limit format enforcement to just the files changed by this feature branch
+		//   ratchetFrom 'origin/main'
+
+		format 'misc', {
+			// define the files to apply `misc` to
+			target '*.md', '.gitignore'
+
+			// define the steps to apply to those files
+			trimTrailingWhitespace()
+			indentWithSpaces(3) // or spaces. Takes an integer argument if you don't like 4
+			endWithNewline()
+			setEncoding('utf-8')
+		}
+		java {
+			removeUnusedImports()
+			eclipse()
+			//googleJavaFormat('1.15.0')
+		}
+		groovyGradle {
+			target '*.gradle'
+			greclipse()
+		}
+	}
+
+}
+
+subprojects {
+	apply plugin: 'io.spring.dependency-management'
+	apply plugin: 'jacoco'
+	apply plugin: 'com.diffplug.spotless'
+	apply plugin: 'org.springframework.boot'
+
+	dependencyManagement {
+		imports {
+			mavenBom("org.springframework.boot:spring-boot-dependencies:2.7.18")
+			mavenBom "org.testcontainers:testcontainers-bom:${testcontainersVersion}"
+			mavenBom("org.springframework.cloud:spring-cloud-dependencies:2021.0.3")
+			mavenBom("io.opentelemetry.instrumentation:opentelemetry-instrumentation-bom:2.6.0")
+		}
+	}
+	compileJava   {
+		sourceCompatibility = '11'
+		targetCompatibility = '11'
+	}
+}
+
+configure(subprojects.findAll { it.name == 'api' || it.name == 'external' }) {
+
+	apply plugin: 'war'
+
+
+	// pulls out properties from a global properties file
+	Properties envSubProject = new Properties()
+	File subPropertiesFile = new File("$projectDir/env.properties")
+	subPropertiesFile.withInputStream {
+		envSubProject.load(it)
+	}
+
+	// define environment and application settings
+	def applicationName = envSubProject.APPLICATION_NAME
+	def buildNumber = envSubProject.APPLICATION_BUILD_NUMBER
+	def basePath = envSubProject.BASE_PATH
+	group = envSubProject.APPLICATION_GROUP
+	version = envSubProject.APPLICATION_VERSION
+	def javaVersion = JavaVersion.toVersion(envSubProject.JAVA_VERSION)
+	sourceCompatibility = javaVersion
+	targetCompatibility = javaVersion
+	compileJava.options.encoding = envSubProject.ENCODING
+
+	def archiveName = "${applicationName}##${version + '.' + buildNumber}"
+
+	dependencies {
+		implementation("org.springframework.cloud:spring-cloud-starter-sleuth:3.1.9")
+	}
+
+	bootRun {
+		args = [
+			"--spring.profiles.active=${profiles}",
+		]
+	}
+
+
+	bootJar {
+		archiveFileName = "${archiveName}.jar"
+	}
+
+	bootWar {
+		archiveFileName = "${archiveName}.war"
+	}
+
+	configurations {
+		developmentOnly
+		compileOnly {
+			extendsFrom annotationProcessor
+		}
+	}
+
+
+	test {
+		useJUnitPlatform()
+		testLogging {
+			events = [
+				"PASSED",
+				"FAILED",
+				"SKIPPED"
+			]
+			showStandardStreams = true
+			exceptionFormat = "full"
+		}
+		systemProperty 'spring.profiles.active', 'test'
+		beforeTest { descriptor ->
+			logger.lifecycle("Running test: ${descriptor}")}
+		systemProperty("junit.jupiter.extensions.autodetection.enabled", true)
+		systemProperty("catalina.home","../")
+		//finalizedBy jacocoTestReport // report is always generated after tests run
+	}
+
+
+
+	task explodeWar(type: Copy) {
+		dependsOn bootWar
+		def warFile = "$buildDir/libs/${archiveName}.war"
+		from zipTree(warFile)
+		into "$buildDir/libs/$basePath"
+	}
+
+	task generateZip(type: Zip) {
+		from fileTree("$buildDir/libs/$basePath")
+		into "$basePath"
+		archiveFileName = "${archiveName}.zip"
+	}
+
+	generateZip.dependsOn explodeWar
+	build.finalizedBy generateZip
+
+	task checkEnvironment {
+		doFirst {
+			if (JavaVersion.current() != javaVersion) {
+				throw new GradleException("Configured version of Java (${javaVersion}) is different than the host version (${JavaVersion.current()})")
+			}
+
+			if (gradle.gradleVersion != rootProject.ext.gradleVersion) {
+				throw new GradleException("Configured version of Gradle (${rootProject.ext.gradleVersion}) is different than the one used in the build (${gradle.gradleVersion})")
+			}
+
+			println "Spring Boot profiles: ${profiles}"
+			println "Java: ${javaVersion} (${env.JAVA_VERSION})"
+			println "Gradle: ${gradle.gradleVersion}"
+		}
+	}
+
+	jacocoTestReport {
+		dependsOn test
+		additionalSourceDirs = files(sourceSets.main.allSource.srcDirs)
+		sourceDirectories = files(sourceSets.main.allSource.srcDirs)
+		classDirectories =  files(sourceSets.main.output)
+		reports {
+			html.required = true
+			xml.required = true
+			csv.required = false
+		}
+	}
+
+}
+
+bootJar {
+	enabled = false
+}
+
+bootBuildImage{
+	enabled = false
+}
+
+
+dependencies {
+	jacocoAggregation project(':common')
+	jacocoAggregation project(':api')
+	jacocoAggregation project(':external')
+}
+
+reporting {
+	reports {
+		testCodeCoverageReport(JacocoCoverageReport) {
+			//testType = TestSuiteType.UNIT_TEST
+
+		}
+	}
+}
+
+
+//testCodeCoverageReport.finalizedBy 'check_playwright_result'
+
+
+tasks.register('check_playwright_result') {
+	def  playwrightReport = file("external/ctrf-report.json")
+	if(playwrightReport.exists()){
+		def parsedJson = new groovy.json.JsonSlurper().parseText(playwrightReport.text)
+		println "Playwright result found:"
+		println new groovy.json.JsonBuilder(parsedJson.results.summary).toPrettyString()
+		def filtered = parsedJson.results.tests.findAll {it.status == 'failed'}
+		if(filtered) {
+			println "Failed playwright test cases:"
+			filtered.each { ts ->
+				println "test case name: ${ts.name}"
+				println "        status: ${ts.rawStatus}"
+				println "        filePath: ${ts.filePath}"
+			}
+		}
+	}
+}
+
+tasks.named('check') {
+	dependsOn tasks.named('testCodeCoverageReport', JacocoReport)
+	doLast() {
+		check_playwright_result
+		jacocoTestCoverageVerification
+	}
+}
+
+jacocoTestReport {
+	executionData tasks.withType(Test)
+	subprojects.findAll { it.name == 'api' || it.name == 'external' }.each {
+		sourceSets it.sourceSets.main
+		dependsOn it.test
+	}
+
+
+	reports {
+		xml.required = true
+	}
+}
+
+jacocoTestCoverageVerification {
+	didWork = true
+	sourceDirectories = project.files(subprojects.sourceSets.main.allSource.srcDirs)
+	classDirectories = project.files(subprojects.sourceSets.main.output)
+	def executions = subprojects.findAll { proj ->
+		def path = "${proj.buildDir}/jacoco/test.exec"
+		(new File(path)).exists()
+	}.collect {proj ->
+		"${proj.buildDir}/jacoco/test.exec"
+	}
+
+	println executions
+
+	executionData.from = files(executions)
+
+	violationRules {
+		rule {
+			limit {
+				minimum = 0.13 // 90%
+			}
+			/*
+			 limit {
+			 counter = 'BRANCH'
+			 //ideally it should be 80
+			 minimum = 0.10
+			 }
+			 */
+		}
+	}
+}
+
+jacocoTestCoverageVerification.mustRunAfter jacocoTestReport
+check.dependsOn jacocoTestCoverageVerification

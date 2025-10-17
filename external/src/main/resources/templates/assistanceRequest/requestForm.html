@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{sdpLayouts/portalLayout}">
+
+<body>
+<svg th:replace="/includes/dashboard/rfaTabs :: svgs"></svg>
+<div layout:fragment="content">
+  <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+  <!--/// Page Header Section ///-->
+  <div class="bg-gray-800 pb-40 md:pb-32"
+       style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+    <!--///////////////////////-->
+    <!--/// Header Template ///-->
+    <!--///////////////////////-->
+
+    <div th:insert="/menu/template_header :: template_header"></div>
+
+    <!--///////////////////////-->
+    <!--/ END Header Template /-->
+    <!--///////////////////////-->
+
+    <!--/// Page Header Section ///-->
+    <header class="pt-14 pb-8" id="bypass">
+      <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+        <div class="mb-2 md:flex md:items-center md:justify-between">
+          <!--// Left Side //-->
+          <div class="flex-1 min-w-0">
+            <!-- Header Text -->
+            <h1 class="mb-2 text-3xl font-medium leading-7 text-white sm:text-4xl" th:text="#{label.rfa.title}">RFA POC</h1>
+            <!-- END Header Text -->
+            <!-- Breadcrumbs -->
+            <nav aria-label="Breadcrumb" class="ml-0.5 sm:flex">
+              <ol class="flex items-center space-x-2">
+                <!-- Hyperlinked Line Item -->
+                <li>
+                  <div class="flex items-center">
+                    <a class="text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                       th:href="@{/}" th:utext="#{label.nav.home}">label.nav.home</a>
+                  </div>
+                </li><!-- END Hyperlinked Line Item -->
+                <!-- Hyperlinked Line Item (Current Page) -->
+                <li>
+                  <div class="flex items-center">
+                    <svg aria-hidden="true" class="flex-shrink-0 h-5 w-5 text-gray-500"
+                         fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                      <path clip-rule="evenodd"
+                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                            fill-rule="evenodd"></path>
+                    </svg> <a
+                    class="ml-2 text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                    href="#" th:text="#{label.rfa.title}">RFA POC</a>
+                  </div>
+                </li><!-- END Hyperlinked Line Item (Current Page) -->
+              </ol>
+            </nav><!-- END Breadcrumbs -->
+          </div>
+          <!--// END Left Side //-->
+          <!--// Right Side //-->
+          <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+            <div class="flex flex-col">
+
+              <!--/////////////////////////////////-->
+              <!--/// User Logout Menu Template ///-->
+              <!--/////////////////////////////////-->
+
+              <div th:insert="/menu/template_userlogout :: template_userlogout"></div>
+
+              <!--/////////////////////////////////-->
+              <!--/ END User Logout Menu Template /-->
+              <!--/////////////////////////////////-->
+
+            </div>
+
+          </div>
+          <!--// END Right Side //-->
+        </div>
+
+      </div>
+    </header>
+  </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+  <!--/// END Page Header Section ///-->
+  <!--/// Main Content of Web Page ///-->
+  <main class="-mt-32">
+
+    <!-- Main Content Wrapper  -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- //// File Upload Section //// -->
+
+      <!-- // General File Upload Content Container // -->
+      <div id="rfaMainContainer" class="bg-white rounded-lg overflow-hidden shadow-lg">
+
+        <!-- Header -->
+        <div class="px-4 py-5 sm:px-6 bg-gray-100 border-b border-gray-200">
+          <div class="flex">
+            <nav role="navigation" class="main-navigation">
+              <ul>
+                <li class="tab-1">
+                  <a class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out" href="/authorization">
+                    <span th:text="#{label.rfa.authorization}">Authorization</span>
+                    <svg viewBox="0 0 122 40">
+                      <use xlink:href="#tab-shape"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="tab-2">
+                  <a class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out" href="/contactInformation">
+                    <span th:text="#{label.rfa.contactinfo}">Contact Information</span>
+                    <svg viewBox="0 0 122 40">
+                      <use xlink:href="#tab-shape"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="tab-3 active">
+                    <span th:text="#{label.rfa.requestform}">Request Form</span>
+                    <svg viewBox="0 0 122 40">
+                      <use xlink:href="#tab-shape"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="tab-4">
+                  <a class="hover:bg-gray-100 border-b-2 hover:border-gray-500 transition ease-in-out" href="/review">
+                    <span th:text="#{label.rfa.review}">Review</span>
+                    <svg viewBox="0 0 122 40">
+                      <use xlink:href="#tab-shape"></use>
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+        <!-- END Header -->
+
+
+        <div class="main-content">
+
+          <section id="requestForm" class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8 show">
+            <div class="">
+              <form th:action="@{/review}">
+              <div class="space-y-8 divide-y divide-gray-200">
+                <div class="space-y-8">
+                  <div>
+                    <h3 class="text-lg leading-6 font-medium text-gray-900" th:text="#{label.rfa.requestform}">Request Form</h3>
+                  </div>
+                  <div>
+                    <h4 class="text-md leading-7 font-medium text-gray-900" th:text="#{label.rfa.requestform.message1}">I want to request assistance based on</h4>
+                    <hr>
+                  </div>
+
+                  <div class="mt-1 text-sm font-medium text-gray-600 space-y-4">
+                    <input type="radio" id="pg3Type" value="type" name="requestType" checked="checked">
+                    <label for="pg3Type" class="py-2 pr-3" th:text="#{label.rfa.requestform.message2}">Product type, Category, Size or Quality level of the product(s)</label>
+                    <br>
+                    <input type="radio" id="pg3Manufacturer" value="manufacturer" name="requestType">
+                    <label for="pg3Manufacturer" class="py-2" th:text="#{label.rfa.requestform.message3}">Manufacturer/Supplier of the product(s)</label>
+                    <br>
+                    <input type="radio" id="pg3Model" value="model" name="requestType">
+                    <label for="pg3Model" class="py-2" th:text="#{label.rfa.requestform.message4}">Model number of the product(s)</label>
+                  </div>
+
+                  <div>
+                    <hr>
+                    <h4 class="text-md leading-7 font-medium text-gray-900">Model Number(s)</h4>
+                    <div class="col-span-6 sm:col-span-3">
+                      <input type="text" name="modelNumberSearch" id="modelNumberSearch" onchange="requestedFieldOnChange(this);" class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                    </div>
+                    <br>
+
+                    <div class="flex justify-center" >
+                      <div class="pr-4">
+                        <button type="button" class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm">
+                          Search
+                        </button>
+                      </div>
+                      <button type="button" class="bg-gray-600 hover:bg-blue-900 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm">
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+
+                  <hr>
+                  <section th:replace="/includes/dashboard/rfaTableFilter :: rfaSection"></section>
+                  <div id="requestProductTypeFilter">
+                    <div class="grid grid-cols-2 gap-6">
+                      <div th:replace="/includes/dashboard/tableFilter :: rfaProductType"></div>
+                      <div th:replace="/includes/dashboard/tableFilter :: rfaCategory"></div>
+                    </div>
+
+                    <div th:replace="/includes/dashboard/tableFilter :: rfaSize"></div>
+                    <div th:replace="/includes/dashboard/tableFilter :: rfaQuality"></div>
+                    <div th:replace="/includes/dashboard/tableFilter :: rfaSupplier"></div>
+
+                    <!-- div class="pt-8" id="pg3SizeContainer">
+                      <h4 class="text-md leading-7 font-medium text-gray-900">Size(s)</h4>
+                      <hr>
+                      <div id ="pg3Sizes" class="grid grid-cols-5 gap-2 mt-4 text-sm font-medium text-gray-600">
+                        <div><label><input type="checkbox" id="pg3SizeNA" value="na" name="pg3Size" class="align-middle relative" disabled> N/A</label></div>
+                      </div>
+                    </div>
+
+                    <div class="pt-8" id="pg3QualityContainer">
+                      <h4 class="text-md leading-7 font-medium text-gray-900">Quality</h4>
+                      <hr>
+                      <div id="pg3Qualities" class="grid grid-cols-5 gap-2 mt-4 text-sm font-medium text-gray-600">
+                        <div>
+                          <div><label><input type="checkbox" id="pg3QualityNA" value="na" name="pg3Quality" class="align-middle relative" disabled> N/A</label></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="pt-8" id="pg3ManufacturerContainer">
+                      <h4 class="text-md leading-7 font-medium text-gray-900">Manufacturer(s)</h4>
+                      <hr>
+                      <div id="pg3Manufacturers" class="grid grid-cols-2 gap-2 mt-4 text-sm font-medium text-gray-600">
+                        <div>
+                          <div><label><input type="checkbox" id="pg3ManufacturerNA" value="na" name="pg3Manufacturer" class="align-middle relative" disabled> N/A</label></div>
+                        </div>
+                      </div>
+                    </div-->
+
+                    <div class="pt-8 grid grid-cols-2 gap-6">
+                      <div th:replace="/includes/dashboard/tableFilter :: rfaAttribute"></div>
+                      <div th:replace="/includes/dashboard/tableFilter :: rfaModel"></div>
+                    </div>
+
+                    <div class="hidden pt-8" id="rfaSearchResultSection">
+                      <h4 class="text-md leading-7 font-medium text-gray-900" th:text="#{label.rfa.requestform.search}">Search Results</h4>
+                      <hr>
+
+                      <div>
+
+                        <div class="flex flex-col md:flex-row sm:justify-between mb-6">
+                          <div th:replace="/includes/dashboard/searchFullTable :: filterGlobal"></div>
+                        </div>
+
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg" id="dataTableContainer">
+                          <div th:insert="/includes/common/ldrlight :: loadinglight"></div>
+
+                          <div th:replace="/includes/dashboard/paginateSimple :: paginateData"></div>
+                          <div th:replace="/includes/dashboard/tableCaption :: tableCaption"></div>
+                          <table class="display hidden" id="requestForAssistance" style="width:100%" aria-labelledby="tableCaption">
+                            <caption class="sr-only">
+                              <span th:text="#{label.nav.masterList}">label.nav.masterList</span>
+                              <br>
+                              <span th:text="#{msg.procurement.quantities}">msg.procurement.quantities </span>
+                            </caption>
+                            <thead>
+                            <tr>
+                              <th><input id="tableHeaderCheckbox" type="checkbox"></th>
+                              <th data-name="productType" th:text="#{label.datatable.type}">label.datatable.type</th>
+                              <th data-name="category" th:text="#{label.datatable.category}">label.datatable.category</th>
+                              <th data-name="size" th:text="#{label.datatable.size}">label.datatable.size</th>
+                              <th data-name="quality" th:text="#{label.datatable.quality}">label.datatable.quality</th>
+                              <th data-name="supplier" th:text="#{label.datatable.supplier}">label.datatable.supplier</th>
+                              <th data-name="manufacturer" th:text="#{label.datatable.manufacturer}">label.datatable.manufacturer</th>
+                              <th data-name="attribute" th:text="#{label.datatable.attribute}">label.datatable.attribute</th>
+                              <th data-name="model" th:text="#{label.datatable.model}">label.datatable.model</th>
+                              <th th:id="moreInfoEmptyHeader" th:utext="#{label.datatable.header.moreInfo}"></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="rec : ${masterList}">
+                              <td></td>
+                              <td th:text="${rec.assetType}"></td>
+                              <td th:text="${rec.productCategory}"></td>
+                              <td th:text="${rec.productSize}"></td>
+                              <td th:text="${rec.productQuality}"></td>
+                              <td th:text="${rec.supplier}"></td>
+                              <td th:text="${rec.manufacturer}"></td>
+                              <td th:text="${rec.productAttribute}"></td>
+                              <td th:text="${rec.productModel}"></td>
+                              <td></td>
+                            </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div id="requestManufacturerFilter" hidden>
+                    <div class="grid grid-cols-2 gap-2">
+
+                      <div>
+                        <label for="pg3ManufacturerDropdown" class="block text-sm font-medium text-gray-700"><span class="text-red-600">*</span>Manufacturer(s) <span class="text-red-600">(required)</span></label>
+                        <select name="pg3ManufacturerDropdown" id="pg3ManufacturerDropdown"
+                                class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                          <option value='' th:utext="#{label.js.all}">All</option>
+                          <option th:each="pt : ${productManufacturer.entrySet()}" th:value="${pt?.key}" th:utext="${pt?.value}">type</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label for="pg3TypeDropdown2" class="block text-sm font-medium text-gray-700"><span class="text-red-600">*</span>Type <span class="text-red-600">(required)</span></label>
+                        <select name="pg3TypeDropdown2" id="pg3TypeDropdown2"
+                                class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                        </select>
+                      </div>
+
+                      <div>
+                        <label for="pg3CategoryDropdown2" class="block text-sm font-medium text-gray-700">Category</label>
+                        <select name="pg3CategoryDropdown2" id="pg3CategoryDropdown2"
+                                class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="pt-8"> <!-- Content in this section should be generated from data-->
+                      <h4 class="text-md leading-7 font-medium text-gray-900">Size(s)</h4>
+                      <hr>
+                      <div class="grid grid-cols-5 gap-2 mt-4 text-sm font-medium text-gray-600">
+                        <div>
+                          <label><input type="checkbox" id="pg3Size2Universal" value="universal" name="pg3Size2" class="align-middle relative"> Universal</label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="pt-8">
+                      <h4 class="text-md leading-7 font-medium text-gray-900">Quality</h4>
+                      <hr>
+                      <div class="grid grid-cols-5 gap-2 mt-4 text-sm font-medium text-gray-600">
+                        <div>
+                          <label><input type="checkbox" id="pg3Quality2NA" value="na" name="pg3Quality2" class="align-middle relative"> N/A</label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="pt-8 grid grid-cols-2 gap-6">
+
+                      <div>
+                        <label for="pg3AttributeDropdown2" class="block text-sm font-medium text-gray-700">Attribute</label>
+                        <select name="pg3AttributeDropdown2" id="pg3AttributeDropdown2"
+                                class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                        </select>
+                      </div>
+
+                      <div>
+                        <label for="pg3ModelDropdown2" class="block text-sm font-medium text-gray-700">Model number</label>
+                        <select name="pg3ModelDropdown2" id="pg3ModelDropdown2"
+                                class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                        </select>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div id="requestModelFilter" hidden>
+                    <div class="grid grid-cols-2 gap-2">
+
+                      <div>
+                        <label for="pg3ModelDropdown3" class="block text-sm font-medium text-gray-700"><span class="text-red-600">*</span>Model number(s) <span class="text-red-600">(required)</span></label>
+                        <select name="pg3ModelDropdown3" id="pg3ModelDropdown3"
+                                class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                        </select>
+                      </div>
+
+                      <div>
+                        <label for="pg3ManufacturerDropdown3" class="block text-sm font-medium text-gray-700">Manufacturer(s)</label>
+                        <select name="pg3ManufacturerDropdown3" id="pg3ManufacturerDropdown3"
+                                class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm">
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <h4 class="text-md leading-7 font-medium text-gray-900" th:text="#{label.rfa.requestform.selected_assets}">Selected Assets</h4>
+                  <div class="bg-white rounded-lg overflow-hidden shadow-lg" id="dataTableContainer3">
+
+                    <div th:replace="/includes/dashboard/tableCaption :: tableCaptionId ('shoppingCart')"></div>
+                    <table class="display" id="shoppingCart" style="width:100%" aria-labelledby="tableCaption">
+                      <thead>
+                      <tr>
+                        <th th:text="#{label.datatable.quantity}">Quantity</th>
+                        <th data-name="productType" th:text="#{label.datatable.type}">label.datatable.type</th>
+                        <th data-name="category" th:text="#{label.datatable.category}">label.datatable.category</th>
+                        <th data-name="size" th:text="#{label.datatable.size}">label.datatable.size</th>
+                        <th data-name="quality" th:text="#{label.datatable.quality}">label.datatable.quality</th>
+                        <th data-name="supplier" th:text="#{label.datatable.supplier}">label.datatable.supplier</th>
+                        <th th:text="#{label.datatable.manufacturer}">label.datatable.manufacturer</th>
+                        <th th:text="#{label.datatable.attribute}">label.datatable.attribute</th>
+                        <th th:text="#{label.datatable.model}">label.datatable.model</th>
+                      </tr>
+                      </thead>
+                      <tbody>
+                      <tr th:each="rec : ${reviewAssets}">
+                        <td></td>
+                        <td th:text="${rec.assetType}"></td>
+                        <td th:text="${rec.productCategory}"></td>
+                        <td th:text="${rec.productSize}"></td>
+                        <td th:text="${rec.productQuality}"></td>
+                        <td th:text="${rec.supplier}"></td>
+                        <td th:text="${rec.manufacturer}"></td>
+                        <td th:text="${rec.productAttribute}"></td>
+                        <td th:text="${rec.productModel}"></td>
+                      </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="pt-8">
+                    <div class="grid grid-cols-2 gap-4">
+                      <div class="flex items-start col-span-6 sm:col-span-1">
+                        <button type="button" onClick="backRequestForm();" class="bg-gray-100 hover:bg-gray-300 text-black py-2 px-4 text-sm font-medium rounded-md shadow-sm" th:text="#{button.back}">
+                          Go Back
+                        </button>
+                      </div>
+                      <div class="flex justify-end col-span-6 sm:col-span-1">
+                        <div class="pr-4">
+                          <button id="add-asset1" onclick="addAssetButton();" type="button" class="bg-green-700 py-2 px-4 border border-green-300 rounded-md shadow-sm text-sm font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-700 transition ease-in-out" th:text="#{label.rfa.requestform.addasset}">
+                            Add Asset
+                          </button>
+                        </div>
+                        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm" th:text="#{label.next}">
+                          Next
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </form>
+            </div>
+          </section>
+
+
+        </div>
+
+        <!-- END content section-->
+
+
+      </div>
+      <!-- // END General File Upload Content Container // -->
+
+      <!-- //// END File Upload Section //// -->
+
+    </div>
+    <!-- END Main Content Wrapper -->
+
+
+
+  </main>
+  <!--/// END Main Content of Web Page ///-->
+
+
+
+
+
+
+
+
+
+
+
+  <!--///////////////////////-->
+  <!--/// Footer Template ///-->
+  <!--///////////////////////-->
+
+
+  <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+  <!--///////////////////////-->
+  <!--/ END Footer Template /-->
+  <!--///////////////////////-->
+
+  <script th:inline="javascript">
+    var messageButtonCollapserow = [[#{button.collapserow}]];
+    var messageButtonExpandrow = [[#{button.expandrow}]];
+    var messageButtonRow = [[#{button.row}]];
+    var messageMoreInfo = [[#{label.datatable.header.moreInfo}]];
+  </script>
+</div>
+</body>
+
+</html>

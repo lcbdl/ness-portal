@@ -1,0 +1,19 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+	<div class="pnl-strt nvbar" th:fragment="topmenu">
+		<ul class="list-inline menu" role="menubar">
+			<li class="lk-item"><a th:href="@{/home}"
+				th:utext="#{label.menu.home}">Home</a></li>
+			<li th:insert="/menu/dashboardSubmenu :: menu"></li>
+			<li class="lk-item"><a th:href="@{#{FAQ_URL_MAPPING}}"
+				th:utext="#{label.menu.faq}">FAQ </a></li>
+			<li class="lk-item"><a th:href="@{/contactus}"
+				th:utext="#{label.menu.contactUs}">Contact us</a></li>
+		</ul>
+	</div>
+
+</body>
+</html>

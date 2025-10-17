@@ -1,0 +1,44 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+    <div th:fragment="filterGlobal" class="flex order-2 md:order-1 flex-col sm:flex-row items-left sm:items-center hidden" id="filter_global">
+      <label class="sr-only" for="global_filter" th:utext="#{label.searchfulltable}">label.searchfulltable</label>
+      <div class="relative mr-0 sm:mr-4 text-white focus-within:text-gray-600">
+        <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center">
+          <svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg">
+            <path clip-rule="evenodd"
+              d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+              fill-rule="evenodd"></path>
+          </svg>
+        </div><input
+          class="global_filter flex-shrink block w-full text-white bg-gray-900 bg-opacity-50 py-2 pl-10 pr-3 border border-gray-300 shadow-lg rounded-md leading-5 focus:text-gray-900 placeholder-white focus:outline-none focus:bg-white focus:bg-opacity-100 focus:border-transparent focus:placeholder-gray-500 focus:ring-0 sm:text-sm"
+          id="global_filter" name="search" th:placeholder="#{label.searchfulltable}" th:value="${searchBy}" type="text">
+      </div><!-- Showing X of X Text -->
+      <!--Changed from span to div-->
+      <div aria-live="polite" class="flex-shrink mt-3 sm:mt-0 text-gray-300 font-medium text-sm mr-3 break-words"
+        id="outside"></div>
+    </div>
+
+    <div th:fragment="filter_global" class="flex order-2 md:order-1 flex-col sm:flex-row items-left sm:items-center hidden" id="filter_global">
+      <label class="sr-only" for="global_filter" th:utext="#{label.searchfulltable}">label.searchfulltable</label>
+      <div class="relative mr-0 sm:mr-4 text-white focus-within:text-gray-600">
+        <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center">
+          <svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg">
+            <path clip-rule="evenodd"
+              d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+              fill-rule="evenodd"></path>
+          </svg>
+        </div><input
+          class="global_filter flex-shrink block w-full text-white bg-gray-900 bg-opacity-50 py-2 pl-10 pr-3 border border-gray-300 shadow-lg rounded-md leading-5 focus:text-gray-900 placeholder-white focus:outline-none focus:bg-white focus:bg-opacity-100 focus:border-transparent focus:placeholder-gray-500 focus:ring-0 sm:text-sm"
+          th:field="*{global_filter}" th:placeholder="#{label.searchfulltable}" type="text">
+      </div><!-- Showing X of X Text -->
+      <!--Changed from span to div-->
+      <div aria-live="polite" class="flex-shrink mt-3 sm:mt-0 text-gray-300 font-medium text-sm mr-3 break-words"
+        id="outside"></div>
+    </div>    
+</body>
+</html>

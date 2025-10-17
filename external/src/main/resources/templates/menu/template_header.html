@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <body>
+    <div id="templateheader" th:fragment="template_header">
+      <!--/// Draft & Language Toggle Header Bar ///-->
+      <div class="bg-gray-900 bg-opacity-70 w-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-5 lg:px-0 py-3 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:justify-between">
+            <!-- Draft Document Text -->
+            <div class="pt-1 text-sm">
+              <span
+                class="text-gray-400 font-medium tracking-lose"
+                th:utext="#{label.header.draft}"
+                >label.header.draft</span
+              >
+              <span
+                class="text-gray-400 tracking-lose"
+                th:utext="${#dates.format(#dates.createNow(), 'YYYY/MM/dd')}"
+              ></span>
+            </div>
+            <!-- END Draft Document Text -->
+
+            <!-- Language Toggle -->
+            <div class="flex flex-col sm:flex-row">
+              <div>
+                <a
+                  class="text-gray-300 text-sm hover:text-gray-50 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                  th:href="@{__${langUrl}__}"
+                  th:lang="#{lang.other}"
+                  th:utext="#{language.other}"
+                  onclick="window.location.assign(this.href)"
+                  >label.header.langtoggle</a>
+              </div>
+              <div th:if="${isAdmin}" class="mt-2 sm:mt-0 sm:ml-5 relative">
+                <button
+                  type="button"
+                  id="requestorsBtn"
+                  class="flyout-btn relative w-full sm:w-52 bg-gray-100 text-gray-900 border border-gray-300 rounded-md shadow-sm pl-2 pr-10 py-1 text-left cursor-default focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-green-500 focus:border-green-500 text-sm"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  th:attr="aria-label=#{aria-label.ness.admin.requestorsBtn}"
+                >
+                  <span class="flex items-center">
+                    <img
+                      id="currentRequestorImg"
+                      th:src="${flagAvailable.get(crid)} ? @{'/img/flag-'+${crid}+'.svg'} : '/img/flag_default.svg'"
+                      th:attr="onerror=|this.src='img/flag_default.svg'|"
+                      alt=""
+                      class="flex-shrink-0 w-8"
+                    />
+                    <span
+                      id="currentRequestorText"
+                      th:text="${currentJurisdiction.description}"
+                      class="ml-3 block truncate text-xs"
+                    ></span>
+                  </span>
+                  <span
+                    class="ml-3 absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none"
+                  >
+                    <!-- Heroicon name: solid/selector -->
+                    <svg
+                      class="h-5 w-5 text-gray-500"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 3a1 1 0 01.707.293l3 3a1 1 0 01-1.414 1.414L10 5.414 7.707 7.707a1 1 0 01-1.414-1.414l3-3A1 1 0 0110 3zm-3.707 9.293a1 1 0 011.414 0L10 14.586l2.293-2.293a1 1 0 011.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
+                        clip-rule="evenodd"
+                      ></path>
+                    </svg>
+                  </span>
+                </button>
+
+                <!--
+                Select popover, show/hide based on select state.
+
+                Entering: ""
+                  From: ""
+                  To: ""
+                Leaving: "transition ease-in duration-100"
+                  From: "opacity-100"
+                  To: "opacity-0"
+              -->
+                <ul
+                  th:if="${isAdmin}"
+                  id="requestorsList"
+                  class="flyout hidden absolute z-10 mt-2 w-full bg-white shadow-lg max-h-56 rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto focus:outline-none sm:text-sm"
+                  tabindex="-1"
+                  role="listbox"
+                >
+                  <!--
+                 Select option, manage highlight styles based on mouseenter/mouseleave and keyboard navigation.
+
+                 Highlighted: "bg-gray-100"
+               -->
+                  <li
+                    class="requestor-item text-gray-900 text-xs cursor-default select-none relative py-1 pl-3 pr-9"
+                    role="option"
+                    tabindex="0"
+                  >
+                    <div
+                      th:id="${'requestor_ddl_'+homeJurisdiction.code}"
+                      class="flex items-center onClickDiv"
+                      th:attr="onclick=|viewRequestorData('${homeJurisdiction.code}', '${homeJurisdiction.description}')|"
+                    >
+                      <img
+                        th:src="${flagAvailable.get(homeJurisdiction.code)} ? @{'/img/flag-'+${homeJurisdiction.code}+'.svg'} : ${img}"
+                        th:with="img=${T(ca.gc.hc.sdp.constants.Constants).DEFAULT_FLAG}"
+                        alt=""
+                        class="flex-shrink-0 w-8"
+                      />
+                      <!-- Selected: "font-semibold", Not Selected: "font-normal" -->
+                      <span
+                        th:text="${homeJurisdiction.description}"
+                        class="font-semibold ml-3 block truncate"
+                      ></span>
+                    </div>
+                    <!--
+                  Checkmark, only display for selected option.
+                  -->
+                    <span
+                      th:if="${homeJurisdiction.code == crid}"
+                      class="text-green-600 absolute inset-y-0 right-0 flex items-center pr-4"
+                      th:id="${'checkmark_'+homeJurisdiction.code}"
+                    >
+                      <!-- Heroicon name: solid/check -->
+                      <svg
+                        class="h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </span>
+                  </li>
+
+                  <li
+                    th:each="requestor: ${requestors}"
+                    th:if="${requestor.requestorId != ptOgdId}"
+                    class="requestor-item text-gray-900 text-xs cursor-default select-none relative py-1 pl-3 pr-9"
+                    role="option"
+                    tabindex="0"
+                    th:onkeydown="selRequestorData(event, '${requestor.requestorId}', '${requestor.requestorName}')"
+                  >
+                    <div
+                      th:id="${'requestor_ddl_'+requestor.requestorId}"
+                      class="flex items-center onClickDiv"
+                      th:attr="onclick=|viewRequestorData('${requestor.requestorId}', '${requestor.requestorName}')|"
+                    >
+                      <img
+                        th:src="${flagAvailable.get(requestor.requestorId)} ? @{'/img/flag-'+${requestor.requestorId}+'.svg'} : ${img}"
+                        th:with="img=${T(ca.gc.hc.sdp.constants.Constants).DEFAULT_FLAG}"
+                        alt=""
+                        class="flex-shrink-0 w-8"
+                      />
+                      <!-- Selected: "font-semibold", Not Selected: "font-normal" -->
+                      <span
+                        th:text="${requestor.requestorName}"
+                        class="font-semibold ml-3 block truncate"
+                      ></span>
+                    </div>
+                    <span
+                      th:if="${requestor.requestorId == crid}"
+                      class="text-green-600 absolute inset-y-0 right-0 flex items-center pr-4"
+                      th:id="${'checkmark_'+homeJurisdiction.code}"
+                    >
+                      <!-- Heroicon name: solid/check -->
+                      <svg
+                        class="h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- END Language Toggle -->
+          </div>
+        </div>
+      </div>
+      <!--///  END Draft & Language Toggle Header Bar ///-->
+
+      <!--/// Top Header + Navigation Bar ///-->
+      <div>
+        <div class="max-w-7xl mx-auto lg:px-8">
+          <div class="relative">
+            <div class="max-w-7xl mx-auto">
+              <div
+                class="flex justify-between items-center px-4 sm:px-6 lg:px-0 border-b border-gray-700 pt-7 sm:pt-12 pb-7 lg:justify-start md:space-x-10"
+              >
+                <div class="flex justify-start lg:w-0 lg:flex-1">
+                  <img
+                    th:src="@{'/img/sig-wht-'+${#locale.language}+'.svg'}"
+                    class="h-7 w-auto sm:h-7"
+                    property="logo"
+                    th:alt="#{label.header.logo}"
+                  />
+                </div>
+
+                <!-- Top Navigation Bar -->
+                <nav>
+                  <!-- Mobile Toggle -->
+                  <div class="-my-2 ml-5 lg:hidden">
+                    <button
+                      aria-expanded="false"
+                      class="bg-gray-800 rounded-md p-2 inline-flex items-center justify-center text-gray-300 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gray-300"
+                      id="mobile-nav-toggle"
+                      type="button"
+                    >
+                      <span class="sr-only" th:utext="#{label.nav.openmenu}"
+                        >label.nav.openmenu</span
+                      >
+                      <svg
+                        aria-hidden="true"
+                        class="h-8 w-8"
+                        fill="none"
+                        stroke="currentColor"
+                        viewbox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M4 6h16M4 12h16M4 18h16"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                        ></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <!-- END Mobile Toggle -->
+
+                  <ul class="hidden lg:flex list-none space-x-4 items-center">
+                    <!-- Home Link -->
+                    <li>
+                      <a
+                        class="text-base text-gray-300 hover:bg-gray-100 hover:text-gray-600 px-3 py-2 rounded-md font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                        th:href="@{/}"
+                        th:onclick="return clickMenuItem(this);"
+                        th:utext="#{label.nav.home}"
+                        >label.nav.home</a
+                      >
+                    </li>
+                    <li>
+                      <div class="relative">
+                        <!-- Shipments Button -->
+                        <button
+                          aria-expanded="false"
+                          class="flyout-btn text-gray-300 group rounded-md px-3 py-2 inline-flex items-center text-base font-medium hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                          type="button"
+                        >
+                          <span th:utext="#{label.nav.shipments}"
+                            >label.nav.shipments</span
+                          >
+                          <svg
+                            aria-hidden="true"
+                            class="text-gray-400 ml-2 h-5 w-5 group-hover:text-gray-500"
+                            fill="currentColor"
+                            viewbox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              clip-rule="evenodd"
+                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                              fill-rule="evenodd"
+                            ></path>
+                          </svg>
+                        </button>
+                        <!-- END Shipments Button -->
+                        <!-- Shipments Expanded Dropdown -->
+                        <div
+                          class="flyout absolute z-20 -ml-4 mt-3 transform px-2 w-80 sm:px-0 lg:ml-0 lg:left-1/2 lg:-translate-x-1/2 hidden"
+                        >
+                          <div
+                            class="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 overflow-hidden"
+                          >
+                            <ul
+                              role="menu"
+                              class="relative grid gap-6 bg-white px-5 py-6 sm:gap-8 sm:p-8"
+                            >
+                              <!-- Product Shipped Button -->
+                              <li>
+                                <a
+                                  role="menuitem"
+                                  class="-m-3 p-3 flex items-start rounded-lg hover:bg-gray-50 border-2 border-white hover:border-gray-500 transition ease-in-out"
+                                  th:href="@{#{DASHBOARD_PRODUCTS_SHIPPED_URL_MAPPING}}"
+                                  th:onclick="return clickMenuItem(this);"
+                                  ><svg
+                                    aria-hidden="true"
+                                    class="flex-shrink-0 h-10 w-10 text-green-600"
+                                    data-icon="truck"
+                                    data-prefix="fal"
+                                    focusable="false"
+                                    role="img"
+                                    viewbox="0 0 640 512"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      class
+                                      d="M632 384h-24V275.9c0-16.8-6.8-33.3-18.8-45.2l-83.9-83.9c-11.8-12-28.3-18.8-45.2-18.8H416V78.6c0-25.7-22.2-46.6-49.4-46.6H49.4C22.2 32 0 52.9 0 78.6v290.8C0 395.1 22.2 416 49.4 416h16.2c-1.1 5.2-1.6 10.5-1.6 16 0 44.2 35.8 80 80 80s80-35.8 80-80c0-5.5-.6-10.8-1.6-16h195.2c-1.1 5.2-1.6 10.5-1.6 16 0 44.2 35.8 80 80 80s80-35.8 80-80c0-5.5-.6-10.8-1.6-16H632c4.4 0 8-3.6 8-8v-16c0-4.4-3.6-8-8-8zM460.1 160c8.4 0 16.7 3.4 22.6 9.4l83.9 83.9c.8.8 1.1 1.9 1.8 2.8H416v-96h44.1zM144 480c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm63.6-96C193 364.7 170 352 144 352s-49 12.7-63.6 32h-31c-9.6 0-17.4-6.5-17.4-14.6V78.6C32 70.5 39.8 64 49.4 64h317.2c9.6 0 17.4 6.5 17.4 14.6V384H207.6zM496 480c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm0-128c-26.1 0-49 12.7-63.6 32H416v-96h160v96h-16.4c-14.6-19.3-37.5-32-63.6-32z"
+                                      fill="currentColor"
+                                    ></path>
+                                  </svg>
+                                  <div class="ml-6">
+                                    <p
+                                      class="text-base font-medium text-gray-900"
+                                      th:utext="#{label.nav.productshipped}"
+                                    >
+                                      label.nav.productshipped
+                                    </p>
+                                    <p
+                                      class="mt-1 text-sm text-gray-500 hover:text-gray-600"
+                                      th:utext="#{label.nav.subtext-productshipped}"
+                                    >
+                                      label.nav.subtext-productshipped
+                                    </p>
+                                  </div>
+                                </a>
+                              </li>
+                              <!-- Allocation Plan Button -->
+                              <li>
+                                <a
+                                  role="menuitem"
+                                  class="-m-3 p-3 flex items-start rounded-lg hover:bg-gray-50 border-2 border-white hover:border-gray-500 transition ease-in-out"
+                                  th:href="@{#{DASHBOARD_CURRENT_ALLOCATIONS_URL_MAPPING}}"
+                                  th:onclick="return clickMenuItem(this);"
+                                  ><svg
+                                    aria-hidden="true"
+                                    class="flex-shrink-0 h-10 w-10 text-yellow-500"
+                                    data-icon="truck"
+                                    data-prefix="fal"
+                                    focusable="false"
+                                    role="img"
+                                    viewbox="0 0 640 512"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      class
+                                      d="M100.4 414.6l213.4-68.2c16.8-5.4 26.1-23.4 20.7-40.2L276 123.3c-5.4-16.9-23.5-26.2-40.2-20.8L22.5 170.7C5.7 176-3.7 194 1.7 210.9l58.4 182.9c5.3 16.6 23.2 26.2 40.3 20.8zm53.7-252.4l19.5 61-30.4 9.8-19.5-61 30.4-9.8zm-61 19.5l29.3 91.4 91.4-29.2-29.2-91.4 60.9-19.5L304 315.9 90.6 384.1 32.2 201.2l60.9-19.5zM416 32h224V0H416c-35.3 0-64 28.7-64 64v307.9L5.9 480.8c-4.3 1.2-6.8 5.6-5.6 9.8L4.5 506c1.2 4.3 5.6 6.8 9.8 5.6L367.2 400H416c0 61.9 50.1 112 112 112s112-50.1 112-112-50.1-112-112-112c-50.6 0-92.8 33.9-106.7 80H384V64c0-17.6 14.4-32 32-32zm112 288c44.1 0 80 35.9 80 80s-35.9 80-80 80-80-35.9-80-80 35.9-80 80-80z"
+                                      fill="currentColor"
+                                    ></path>
+                                  </svg>
+                                  <div class="ml-6">
+                                    <p
+                                      class="text-base font-medium text-gray-900"
+                                      th:utext="#{label.nav.allocation}"
+                                    >
+                                      label.nav.allocation
+                                    </p>
+                                    <p
+                                      class="mt-1 text-sm text-gray-500"
+                                      th:utext="#{label.nav.subtext-allocation}"
+                                    >
+                                      label.nav.subtext-allocation
+                                    </p>
+                                  </div>
+                                </a>
+                              </li>
+                              <!-- GC procurement Button -->
+                              <li>
+                                <a
+                                  role="menuitem"
+                                  th:href="@{#{DASHBOARD_FUTURE_EXPECTED_SHIPMENTS_URL_MAPPING}}"
+                                  th:onclick="return clickMenuItem(this);"
+                                  class="-m-3 p-3 flex items-start rounded-lg hover:bg-gray-50 border-2 border-white hover:border-gray-500 transition ease-in-out"
+                                >
+                                  <svg
+                                    class="flex-shrink-0 h-10 w-10 text-blue-400"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    data-prefix="fal"
+                                    data-icon="truck"
+                                    role="img"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 640 512"
+                                  >
+                                    <path
+                                      fill="currentColor"
+                                      d="M272,240a16,16,0,1,0,16,16A16,16,0,0,0,272,240ZM466.5,83.68l-192-80A57.4,57.4,0,0,0,256.05,0a57.4,57.4,0,0,0-18.46,3.67l-192,80A47.93,47.93,0,0,0,16,128C16,326.5,130.5,463.72,237.5,508.32a48.12,48.12,0,0,0,36.91,0C360.09,472.61,496,349.3,496,128A48,48,0,0,0,466.5,83.68ZM262.13,478.77a16.1,16.1,0,0,1-12.32,0C152.61,438.27,48,311.21,48,128a15.9,15.9,0,0,1,9.9-14.76L249.76,33.27A30,30,0,0,1,256.05,32a30.64,30.64,0,0,1,6.14,1.21l192,80A16.1,16.1,0,0,1,464,128C464,338.91,331.93,449.68,262.13,478.77ZM384,224H371.88c-28.51,0-42.79-34.47-22.63-54.63l8.58-8.57a16,16,0,1,0-22.63-22.63l-8.57,8.58a31.32,31.32,0,0,1-22.4,9.43c-16.45,0-32.23-12.77-32.23-32.06V112a16,16,0,0,0-32,0v12.12c0,19.29-15.78,32.06-32.23,32.06a31.34,31.34,0,0,1-22.4-9.43l-8.57-8.58a16,16,0,0,0-22.63,22.63l8.58,8.57c20.16,20.16,5.88,54.63-22.63,54.63H128a16,16,0,0,0,0,32h12.12c28.51,0,42.79,34.47,22.63,54.63l-8.58,8.57a16,16,0,1,0,22.63,22.63l8.57-8.58a31.3,31.3,0,0,1,22.4-9.43c16.45,0,32.23,12.77,32.23,32.06V368a16,16,0,0,0,32,0V355.88c0-19.29,15.78-32.07,32.23-32.06a31.34,31.34,0,0,1,22.4,9.43l8.57,8.58a16,16,0,0,0,22.63-22.63l-8.58-8.57C329.09,290.47,343.37,256,371.88,256H384a16,16,0,0,0,0-32Zm-71.25,39.51A64.17,64.17,0,0,0,308,291.92c-1.23-.07-2.48-.1-3.73-.1a64.37,64.37,0,0,0-44.12,17.41c-1.48,1.37-2.87,2.81-4.19,4.29a64.18,64.18,0,0,0-48.15-21.7c-1.25,0-2.49,0-3.73.11A64.38,64.38,0,0,0,182.51,240,64.38,64.38,0,0,0,204,188.08c1.23.07,2.48.1,3.73.1A64.17,64.17,0,0,0,256,166.38a64.17,64.17,0,0,0,48.23,21.8c1.25,0,2.5,0,3.73-.1A64.38,64.38,0,0,0,329.49,240,64.11,64.11,0,0,0,312.75,263.51ZM240,208a16,16,0,1,0,16,16A16,16,0,0,0,240,208Z"
+                                      class=""
+                                    ></path>
+                                  </svg>
+                                  <div class="ml-5">
+                                    <p
+                                      class="text-base font-medium text-gray-900"
+                                      th:utext="#{label.nav.procurement}"
+                                    >
+                                      label.nav.procurement
+                                    </p>
+                                    <p
+                                      class="mt-1 text-sm text-gray-500"
+                                      th:utext="#{label.nav.subtext-procurement}"
+                                    >
+                                      label.nav.subtext-procurement
+                                    </p>
+                                  </div>
+                                </a>
+                              </li>
+                            </ul>
+                            <!-- Dropdown Footer Menu -->
+                            <div
+                              class="px-5 py-5 bg-gray-50 border-t border-gray-100 space-y-6 sm:flex sm:space-y-0 sm:space-x-10 sm:px-8"
+                            >
+                              <!--<div class="flow-root">
+                                                        <a class="-m-3 p-3 flex items-center rounded-md text-base font-medium text-gray-900 border-2 border-gray-50 hover:border-gray-500 transition ease-in-out"
+                                                                class="flex-shrink-0 h-5 w-5 text-gray-400"
+                                                                data-icon="info-circle" data-prefix="fal"
+                                                                focusable="false" role="img" viewbox="0 0 512 512"
+                                                                xmlns="http://www.w3.org/2000/svg">
+                                                                <path class
+                                                                    d="M256 504c136.967 0 248-111.033 248-248S392.967 8 256 8 8 119.033 8 256s111.033 248 248 248zm-103.398-76.72l53.411-53.411c31.806 13.506 68.128 13.522 99.974 0l53.411 53.411c-63.217 38.319-143.579 38.319-206.796 0zM336 256c0 44.112-35.888 80-80 80s-80-35.888-80-80 35.888-80 80-80 80 35.888 80 80zm91.28 103.398l-53.411-53.411c13.505-31.806 13.522-68.128 0-99.974l53.411-53.411c38.319 63.217 38.319 143.579 0 206.796zM359.397 84.72l-53.411 53.411c-31.806-13.505-68.128-13.522-99.973 0L152.602 84.72c63.217-38.319 143.579-38.319 206.795 0zM84.72 152.602l53.411 53.411c-13.506 31.806-13.522 68.128 0 99.974L84.72 359.398c-38.319-63.217-38.319-143.579 0-206.796z"
+                                                                    fill="currentColor"></path>
+                                                            </svg> <span class="ml-3" th:utext="#{label.nav.userguide}">label.nav.userguide</span></a>
+                                                    </div> -->
+                              <div role="menu" class="flow-root">
+                                <a
+                                  role="menuitem"
+                                  class="-m-3 p-3 flex items-center rounded-md text-base font-medium text-gray-900 border-2 border-gray-50 hover:border-gray-500 transition ease-in-out"
+                                  th:href="@{#{FAQ_URL_MAPPING}}"
+                                  th:onclick="return clickMenuItem(this);"
+                                  ><svg
+                                    aria-hidden="true"
+                                    class="flex-shrink-0 h-5 w-5 text-gray-400"
+                                    data-icon="question-circle"
+                                    data-prefix="far"
+                                    focusable="false"
+                                    role="img"
+                                    viewbox="0 0 512 512"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      class
+                                      d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 448c-110.532 0-200-89.431-200-200 0-110.495 89.472-200 200-200 110.491 0 200 89.471 200 200 0 110.53-89.431 200-200 200zm107.244-255.2c0 67.052-72.421 68.084-72.421 92.863V300c0 6.627-5.373 12-12 12h-45.647c-6.627 0-12-5.373-12-12v-8.659c0-35.745 27.1-50.034 47.579-61.516 17.561-9.845 28.324-16.541 28.324-29.579 0-17.246-21.999-28.693-39.784-28.693-23.189 0-33.894 10.977-48.942 29.969-4.057 5.12-11.46 6.071-16.666 2.124l-27.824-21.098c-5.107-3.872-6.251-11.066-2.644-16.363C184.846 131.491 214.94 112 261.794 112c49.071 0 101.45 38.304 101.45 88.8zM298 368c0 23.159-18.841 42-42 42s-42-18.841-42-42 18.841-42 42-42 42 18.841 42 42z"
+                                      fill="currentColor"
+                                    ></path>
+                                  </svg>
+                                  <span class="ml-3" th:utext="#{label.nav.faq}"
+                                    >label.nav.faq</span
+                                  ></a
+                                >
+                              </div>
+                            </div>
+                            <!-- END Dropdown Footer Menu -->
+                          </div>
+                        </div>
+                        <!-- END Shipments Expanded Dropdown -->
+                      </div>
+                    </li>
+                    <!-- Requests Button -->
+                    <li>
+                      <div class="relative">
+                        <button
+                          aria-expanded="false"
+                          class="flyout-btn text-gray-300 group hover:bg-gray-100 hover:text-gray-600 rounded-md px-3 py-2 inline-flex items-center text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                          type="button"
+                        >
+                          <span th:utext="#{label.nav.tools}"
+                            >label.nav.tools</span
+                          >
+                          <svg
+                            aria-hidden="true"
+                            class="text-gray-400 ml-2 h-5 w-5 group-hover:text-gray-500"
+                            fill="currentColor"
+                            viewbox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              clip-rule="evenodd"
+                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                              fill-rule="evenodd"
+                            ></path>
+                          </svg>
+                        </button>
+                        <!-- END Requests Button -->
+                        <!-- Requests Expanded Dropdown -->
+                        <div
+                          class="flyout absolute z-10 left-1/2 transform -translate-x-1/2 mt-3 px-2 w-72 sm:px-0 hidden"
+                        >
+                          <div
+                            class="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 overflow-hidden"
+                          >
+                            <ul
+                              role="menu"
+                              class="relative grid gap-6 bg-white px-5 py-6 sm:gap-8 sm:p-8"
+                            >
+                              <li>
+                                <a
+                                  role="menuitem"
+                                  class="-m-3 p-3 flex items-start rounded-lg hover:bg-gray-50 border-2 border-white hover:border-gray-500 transition ease-in-out"
+                                  th:href="@{#{DASHBOARD_STOP_SHIPMENTS_URL_MAPPING}}"
+                                  th:onclick="return clickMenuItem(this);"
+                                  ><svg
+                                    aria-hidden="true"
+                                    class="flex-shrink-0 h-10 w-10 text-red-600"
+                                    data-icon="truck"
+                                    data-prefix="fal"
+                                    focusable="false"
+                                    role="img"
+                                    viewbox="0 0 640 640"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      d="M470.953 278.764l-32.13-96.199c-6.216-18.743-23.715-31.365-43.51-31.365H94.286c-19.794 0-37.293 12.622-43.509 31.365L2.391 327.724C.861 332.409 0 337.286 0 342.259V594.9c0 25.34 20.56 45.9 45.9 45.9h382.5c101.362 0 183.6-82.237 183.6-183.6 0-86.732-60.244-159.216-141.047-178.436zM260.1 181.8h135.213c6.599 0 12.432 4.208 14.535 10.423l27.253 81.759c-2.868-.096-5.737-.478-8.701-.478-54.315 0-102.988 23.715-136.553 61.2H260.1V181.8zM79.751 192.223c2.104-6.216 7.937-10.423 14.535-10.423H229.5v153H32.226l47.525-142.577zM45.9 610.2c-8.415 0-15.3-6.885-15.3-15.3V365.4h238.967c-15.683 27.062-24.767 58.332-24.767 91.8 0 63.877 32.704 120.104 82.237 153H45.9zm382.255.411c-84.53 0-153.055-68.525-153.055-153.056S343.625 304.5 428.155 304.5s153.056 68.525 153.056 153.056-68.525 153.055-153.056 153.055z"
+                                      fill="currentColor"
+                                    ></path>
+                                    <path
+                                      d="M502.251 394.709l-11.357-11.359c-3.134-3.133-8.225-3.133-11.358 0L428.4 434.475l-51.125-51.125c-3.133-3.133-8.225-3.133-11.358 0l-11.356 11.359c-3.134 3.133-3.134 8.223 0 11.357l51.114 51.135-51.125 51.125c-3.133 3.133-3.133 8.225 0 11.357l11.357 11.357c3.134 3.133 8.225 3.133 11.358 0l51.135-51.115 51.125 51.125c3.133 3.133 8.225 3.133 11.357 0l11.358-11.357c3.133-3.133 3.133-8.225 0-11.357l-51.115-51.135 51.125-51.125c3.134-3.142 3.134-8.226.001-11.367z"
+                                      fill="currentColor"
+                                    ></path>
+                                  </svg>
+                                  <div class="ml-4">
+                                    <p
+                                      class="text-base font-medium text-gray-900"
+                                      th:utext="#{label.nav.stopshipments}"
+                                    >
+                                      label.nav.stopshipments
+                                    </p>
+                                    <p
+                                      class="mt-1 text-sm text-gray-500 hover:text-gray-600"
+                                      th:utext="#{label.nav.subtext-stopshipments}"
+                                    >
+                                      label.nav.subtext-stopshipments
+                                    </p>
+                                  </div>
+                                </a>
+                              </li>
+                              <li>
+                                <a
+                                  role="menuitem"
+                                  class="-m-3 p-3 flex items-start rounded-lg hover:bg-gray-50 border-2 border-white hover:border-gray-500 transition ease-in-out"
+                                  th:href="@{#{DASHBOARD_RESPONSE_HUB_URL_MAPPING}}"
+                                  th:onclick="return clickMenuItem(this);"
+                                  ><svg
+                                    aria-hidden="true"
+                                    class="flex-shrink-0 h-10 w-10 text-pink-500"
+                                    data-icon="request"
+                                    data-prefix="fal"
+                                    focusable="false"
+                                    role="img"
+                                    viewbox="0 0 640 512"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      d="M624 368h-48V96a64.07 64.07 0 0 0-64-64H128a64.07 64.07 0 0 0-64 64v272H16a16 16 0 0 0-16 16v48a80.09 80.09 0 0 0 80 80h480a80.09 80.09 0 0 0 80-80v-48a16 16 0 0 0-16-16zM96 96a32 32 0 0 1 32-32h384a32 32 0 0 1 32 32v272H391.13c-4.06 0-7 3.13-7.92 7.09A32 32 0 0 1 352 400h-64a32 32 0 0 1-31.21-24.91c-.9-4-3.86-7.09-7.92-7.09H96zm512 336a48.05 48.05 0 0 1-48 48H80a48.05 48.05 0 0 1-48-48v-32h194.75A48.06 48.06 0 0 0 272 432h96a48 48 0 0 0 45.25-32H608zM288 312a8 8 0 0 0 8 8h48a8 8 0 0 0 8-8v-56h56a8 8 0 0 0 8-8v-48a8 8 0 0 0-8-8h-56v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56h-56a8 8 0 0 0-8 8v48a8 8 0 0 0 8 8h56z"
+                                      fill="currentColor"
+                                    ></path>
+                                  </svg>
+                                  <div class="ml-4">
+                                    <p
+                                      class="text-base font-medium text-gray-900"
+                                      th:utext="#{label.nav.nationalDocumentRepository}"
+                                    >
+                                      National Document Repository
+                                    </p>
+                                    <p
+                                      class="mt-1 text-sm text-gray-500 hover:text-gray-600"
+                                      th:utext="#{label.nav.subtext-nationalDocumentRepository}"
+                                    >
+                                      National document repository feature
+                                    </p>
+                                  </div>
+                                </a>
+                              </li>
+                              <li
+                                th:if="${@environment.getProperty('rfa.enabled')=='true'}"
+                              >
+                                <a
+                                  role="menuitem"
+                                  class="-m-3 p-3 flex items-start rounded-lg hover:bg-gray-50 border-2 border-white hover:border-gray-500 transition ease-in-out"
+                                  th:href="@{/authorization}"
+                                  th:onclick="return clickMenuItem(this);"
+                                  ><svg
+                                    aria-hidden="true"
+                                    class="flex-shrink-0 h-10 w-10 text-pink-500"
+                                    data-icon="request"
+                                    data-prefix="fal"
+                                    focusable="false"
+                                    role="img"
+                                    viewbox="0 0 640 512"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      d="M624 368h-48V96a64.07 64.07 0 0 0-64-64H128a64.07 64.07 0 0 0-64 64v272H16a16 16 0 0 0-16 16v48a80.09 80.09 0 0 0 80 80h480a80.09 80.09 0 0 0 80-80v-48a16 16 0 0 0-16-16zM96 96a32 32 0 0 1 32-32h384a32 32 0 0 1 32 32v272H391.13c-4.06 0-7 3.13-7.92 7.09A32 32 0 0 1 352 400h-64a32 32 0 0 1-31.21-24.91c-.9-4-3.86-7.09-7.92-7.09H96zm512 336a48.05 48.05 0 0 1-48 48H80a48.05 48.05 0 0 1-48-48v-32h194.75A48.06 48.06 0 0 0 272 432h96a48 48 0 0 0 45.25-32H608zM288 312a8 8 0 0 0 8 8h48a8 8 0 0 0 8-8v-56h56a8 8 0 0 0 8-8v-48a8 8 0 0 0-8-8h-56v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56h-56a8 8 0 0 0-8 8v48a8 8 0 0 0 8 8h56z"
+                                      fill="currentColor"
+                                    ></path>
+                                  </svg>
+                                  <div class="ml-4">
+                                    <p
+                                      class="text-base font-medium text-gray-900"
+                                      th:utext="#{label.nav.requestForAssistance}"
+                                    >
+                                      label.nav.requestForAssistance
+                                    </p>
+                                    <p
+                                      class="mt-1 text-sm text-gray-500 hover:text-gray-600"
+                                      th:utext="#{label.nav.subtext-requestForAssistance}"
+                                    >
+                                      label.nav.subtext-requestForAssistance
+                                    </p>
+                                  </div>
+                                </a>
+                              </li>
+                              
+                              <li>
+                                <a
+                                  role="menuitem"
+                                  class="-m-3 p-3 flex items-start rounded-lg hover:bg-gray-50 border-2 border-white hover:border-gray-500 transition ease-in-out"
+                                  th:href="@{/requests-manager}"
+                                  th:onclick="return clickMenuItem(this);"
+                                  ><svg
+                                    aria-hidden="true"
+                                    class="flex-shrink-0 h-10 w-10 text-pink-500"
+                                    data-icon="request"
+                                    data-prefix="fal"
+                                    focusable="false"
+                                    role="img"
+                                    viewbox="0 0 640 512"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      d="M624 368h-48V96a64.07 64.07 0 0 0-64-64H128a64.07 64.07 0 0 0-64 64v272H16a16 16 0 0 0-16 16v48a80.09 80.09 0 0 0 80 80h480a80.09 80.09 0 0 0 80-80v-48a16 16 0 0 0-16-16zM96 96a32 32 0 0 1 32-32h384a32 32 0 0 1 32 32v272H391.13c-4.06 0-7 3.13-7.92 7.09A32 32 0 0 1 352 400h-64a32 32 0 0 1-31.21-24.91c-.9-4-3.86-7.09-7.92-7.09H96zm512 336a48.05 48.05 0 0 1-48 48H80a48.05 48.05 0 0 1-48-48v-32h194.75A48.06 48.06 0 0 0 272 432h96a48 48 0 0 0 45.25-32H608zM288 312a8 8 0 0 0 8 8h48a8 8 0 0 0 8-8v-56h56a8 8 0 0 0 8-8v-48a8 8 0 0 0-8-8h-56v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56h-56a8 8 0 0 0-8 8v48a8 8 0 0 0 8 8h56z"
+                                      fill="currentColor"
+                                    ></path>
+                                  </svg>
+                                  <div class="ml-4">
+                                    <p
+                                      class="text-base font-medium text-gray-900"
+                                      th:utext="#{label.nav.requestsManager}"
+                                    >
+                                      label.nav.requestsManager
+                                    </p>
+                                    <p
+                                      class="mt-1 text-sm text-gray-500 hover:text-gray-600"
+                                      th:utext="#{label.nav.subtext-requestsManager}"
+                                    >
+                                      label.nav.subtext-requestsManager
+                                    </p>
+                                  </div>
+                                </a>
+                              </li>
+                            </ul>
+                        </nav>
+                        <!-- END Top Navigation Bar -->
+                    </div>
+                </div>
+
+                <!--/// Mobile Navigation ///-->
+                <div class="hidden border-b border-gray-700 bg-gray-800 transition transform ease-in-out"
+                    id="mobile-nav">
+                    <!-- Menu Options -->
+                    <div class="px-2 py-3 space-y-1 sm:px-3">
+                        <a class="bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{/}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.home}">label.nav.home</a> <span
+                            class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium" th:utext="#{label.nav.shipments}">label.nav.shipments</span>
+                        <!-- Nested Layer -->
+                        <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{#{DASHBOARD_PRODUCTS_SHIPPED_URL_MAPPING}}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.productshipped}">label.nav.productshipped</a> <a
+                            class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{#{DASHBOARD_CURRENT_ALLOCATIONS_URL_MAPPING}}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.allocation}">label.nav.allocation</a> <a
+                            class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{#{DASHBOARD_FUTURE_EXPECTED_SHIPMENTS_URL_MAPPING}}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.procurement}">label.nav.procurement</a> 
+                        <!-- END Nested Layer -->
+                        <span class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium" th:utext="#{label.nav.tools}">label.nav.tools</span>
+                        <!-- Nested Layer -->
+                        <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{#{DASHBOARD_STOP_SHIPMENTS_URL_MAPPING}}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.stopshipments}">label.nav.stopshipments</a> 
+                        <!-- <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{/request-for-assistance}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.fileUpload}">label.nav.fileUpload</a> -->
+                        <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{#{DASHBOARD_RESPONSE_HUB_URL_MAPPING}}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.nationalDocumentRepository}">label.nav.responseHub</a>                                                        
+                        <!-- <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{/fileUploadManagement}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.fileUploadManagement}">label.nav.fileUploadManagement</a> -->
+                        <!--a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{/requestForAssistance}" th:onclick="return clickMenuItem(this);">RFA POC</a-->
+                        <!-- <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{/authorization}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.requestForAssistance}">label.nav.requestForAssistance</a> -->
+                        
+                        <!-- END Nested Layer -->
+                        <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block px-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{#{FAQ_URL_MAPPING}}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.subnav-faq}">label.nav.subnav-faq</a> <a
+                            class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block px-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            href="mailto:phac.phisc.secretariat-secretariat.du.cdisp.aspc@canada.ca" th:utext="#{label.nav.contactus}">label.nav.contactus</a>
+                    </div>
+                    <!-- END Menu Options -->
+
+                    <!-- User Sign Out -->
+                    <div class="py-4 border-t border-gray-700 bg-gray-800">
+                        <div class="flex justify-between items-center px-5">
+                            <div class="flex flex-row items-center">
+                                <div>
+                                    <div class="text-base font-medium leading-none text-white" th:text="${userName}">
+                                        [userName]
+                                    </div>
+                                    <div class="text-sm font-medium leading-none text-gray-400 truncate" th:text="${userEmail}">
+                                        [userEmail]
+                                    </div>
+                                </div>
+                            </div><a
+                                class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                                id="logout" th:href="@{/logout}" th:utext="#{label.nav.signout}">label.nav.signout</a>
+                        </div>
+                        <!--END Requests Expanded Dropdown -->
+                      </div>
+                    </li>
+                    <!-- FAQ Link -->
+                    <li>
+                      <a
+                        class="text-base text-gray-300 hover:bg-gray-100 hover:text-gray-600 px-3 py-2 rounded-md font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                        th:href="@{#{FAQ_URL_MAPPING}}"
+                        th:onclick="return clickMenuItem(this);"
+                        th:utext="#{label.nav.subnav-faq}"
+                        >label.nav.subnav-faq</a
+                      >
+                    </li>
+                    <!-- Contact Us Link -->
+                    <li>
+                      <a
+                        class="text-base text-gray-300 hover:bg-gray-100 hover:text-gray-600 px-3 py-2 rounded-md font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                        href="mailto:phac.phisc.secretariat-secretariat.du.cdisp.aspc@canada.ca"
+                        th:utext="#{label.nav.contactus}"
+                        >label.nav.contactus</a
+                      >
+                    </li>
+                  </ul>
+                </nav>
+                <!-- END Top Navigation Bar -->
+              </div>
+            </div>
+
+            <!--/// Mobile Navigation ///-->
+            <div
+              class="hidden border-b border-gray-700 bg-gray-800 transition transform ease-in-out"
+              id="mobile-nav"
+            >
+              <!-- Menu Options -->
+              <div class="px-2 py-3 space-y-1 sm:px-3">
+                <a
+                  class="bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                  th:href="@{/}"
+                  th:onclick="return clickMenuItem(this);"
+                  th:utext="#{label.nav.home}"
+                  >label.nav.home</a
+                >
+                <span
+                  class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium"
+                  th:utext="#{label.nav.shipments}"
+                  >label.nav.shipments</span
+                >
+                <!-- Nested Layer -->
+                <a
+                  class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                  th:href="@{#{DASHBOARD_PRODUCTS_SHIPPED_URL_MAPPING}}"
+                  th:onclick="return clickMenuItem(this);"
+                  th:utext="#{label.nav.productshipped}"
+                  >label.nav.productshipped</a
+                >
+                <a
+                  class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                  th:href="@{#{DASHBOARD_CURRENT_ALLOCATIONS_URL_MAPPING}}"
+                  th:onclick="return clickMenuItem(this);"
+                  th:utext="#{label.nav.allocation}"
+                  >label.nav.allocation</a
+                >
+                <a
+                  class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                  th:href="@{#{DASHBOARD_FUTURE_EXPECTED_SHIPMENTS_URL_MAPPING}}"
+                  th:onclick="return clickMenuItem(this);"
+                  th:utext="#{label.nav.procurement}"
+                  >label.nav.procurement</a
+                >
+                <!-- END Nested Layer -->
+                <span
+                  class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium"
+                  th:utext="#{label.nav.tools}"
+                  >label.nav.tools</span
+                >
+                <!-- Nested Layer -->
+                <a
+                  class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                  th:href="@{#{DASHBOARD_STOP_SHIPMENTS_URL_MAPPING}}"
+                  th:onclick="return clickMenuItem(this);"
+                  th:utext="#{label.nav.stopshipments}"
+                  >label.nav.stopshipments</a
+                >
+                <!-- <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{/request-for-assistance}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.fileUpload}">label.nav.fileUpload</a> -->
+                <a
+                  class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                  th:href="@{#{DASHBOARD_RESPONSE_HUB_URL_MAPPING}}"
+                  th:onclick="return clickMenuItem(this);"
+                  th:utext="#{label.nav.nationalDocumentRepository}"
+                  >label.nav.responseHub</a
+                >
+                <!-- <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{/fileUploadManagement}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.fileUploadManagement}">label.nav.fileUploadManagement</a> -->
+                <!--a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{/requestForAssistance}" th:onclick="return clickMenuItem(this);">RFA POC</a-->
+                <!-- <a class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block pl-6 pr-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                            th:href="@{/authorization}" th:onclick="return clickMenuItem(this);" th:utext="#{label.nav.requestForAssistance}">label.nav.requestForAssistance</a> -->
+
+                <!-- END Nested Layer -->
+                <a
+                  class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block px-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                  th:href="@{#{FAQ_URL_MAPPING}}"
+                  th:onclick="return clickMenuItem(this);"
+                  th:utext="#{label.nav.subnav-faq}"
+                  >label.nav.subnav-faq</a
+                >
+                <a
+                  class="text-gray-300 hover:bg-gray-100 hover:text-gray-600 block px-3 py-2 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                  href="mailto:phac.phisc.secretariat-secretariat.du.cdisp.aspc@canada.ca"
+                  th:utext="#{label.nav.contactus}"
+                  >label.nav.contactus</a
+                >
+              </div>
+              <!-- END Menu Options -->
+
+              <!-- User Sign Out -->
+              <div class="py-4 border-t border-gray-700 bg-gray-800">
+                <div class="flex justify-between items-center px-5">
+                  <div class="flex flex-row items-center">
+                    <div>
+                      <div
+                        class="text-base font-medium leading-none text-white"
+                        th:text="${userName}"
+                      >
+                        [userName]
+                      </div>
+                      <div
+                        class="text-sm font-medium leading-none text-gray-400 truncate"
+                        th:text="${userEmail}"
+                      >
+                        [userEmail]
+                      </div>
+                    </div>
+                  </div>
+                  <a
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-white transition ease-in-out"
+                    id="logout"
+                    th:href="@{/logout}"
+                    th:utext="#{label.nav.signout}"
+                    >label.nav.signout</a
+                  >
+                </div>
+              </div>
+              <!-- END User Sign Out -->
+            </div>
+            <!--/// END Mobile Navigation ///-->
+          </div>
+        </div>
+      </div>
+      <!--/// END Top Header w/ Navigation Bar ///-->
+    </div>
+  </body>
+</html>

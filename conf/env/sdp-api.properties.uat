@@ -1,0 +1,21 @@
+#### UAT - API
+spring.datasource.url=jdbc:oracle:thin:@oramdb-dvm302-vip-ext.dev.global.gc.ca:1521/nesstest
+spring.datasource.username=SDP_USER
+spring.datasource.password=cv_powerbi_read
+spring.datasource.continue-on-error=true
+spring.datasource.max-active=3
+spring.jpa.properties.hibernate.default_schema=PHAC_SMS
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.Oracle12cDialect
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.properties.org.hibernate.envers.store_data_at_delete=true
+email.smtp-host=smta01.hc-sc.gc.ca
+email.smtp-port=25
+email.from-address=Do not reply / Ne pas répondre <hc.donotreply-nepasrepondre.sc@canada.ca>
+server.port=8888
+operation.originURL=http://localhost:8080/
+# Max file size.
+spring.servlet.multipart.max-file-size=250MB
+# Max request size.
+spring.servlet.multipart.max-request-size=250MB
+spring.mvc.pathmatch.matching-strategy=ant_path_matcher

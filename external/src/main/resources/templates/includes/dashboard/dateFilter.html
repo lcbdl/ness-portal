@@ -1,0 +1,93 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+<body>
+<div th:fragment="dateRangePicker" id="dateRangePicker" class="col-span-6 md:col-span-3 rounded-md" style="min-height: 100px;">
+  <div class="flex-1 flex items-center justify-between rounded-md truncate">
+    <div class="flex-1 px-2 py-1 sm:p-3 truncate">
+      <label for="dateRange" class="text-sm font-bold text-gray-100" th:utext="#{label.filter.daterange}">Date Range</label>
+      <select id="dateRange" name="_startEndDateString" aria-describedby="table-filter-desc"
+              class="date-filter text-sm mt-1 sm:mt-3 block w-full bg-gray-50 focus:ring-offset-2 focus:ring-offset-gray-800 transition ease-in-out border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white"
+              >
+        <option value='' th:utext="#{label.filter.selectAnOption}"></option>
+        <option value="This calendar year" th:utext="#{filter.thisCalendarYear}"></option>
+        <option value="Last 12 months" th:utext="#{filter.last12Months}"></option>
+        <option value="Last 6 months" th:utext="#{filter.last6Months}"></option>
+        <option value="Last 30 days" th:utext="#{filter.last30Days}"></option>
+        <option value="custom" th:utext="#{filter.customDate}"></option>
+      </select>
+      <div id="customDateDialogue" class="z-50 hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 items-center justify-center">
+        <div class="popup-container bg-white p-6 rounded-md shadow-md border border-gray-300" style="top: 40%; left: 50%; transform: translate(-50%, -50%); position: absolute; min-width: 360px;">
+          <h2 class="text-lg font-bold text-gray-900 mb-4 text-center w-full" style="white-space: normal; word-wrap: break-word;" th:utext="#{label.filter.customDateRangeSelection}">Sélection de la plage de dates personnalisée</h2>
+          <div class="flex flex-col">
+            <fieldset>
+              <legend class="sr-only" th:text="#{label.filter.searchByYear}">Search by year</legend>
+              <div class="grid grid-cols-[40%_60%] items-start">
+                <div class="flex flex-row items-center">
+                  <input checked type="radio" id="applyFullYearOption" name="dateRangeOption" value="timeRange">
+                  <label class="block ml-1 text-sm font-bold text-gray-700 mr-2" for="applyFullYearOption" th:utext="#{label.filter.fullYear}"></label>
+                </div>
+                <div class="flex flex-col">
+                  <label class="ml-2 sr-only text-sm font-bold text-gray-700 mr-2" for="customTimeRange" th:utext="#{label.filter.selectAnOption}"></label>
+                  <select id="customTimeRange" name="_select2" class=" col-span-2 text-sm mb-1 border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white">
+                    <option value="" disabled selected th:utext="#{label.filter.selectAnOption}"></option>
+                    <option th:each="i : ${#numbers.sequence(0, 9)}" th:value="${currentYear - i}" th:text="${currentYear - i}"></option>
+                  </select>
+                  <p id="yearSelectErrorMSG" style="display: none;" class="text-sm whitespace-break-spaces text-red-500 col-span-3 text-right" th:text="#{label.filter.selectValidDateRange}"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="block col-span-3 mt-0 ml-5 text-sm font-bold text-gray-700 mr-0" th:utext="#{label.filter.or}" ></div>
+
+            <fieldset>
+              <legend class="sr-only" th:text="#{label.filter.searchByCustom}">Search by custom date range</legend>
+              <div class="grid grid-cols-[40%_60%] items-start">
+                <div class ="flex flex-row mt-3 items-start">
+                  <div><input type="radio" id="applyStartEndOption" name="dateRangeOption" value="startEnd"></div>
+                  <div><label class="block ml-1 text-sm font-bold text-gray-700 mr-2" for="applyStartEndOption" th:utext="#{label.filter.customdaterange}">Custom Date Range</label></div>
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex-1 px-0 py-0 sm:p-0 ">
+                    <label class="block ml-0 mt-3 text-sm font-bold text-gray-700 mr-0" for="customStartDate" th:utext="#{label.filter.fromdate}"></label>
+                    
+                    <date-picker data-format="YYYY-MM-DD">
+                      <div slot="input-slot" class="group sm:col-span-6 flex gap-1 items-center">
+                      <input class="mt-1 block w-[130px] mr-1 border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm" 
+                                            type="text" placeholder="mm/dd/yyyy" id="customStartDate" name="customStartDate_filter" th:value="${currentDate}">
+                      <button type="button" class="icon p-1" aria-label="Choose Date">
+                      <span class="fa fa-calendar-alt !text-sky-800 fa-1x"></span>
+                      </button>
+                      </div>
+                    </date-picker>
+                  
+                  </div>
+                  <div class="flex-1 px-0 py-0 sm:p-0">
+                    <label class="block ml-0 mt-0 text-sm font-bold text-gray-700 mr-0" for="customEndDate" th:utext="#{label.filter.todate}" ></label>
+                    <date-picker  data-format="YYYY-MM-DD">
+                      <div slot="input-slot" class="group sm:col-span-6 flex gap-1 items-center">
+                      <input class="mt-1 block w-[130px] mr-1 border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm" 
+                                            type="text" placeholder="mm/dd/yyyy" id="customEndDate" name="customEndDate_filter" th:value="${currentDate}">
+                      <button type="button" class="icon p-1" aria-label="Choose Date">
+                      <span class="fa fa-calendar-alt !text-sky-800 fa-1x"></span>
+                      </button>
+                      </div>
+                    </date-picker>
+                  </div>
+                </div>
+                <p id="calendarErrorMSG" style="display: none;" class="text-sm text-red-500 col-span-3 text-right" ></p>
+              </div>
+            </fieldset>
+          </div>
+          
+          <div class="flex justify-end mt-4">
+            <button id="custom-date-apply-btn" class="bg-green-800 text-white px-4 py-2 border border-transparent rounded-md hover:bg-green-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600" onclick="applyCustomDate(event)" th:utext="#{label.filter.apply}"></button>
+            <button id="cancel-date-apply-btn" class="bg-white text-base border border-gray-300 px-4 py-2 ml-1 rounded-md text-gray-700 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500" onclick="cancelCustomDate()" th:utext="#{label.filter.cancel}" ></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>

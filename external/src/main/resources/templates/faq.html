@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{sdpLayouts/portalLayout}">
+
+<body>
+	<div layout:fragment="content">
+    <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+    <!--/// Page Header Section ///-->
+    <div class="bg-gray-800 pb-40 md:pb-32"
+        style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+        <!--///////////////////////-->
+        <!--/// Header Template ///-->
+        <!--///////////////////////-->
+
+        <div th:insert="/menu/template_header :: template_header"></div>
+
+        <!--///////////////////////-->
+        <!--/ END Header Template /-->
+        <!--///////////////////////-->
+
+        <!--/// Page Header Section ///-->
+        <header class="pt-14 pb-8" id="bypass">
+            <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+                <div class="mb-2 md:flex md:items-center md:justify-between">
+                    <!--// Left Side //-->
+                    <div class="flex-1 min-w-0">
+                        <!-- Header Text -->
+                        <h1 class="mb-2 text-3xl font-medium leading-7 text-white sm:text-4xl"
+                            th:utext="#{label.faq.text}">label.faq.text</h1>
+                        <!-- END Header Text -->
+                        <!-- Breadcrumbs -->
+                        <nav aria-label="Breadcrumb" class="ml-0.5 sm:flex">
+                            <ol class="flex items-center space-x-2">
+                                <!-- Hyperlinked Line Item -->
+                                <li>
+                                    <div class="flex items-center">
+                                        <a class="text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                                            th:href="@{/total-shipped}" th:utext="#{label.nav.home}">label.nav.home</a>
+                                    </div>
+                                </li><!-- END Hyperlinked Line Item -->
+                                <!-- Hyperlinked Line Item (Current Page) -->
+                                <li>
+                                    <div class="flex items-center">
+                                        <svg aria-hidden="true" class="flex-shrink-0 h-5 w-5 text-gray-500"
+                                            fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path clip-rule="evenodd"
+                                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                                fill-rule="evenodd"></path>
+                                        </svg> <a
+                                            class="ml-2 text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                                            href="#" th:utext="#{label.nav.faq}">label.nav.faq</a>
+                                    </div>
+                                </li><!-- END Hyperlinked Line Item (Current Page) -->
+                            </ol>
+                        </nav><!-- END Breadcrumbs -->
+                    </div>
+                    <!--// END Left Side //-->
+                    <!--// Right Side //-->
+                    <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+                        <div class="flex flex-col">
+
+                            <!--/////////////////////////////////-->
+							<!--/// User Logout Menu Template ///-->
+							<!--/////////////////////////////////-->
+
+							<div th:insert="/menu/template_userlogout :: template_userlogout"></div>
+
+							<!--/////////////////////////////////-->
+							<!--/ END User Logout Menu Template /-->
+							<!--/////////////////////////////////-->
+
+                        </div>
+
+                    </div>
+                    <!--// END Right Side //-->
+                </div>
+
+            </div>
+        </header>
+    </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+    <!--/// END Page Header Section ///-->
+    <!--/// Main Content of Web Page ///-->
+    <main class="-mt-32">
+      <div>
+        <span aria-live="polite" id="current_requestor_id" th:attr="data-current_requestor_id=${crid}"></span>
+        <span aria-live="polite" id="home_requestor_id" th:attr="data-home_requestor_id=${homeJurisdiction?.code}"></span>
+      </div>
+        <!-- Main Content Wrapper  -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+            <!-- //// FAQ Section //// -->
+
+            <!-- // General FAQ Content Container // -->
+            <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+
+                <!-- Header -->
+                <div class="px-4 py-5 sm:px-6 bg-gray-100 border-b border-gray-200">
+
+                    <div class="flex">
+                        <h2 class="text-lg leading-6 font-medium text-gray-900 flex flex-row"><svg aria-hidden="true"
+                                class="flex-shrink-0 h-6 w-6 text-gray-900 opacity-40 mr-3" data-icon="question-circle"
+                                data-prefix="far" focusable="false" role="img" viewBox="0 0 512 512"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path class=""
+                                    d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 448c-110.532 0-200-89.431-200-200 0-110.495 89.472-200 200-200 110.491 0 200 89.471 200 200 0 110.53-89.431 200-200 200zm107.244-255.2c0 67.052-72.421 68.084-72.421 92.863V300c0 6.627-5.373 12-12 12h-45.647c-6.627 0-12-5.373-12-12v-8.659c0-35.745 27.1-50.034 47.579-61.516 17.561-9.845 28.324-16.541 28.324-29.579 0-17.246-21.999-28.693-39.784-28.693-23.189 0-33.894 10.977-48.942 29.969-4.057 5.12-11.46 6.071-16.666 2.124l-27.824-21.098c-5.107-3.872-6.251-11.066-2.644-16.363C184.846 131.491 214.94 112 261.794 112c49.071 0 101.45 38.304 101.45 88.8zM298 368c0 23.159-18.841 42-42 42s-42-18.841-42-42 18.841-42 42-42 42 18.841 42 42z"
+                                    fill="currentColor"></path>
+                            </svg> <span th:utext="#{application.home.title}">application.home.title</span>
+
+                        </h2>
+                    </div>
+
+                </div>
+                <!-- END Header -->
+
+                <div class="max-w-7xl mx-auto py-0 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8">
+                    <div class="">
+                        <dl class="divide-y divide-gray-200 flex flex-col">
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.nessportal.question1}">
+                                    label.faq.question1
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.nessportal.answer1}">
+                                        label.faq.answer1
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.nessportal.question2}">
+                                    label.faq.question2
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.nessportal.answer2}">
+                                        label.faq.answer2
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.nessportal.question3}">
+                                    label.faq.question3
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.nessportal.answer3}">
+                                        label.faq.answer3
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.nessportal.question4}">
+                                    label.faq.question4
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.nessportal.answer4}">
+                                        label.faq.answer4
+                                    </p>
+                                </dd>
+                            </div>
+
+                        </dl>
+                    </div>
+                </div>
+                <!-- END FAQ Section-->
+
+
+
+
+
+
+                <!-- Header -->
+                <div class="px-4 py-5 sm:px-6 bg-green-50 border-b border-t border-green-100">
+
+                    <div class="flex">
+                        <h2 class="text-lg leading-6 font-medium text-gray-900 flex flex-row"><svg aria-hidden="true"
+                                class="flex-shrink-0 h-6 w-6 text-gray-900 opacity-40 mr-3" data-icon="question-circle"
+                                data-prefix="far" focusable="false" role="img" viewBox="0 0 512 512"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path class=""
+                                    d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 448c-110.532 0-200-89.431-200-200 0-110.495 89.472-200 200-200 110.491 0 200 89.471 200 200 0 110.53-89.431 200-200 200zm107.244-255.2c0 67.052-72.421 68.084-72.421 92.863V300c0 6.627-5.373 12-12 12h-45.647c-6.627 0-12-5.373-12-12v-8.659c0-35.745 27.1-50.034 47.579-61.516 17.561-9.845 28.324-16.541 28.324-29.579 0-17.246-21.999-28.693-39.784-28.693-23.189 0-33.894 10.977-48.942 29.969-4.057 5.12-11.46 6.071-16.666 2.124l-27.824-21.098c-5.107-3.872-6.251-11.066-2.644-16.363C184.846 131.491 214.94 112 261.794 112c49.071 0 101.45 38.304 101.45 88.8zM298 368c0 23.159-18.841 42-42 42s-42-18.841-42-42 18.841-42 42-42 42 18.841 42 42z"
+                                    fill="currentColor"></path>
+                            </svg> <span th:utext="#{label.nav.productshipped}">label.nav.productshipped</span>
+
+                        </h2>
+                    </div>
+
+                </div>
+                <!-- END Header -->
+
+                <div class="max-w-7xl mx-auto py-0 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8">
+                    <div class="">
+                        <dl class="divide-y divide-gray-200 flex flex-col">
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.productshipped.question1}">
+                                    label.faq.question1
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.productshipped.answer1}">
+                                        label.faq.answer1
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.productshipped.question2}">
+                                    label.faq.question2
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.productshipped.answer2}">
+                                        label.faq.answer2
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.productshipped.question3}">
+                                    label.faq.question3
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.productshipped.answer3}">
+                                        label.faq.answer3
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.productshipped.question4}">
+                                    label.faq.question3
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.productshipped.answer4}">
+                                        label.faq.answer3
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.productshipped.question5}">
+                                    label.faq.question5
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.productshipped.answer5}">
+                                        label.faq.answer5
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.productshipped.question6}">
+                                    label.faq.question6
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.productshipped.answer6}">
+                                        label.faq.answer6
+                                    </p>
+                                </dd>
+                            </div>
+
+                        </dl>
+                    </div>
+                </div>
+                <!-- END Product Shipped Section-->
+
+
+
+
+
+
+
+
+
+                <!-- Header -->
+                <div class="px-4 py-5 sm:px-6 bg-yellow-50 border-b border-t border-yellow-100">
+
+                    <div class="flex">
+                        <h2 class="text-lg leading-6 font-medium text-gray-900 flex flex-row"><svg aria-hidden="true"
+                                class="flex-shrink-0 h-6 w-6 text-gray-900 opacity-40 mr-3" data-icon="question-circle"
+                                data-prefix="far" focusable="false" role="img" viewBox="0 0 512 512"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path class=""
+                                    d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 448c-110.532 0-200-89.431-200-200 0-110.495 89.472-200 200-200 110.491 0 200 89.471 200 200 0 110.53-89.431 200-200 200zm107.244-255.2c0 67.052-72.421 68.084-72.421 92.863V300c0 6.627-5.373 12-12 12h-45.647c-6.627 0-12-5.373-12-12v-8.659c0-35.745 27.1-50.034 47.579-61.516 17.561-9.845 28.324-16.541 28.324-29.579 0-17.246-21.999-28.693-39.784-28.693-23.189 0-33.894 10.977-48.942 29.969-4.057 5.12-11.46 6.071-16.666 2.124l-27.824-21.098c-5.107-3.872-6.251-11.066-2.644-16.363C184.846 131.491 214.94 112 261.794 112c49.071 0 101.45 38.304 101.45 88.8zM298 368c0 23.159-18.841 42-42 42s-42-18.841-42-42 18.841-42 42-42 42 18.841 42 42z"
+                                    fill="currentColor"></path>
+                            </svg> <span th:utext="#{label.nav.allocation}">label.nav.allocation</span>
+
+                        </h2>
+                    </div>
+
+                </div>
+                <!-- END Header -->
+
+                <div class="max-w-7xl mx-auto py-0 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8">
+                    <div class="">
+                        <dl class="divide-y divide-gray-200 flex flex-col">
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.allocationplan.question1}">
+                                    label.faq.question1
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.allocationplan.answer1}">
+                                        label.faq.answer1
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.allocationplan.question2}">
+                                    label.faq.question2
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.allocationplan.answer2}">
+                                        label.faq.answer2
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.allocationplan.question3}">
+                                    label.faq.question3
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.allocationplan.answer3}">
+                                        label.faq.answer3
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.allocationplan.question4}">
+                                    label.faq.question4
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.allocationplan.answer4}">
+                                        label.faq.answer4
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.allocationplan.question5}">
+                                    label.faq.question5
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.allocationplan.answer5}">
+                                        label.faq.answer5
+                                    </p>
+                                </dd>
+                            </div>
+
+                        </dl>
+                    </div>
+                </div>
+                <!-- END Allocation Section-->
+
+
+
+
+
+                <!-- Header -->
+                <div class="px-4 py-5 sm:px-6 bg-blue-50 border-b border-t border-blue-100">
+
+                    <div class="flex">
+                        <h2 class="text-lg leading-6 font-medium text-gray-900 flex flex-row"><svg aria-hidden="true"
+                                class="flex-shrink-0 h-6 w-6 text-gray-900 opacity-40 mr-3" data-icon="question-circle"
+                                data-prefix="far" focusable="false" role="img" viewBox="0 0 512 512"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path class=""
+                                    d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 448c-110.532 0-200-89.431-200-200 0-110.495 89.472-200 200-200 110.491 0 200 89.471 200 200 0 110.53-89.431 200-200 200zm107.244-255.2c0 67.052-72.421 68.084-72.421 92.863V300c0 6.627-5.373 12-12 12h-45.647c-6.627 0-12-5.373-12-12v-8.659c0-35.745 27.1-50.034 47.579-61.516 17.561-9.845 28.324-16.541 28.324-29.579 0-17.246-21.999-28.693-39.784-28.693-23.189 0-33.894 10.977-48.942 29.969-4.057 5.12-11.46 6.071-16.666 2.124l-27.824-21.098c-5.107-3.872-6.251-11.066-2.644-16.363C184.846 131.491 214.94 112 261.794 112c49.071 0 101.45 38.304 101.45 88.8zM298 368c0 23.159-18.841 42-42 42s-42-18.841-42-42 18.841-42 42-42 42 18.841 42 42z"
+                                    fill="currentColor"></path>
+                            </svg> <span th:utext="#{label.nav.procurement}">label.nav.procurement</span>
+
+                        </h2>
+                    </div>
+
+                </div>
+                <!-- END Header -->
+
+                <div class="max-w-7xl mx-auto py-0 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8">
+                    <div class="">
+                        <dl class="divide-y divide-gray-200 flex flex-col">
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.gcprocurement.question1}">
+                                    label.faq.question1
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.gcprocurement.answer1}">
+                                        label.faq.answer1
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.gcprocurement.question2}">
+                                    label.faq.question2
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.gcprocurement.answer2}">
+                                        label.faq.answer2
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.gcprocurement.question3}">
+                                    label.faq.question2
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.gcprocurement.answer3}">
+                                        label.faq.answer2
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.gcprocurement.question4}">
+                                    label.faq.question4
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.gcprocurement.answer4}">
+                                        label.faq.answer4
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.gcprocurement.question5}">
+                                    label.faq.question5
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.gcprocurement.answer5}">
+                                        label.faq.answer5
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.gcprocurement.question6}">
+                                    label.faq.question6
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.gcprocurement.answer6}">
+                                        label.faq.answer6
+                                    </p>
+                                </dd>
+                            </div>
+
+                        </dl>
+                    </div>
+                </div>
+                <!-- END Procurement Section-->
+
+
+
+                <!-- Header -->
+                <div class="px-4 py-5 sm:px-6 bg-red-50 border-b border-t border-red-100">
+
+                    <div class="flex">
+                        <h2 id="stop-shipments" class="text-lg leading-6 font-medium text-gray-900 flex flex-row"><svg
+                                aria-hidden="true" class="flex-shrink-0 h-6 w-6 text-gray-900 opacity-40 mr-3"
+                                data-icon="question-circle" data-prefix="far" focusable="false" role="img"
+                                viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                                <path class=""
+                                    d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 448c-110.532 0-200-89.431-200-200 0-110.495 89.472-200 200-200 110.491 0 200 89.471 200 200 0 110.53-89.431 200-200 200zm107.244-255.2c0 67.052-72.421 68.084-72.421 92.863V300c0 6.627-5.373 12-12 12h-45.647c-6.627 0-12-5.373-12-12v-8.659c0-35.745 27.1-50.034 47.579-61.516 17.561-9.845 28.324-16.541 28.324-29.579 0-17.246-21.999-28.693-39.784-28.693-23.189 0-33.894 10.977-48.942 29.969-4.057 5.12-11.46 6.071-16.666 2.124l-27.824-21.098c-5.107-3.872-6.251-11.066-2.644-16.363C184.846 131.491 214.94 112 261.794 112c49.071 0 101.45 38.304 101.45 88.8zM298 368c0 23.159-18.841 42-42 42s-42-18.841-42-42 18.841-42 42-42 42 18.841 42 42z"
+                                    fill="currentColor"></path>
+                            </svg> <span th:utext="#{label.nav.stopshipments}">label.nav.stopshipments</span>
+
+                        </h2>
+                    </div>
+
+                </div>
+                <!-- END Header -->
+
+                <div class="max-w-7xl mx-auto py-0 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8">
+                    <div class="">
+                        <dl class="divide-y divide-gray-200 flex flex-col">
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.stopshipments.question1}">
+                                    label.faq.question1
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.stopshipments.answer1}">
+                                        label.faq.answer1
+                                    </p>
+                                </dd>
+                            </div>
+
+                            <!-- Question and Answer -->
+                            <div class="pt-6 pb-8 md:grid md:grid-cols-12 md:gap-8">
+                                <dt class="text-base font-medium text-gray-900 md:col-span-5"
+                                    th:utext="#{label.faq.stopshipments.question2}">
+                                    label.faq.question2
+                                </dt>
+                                <dd class="mt-2 md:mt-0 md:col-span-7">
+                                    <p class="text-base text-gray-500"
+                                       th:utext="#{label.faq.stopshipments.answer2}">
+                                        label.faq.answer2
+                                    </p>
+                                </dd>
+                            </div>
+
+                        </dl>
+                    </div>
+                </div>
+                <!-- END Stop Shipments Section-->
+
+            </div>
+            <!-- // END General FAQ Content Container // -->
+
+            <!-- //// END FAQ Section //// -->
+
+        </div>
+        <!-- END Main Content Wrapper -->
+
+
+
+    </main>
+    <!--/// END Main Content of Web Page ///-->
+
+
+
+
+
+
+
+
+
+
+
+    <!--///////////////////////-->
+    <!--/// Footer Template ///-->
+    <!--///////////////////////-->
+
+
+    <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+    <!--///////////////////////-->
+    <!--/ END Footer Template /-->
+    <!--///////////////////////-->
+
+
+
+
+
+
+
+
+
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script th:src="@{/js/menu.js}">
+      TABLE_ID = "faq";
+
+      jQuery('#clear-filters-btn').click(function () {
+          jQuery('.table-filter').val('');
+          jQuery('input.global_filter').val('');
+          table.columns().search('').draw();
+          filterGlobal();
+          updateClearAllFiltersButtonVisibility();
+      });
+    </script>
+    </div>
+</body>
+
+</html>

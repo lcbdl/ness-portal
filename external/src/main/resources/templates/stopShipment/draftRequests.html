@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{sdpLayouts/masterLayout}">
+<body>
+	<div layout:fragment="sdpContent">
+
+		<div class="wb-frmvld">
+			<form id="stopShipmentReqCartForm"
+				th:action="@{/processStopShipmentRequests}" method="post">
+
+				<input type="text" th:field="${cartForm.action}" id="action">
+				<input type="text" th:field="${cartForm.ids}" id="ids">
+				
+				<div
+					class="row col-md-12 col-lg-12 col-sm-12 mrgn-tp-md table-responsive">
+					<table class="wb-tables table table-striped table-hover"
+						id="draftRequestsTable"
+						data-wb-tables='{ "order": [1, "desc"],
+										"pageLength": 50,
+										"columnDefs": [{
+											"targets": 0,
+											"searchable": false,
+											"orderable": false,
+											"className": "dt-body-center"
+										}]}'>
+						<thead>
+							<tr>
+								<th>&nbsp;</th>
+								<th th:text="#{label.stopShipment.datatable.type}">ProdType</th>
+								<th th:text="#{label.stopShipment.datatable.category}">ProdCategory</th>
+								<th th:text="#{label.stopShipment.datatable.size}">Size</th>
+								<th th:text="#{label.stopShipment.datatable.quality}">Quality</th>
+								<th th:text="#{label.stopShipment.datatable.manufacturer}">Manufacturer</th>
+								<th th:text="#{label.stopShipment.datatable.modelNumber}">Model
+									Number</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="rec : ${draftRequests}">
+								<td>
+									<span th:id="deleteReq__${rec.requestDetailId}__" class="glyphicon glyphicon-trash">&nbsp;</span>
+								</td>
+								<td><span th:text="${rec.productType}"></span></td>
+								<td><span th:text="${rec.productCategory}"></span></td>
+								<td><span th:text="${rec.size}"></span></td>
+								<td><span th:text="${rec.quality}"></span></td>
+								<td><span th:text="${rec.manufacturer}"></span></td>
+								<td><span th:text="${rec.modelNumber}"></span></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<section class="wb-inview bar-demo text-center"
+					data-inview="bottom-bar">
+					<button class="btn btn-primary" id="submitReqs" type="button"
+						th:utext="#{button.submitStopShipmentRequests}">Submit
+						Stop shipment request(s)</button>
+
+					<a class='btn btn-sm btn-primary' id="addMore"
+						th:href="@{/stop-shipment-search-options}"> <span
+						th:utext="#{button.addMoreProducts}">Add more products</span></a>
+
+					<button class="btn btn-primary" id="cancelAllReqs" type="button"
+						th:utext="#{button.clearAll}">Clear All</button>
+				</section>
+			</form>
+
+		</div>
+	</div>
+</body>
+
+</html>

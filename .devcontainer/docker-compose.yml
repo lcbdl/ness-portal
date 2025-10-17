@@ -1,0 +1,28 @@
+version: '3.8'
+
+volumes:
+  oracle-data:
+
+services:
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+      # NOTE: POSTGRES_DB/USER/PASSWORD should match values in db container
+
+    volumes:
+      - ../..:/workspaces:cached
+      
+    # Overrides default command so things don't shut down after the process ends.
+    command: sleep infinity
+
+  # uncomment the following container if we want to use local Oracle DB
+  # oracle:
+  #   image: container-registry.oracle.com/database/free:latest
+  #   environment:
+  #     ORACLE_PWD: SuperSecretPa55W0rd
+    
+  #   volumes:
+  #     - oracle-data:/opt/oracle/oradata
+  #   ports:
+  #     - "1521:1521"

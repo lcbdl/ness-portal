@@ -1,0 +1,28 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+    <div th:fragment="paginateData" id="paginateData">
+      <span aria-live="polite" id="mode" th:attr="data-mode=${mode}"></span>
+      <span aria-live="polite" id="page_size" th:attr="data-page_size=${pageSize}"></span>
+      <span aria-live="polite" id="page_no" th:attr="data-page_no=${pageNo}"></span>
+      <span aria-live="polite" id="sort_by" th:attr="data-sort_by=${sortBy}"></span>
+      <span aria-live="polite" id="total_filtered_elements" th:attr="data-total_filtered_elements=${totalFilteredElements}"></span>
+      <span aria-live="polite" id="total_elements" th:attr="data-total_elements=${totalElements}"></span>
+      <span aria-live="polite" id="total_pages" th:attr="data-total_pages=${totalPages}"></span>
+      
+      <span aria-live="polite" id="lbl_yes" th:attr="data-lbl_yes=#{label.yes}"></span>
+      <span aria-live="polite" id="lbl_no" th:attr="data-lbl_no=#{label.no}"></span>
+      
+      <span aria-live="polite" id="current_requestor_id" th:attr="data-current_requestor_id=${crid}"></span>
+      <span aria-live="polite" id="home_requestor_id" th:attr="data-home_requestor_id=${homeJurisdiction?.code}"></span>
+      
+      <span aria-live="polite" id="requestor_flag_default" th:attr="data-requestor_flag_default=${defaultRequestorFlag}"></span>
+      <th:block th:each="rid : ${requestor_ids}" th:with="requestor_ids=${T(ca.gc.hc.sdp.constants.Constants).REQUESTOR_IDS}">
+        <span aria-live="polite" th:id="${'requestor_flag_'+rid}" th:attr="${'data-requestor_flag_'+rid}=${rid}"></span>
+      </th:block>
+      
+    </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <div id="templateuserlogout" th:fragment="template_userlogout">
+
+
+        <!-- Top -->
+        <div class="relative">
+            <button class="cursor-pointer flyout-btn hidden md:flex flex-row py-1 px-1 rounded-md font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                tabindex="0">
+                <span class="text-right">
+                    <span class="block text-base font-medium leading-none text-gray-200" th:text="${userName}">[User_First_Name]
+                        [User_Last_Name]</span>
+                    <span class="mt-1 text-sm font-medium leading-none text-gray-400" th:text="${userEmail}">[User_Email]
+                    </span>
+                </span>
+                <span class="ml-4 relative">
+                    <!-- PROVINCIAL FLAG GOES HERE-->
+                   <img th:src="@{'/img/flag-'+${ptOgdId}+'.svg'}" class="h-8 shadow-md" alt="">
+                    <span
+                        class="flex items-center absolute h-4 w-4 p-1 bg-gray-900 text-white border border-gray-700 rounded-full overflow-hidden bottom-0.5 right-0 -mb-1 -mr-1">
+                        <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="caret-down" role="img"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="h-6 w-6">
+                            <path fill="currentColor"
+                                d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"
+                                class=""></path>
+                        </svg>
+                    </span>
+                </span>
+            </button>
+
+
+            <!-- Expandable Dropdown Menu -->
+            <div
+                class="origin-top-right absolute right-0 mt-4 -mr-1 w-50 rounded-lg shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden hidden flyout text-left">
+                <span class="block px-5 pt-3 text-sm font-medium text-gray-900 bg-gray-50" th:text="${userName}">[User_First_Name] [User_Last_Name]</span>
+                <span
+                    class="block px-5 pb-3 text-xs font-medium text-gray-500 border-b border-gray-100 bg-gray-50" th:text="${userEmail}">[User_Email]</span>
+                <div class="block px-5 pt-4 pb-4 ">
+                    <a th:href="@{/logout}" class="font-medium text-sm text-gray-700 flex flex-row hover:text-red-600">
+                        <svg aria-hidden="true" focusable="false" data-prefix="fal" data-icon="info-circle"
+                            role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                            class="flex-shrink-0 h-5 w-5 mr-2 opacity-70">
+                            <path fill="currentColor"
+                                d="M272 112v51.6h-96c-26.5 0-48 21.5-48 48v88.6c0 26.5 21.5 48 48 48h96v51.6c0 42.6 51.7 64.2 81.9 33.9l144-143.9c18.7-18.7 18.7-49.1 0-67.9l-144-144C323.8 48 272 69.3 272 112zm192 144L320 400v-99.7H176v-88.6h144V112l144 144zM96 64h84c6.6 0 12 5.4 12 12v24c0 6.6-5.4 12-12 12H96c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h84c6.6 0 12 5.4 12 12v24c0 6.6-5.4 12-12 12H96c-53 0-96-43-96-96V160c0-53 43-96 96-96z"
+                                class=""></path>
+                        </svg><span th:utext="#{label.nav.signout}">label.nav.signout</span></a></div>
+            </div>
+            <!-- END Expandable Dropdown Menu -->
+
+
+        </div>
+        <!-- END Top -->
+
+
+    </div>
+</body>
+
+</html>

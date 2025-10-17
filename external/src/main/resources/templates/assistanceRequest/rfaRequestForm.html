@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{sdpLayouts/portalLayout}"
+>
+  <body>
+    <div layout:fragment="content">
+      <a class="skip-main" href="#bypass" th:utext="#{label.bypass}"
+        >label.bypass</a
+      >
+      <!--/// Page Header Section ///-->
+      <div
+        class="bg-gray-800 pb-40 md:pb-32"
+        th:style="'background: #1c2534; background-image: url('+@{/img/ness_rays.svg}+'); background-image: url('+@{/img/ness_rays.svg}+'), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;'"
+      >
+        <!--///////////////////////-->
+        <!--/// Header Template ///-->
+        <!--///////////////////////-->
+
+        <div th:insert="/menu/template_header :: template_header"></div>
+
+        <!--///////////////////////-->
+        <!--/ END Header Template /-->
+        <!--///////////////////////-->
+
+        <!--/// Page Header Section ///-->
+        <header
+          th:insert="/assistanceRequest/rfaCommon :: headerText (name=#{label.rfa-requestForm.text})"
+        ></header>
+      </div>
+      <!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+      <!--/// END Page Header Section ///-->
+      <!--/// Main Content of Web Page ///-->
+      <main class="-mt-32">
+        <div
+          th:replace="/includes/dashboard/paginateSimple :: paginateData"
+        ></div>
+        <!-- Main Content Wrapper  -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+            <!-- Header -->
+            <div
+              th:insert="/assistanceRequest/rfaCommon :: tabBold (tabOneActive=false,tabTwoActive=false,tabThreeActive=true,tabFourActive=false)"
+            ></div>
+            <!-- END Header -->
+            <section
+              id="requestFormSection"
+              class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8 show"
+            >
+              <div class="">
+                <form
+                  id="requestForm"
+                  th:action="@{/requestFormSubmitPage}"
+                  th:object="${requestForm}"
+                  method="post"
+                  class="space-y-8 divide-y divide-gray-200"
+                >
+                  <input type="hidden" th:field="*{assistanceTypeCode}" />
+                  <input type="hidden" th:field="*{productTypeId}" />
+                  <input type="hidden" th:field="*{productCategoryId}" />
+                  <input type="hidden" th:field="*{productSizeId}" />
+                  <input type="hidden" th:field="*{productQualityId}" />
+                  <input type="hidden" th:field="*{manufacturerId}" />
+                  <input type="hidden" th:field="*{productAttributeId}" />
+                  <input type="hidden" th:field="*{productModelId}" />
+                  <div class="space-y-8">
+                    <div>
+                      <h4
+                        class="text-md leading-7 font-medium text-gray-900"
+                        th:text="#{label.rfa.requestform.message1}"
+                      >
+                        I want to request assistance based on
+                      </h4>
+                      <hr />
+                    </div>
+
+                    <div
+                      class="mt-1 text-sm font-medium text-gray-600 space-y-4"
+                    >
+                      <input
+                        type="radio"
+                        id="pg3Type"
+                        value="GENERAL"
+                        name="requestType"
+                        th:checked="*{isGeneralAssistanceType()}"
+                        onclick="changeRequestFormRadio(this);"
+                      />
+                      <label
+                        for="pg3Type"
+                        class="py-2 pr-3"
+                        th:text="#{label.rfa.requestform.message2}"
+                        >Product type, Category, Size or Quality level of the
+                        product(s)</label
+                      >
+                      <br />
+                      <input
+                        type="radio"
+                        id="pg3Manufacturer"
+                        value="MANUFACTURER"
+                        name="requestType"
+                        th:checked="*{isManufacturerAssistanceType()}"
+                        onclick="changeRequestFormRadio(this);"
+                      />
+                      <label
+                        for="pg3Manufacturer"
+                        class="py-2"
+                        th:text="#{label.rfa.requestform.message3}"
+                        >Manufacturer/Supplier of the product(s)</label
+                      >
+                      <br />
+                      <input
+                        type="radio"
+                        id="pg3Model"
+                        value="MODEL_NUMBER"
+                        name="requestType"
+                        th:checked="*{isModelNumberAssistanceType()}"
+                        onclick="changeRequestFormRadio(this);"
+                      />
+                      <label
+                        for="pg3Model"
+                        class="py-2"
+                        th:text="#{label.rfa.requestform.message4}"
+                        >Model number of the product(s)</label
+                      >
+                    </div>
+
+                    <div id="modelNumber" style="display: none">
+                      <hr />
+                      <br />
+                      <div
+                        th:replace="/includes/dashboard/tableFilter :: rfaModelNumber"
+                      ></div>
+                      <br />
+                      <div class="flex justify-center">
+                        <div class="pr-4">
+                          <button
+                            type="button"
+                            th:utext="#{label.datatables.ui.search}"
+                            onclick="searchByModelNumber();"
+                            class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                          >
+                            Search
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          th:utext="#{button.cancel}"
+                          onclick="cancelSearchByModelNumber();"
+                          class="bg-gray-600 hover:bg-blue-900 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+
+                    <div id="manuSearch" style="display: none">
+                      <hr />
+                      <br />
+                      <h4
+                        class="text-md leading-7 font-medium text-gray-900"
+                        th:text="#{label.rfa.requestform.searchby_manufacturer}"
+                      >
+                        Manufacturer(s)
+                      </h4>
+                      <div class="col-span-6 sm:col-span-3">
+                        <input
+                          type="text"
+                          name="modelNumberSearch"
+                          id="modelNumberSearch"
+                          class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                        />
+                      </div>
+                      <br />
+                      <div class="flex justify-center">
+                        <div class="pr-4">
+                          <button
+                            type="button"
+                            class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                          >
+                            Search
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          class="bg-gray-600 hover:bg-blue-900 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+
+                    <hr />
+                    <section
+                      th:replace="/includes/dashboard/rfaTableFilter :: rfaSection"
+                    ></section>
+
+                    <div id="requestProductTypeFilter">
+                      <div class="grid grid-cols-1 gap-6">
+                        <div
+                          th:replace="/includes/dashboard/tableFilter :: rfaManufacturer"
+                        ></div>
+                      </div>
+                      <div class="grid grid-cols-2 gap-6">
+                        <div
+                          th:replace="/includes/dashboard/tableFilter :: rfaProductType"
+                        ></div>
+                        <div
+                          th:replace="/includes/dashboard/tableFilter :: rfaCategory"
+                        ></div>
+                      </div>
+
+                      <div
+                        th:replace="/includes/dashboard/tableFilter :: rfaSize"
+                      ></div>
+                      <div
+                        th:replace="/includes/dashboard/tableFilter :: rfaQuality"
+                      ></div>
+                      <div
+                        th:replace="/includes/dashboard/tableFilter :: rfaSupplier"
+                      ></div>
+
+                      <div class="pt-8 grid grid-cols-2 gap-6">
+                        <div
+                          th:replace="/includes/dashboard/tableFilter :: rfaAttribute"
+                        ></div>
+                        <div
+                          th:replace="/includes/dashboard/tableFilter :: rfaModel"
+                        ></div>
+                      </div>
+                    </div>
+
+                    <div class="hidden pt-8" id="rfaSearchResultSection">
+                      <h4
+                        class="text-md leading-7 font-medium text-gray-900"
+                        th:text="#{label.rfa.requestform.search}"
+                      >
+                        Search Results
+                      </h4>
+                      <hr />
+
+                      <div>
+                        <div
+                          class="flex flex-col md:flex-row sm:justify-between mb-6"
+                        >
+                          <div
+                            th:replace="/includes/dashboard/searchFullTable :: filter_global"
+                          ></div>
+                        </div>
+
+                        <div
+                          class="bg-white rounded-lg overflow-hidden shadow-lg"
+                          id="dataTableContainer"
+                        >
+                          <div
+                            th:insert="/includes/common/ldrlight :: loadinglight"
+                          ></div>
+
+                          <div
+                            th:replace="/includes/dashboard/paginateSimple :: paginateData"
+                          ></div>
+                          <div
+                            th:replace="/includes/dashboard/tableCaption :: tableCaption"
+                          ></div>
+                          <table
+                            class="display"
+                            id="requestForAssistance"
+                            style="width: 100%"
+                            aria-labelledby="tableCaption"
+                          >
+                            <caption class="sr-only">
+                              <span th:text="#{label.nav.masterList}"
+                                >label.nav.masterList</span
+                              >
+                              <br />
+                              <span th:text="#{msg.procurement.quantities}"
+                                >msg.procurement.quantities
+                              </span>
+                            </caption>
+                            <thead>
+                              <tr>
+                                <th>
+                                  <input
+                                    id="tableHeaderCheckbox"
+                                    type="checkbox"
+                                  />
+                                </th>
+                                <th
+                                  data-name="productType"
+                                  th:text="#{label.datatable.type}"
+                                >
+                                  label.datatable.type
+                                </th>
+                                <th
+                                  data-name="category"
+                                  th:text="#{label.datatable.category}"
+                                >
+                                  label.datatable.category
+                                </th>
+                                <th
+                                  data-name="size"
+                                  th:text="#{label.datatable.size}"
+                                >
+                                  label.datatable.size
+                                </th>
+                                <th
+                                  data-name="quality"
+                                  th:text="#{label.datatable.quality}"
+                                >
+                                  label.datatable.quality
+                                </th>
+                                <th
+                                  data-name="supplier"
+                                  th:text="#{label.datatable.supplier}"
+                                >
+                                  label.datatable.supplier
+                                </th>
+                                <th
+                                  data-name="manufacturer"
+                                  th:text="#{label.datatable.manufacturer}"
+                                >
+                                  label.datatable.manufacturer
+                                </th>
+                                <th
+                                  data-name="attribute"
+                                  th:text="#{label.datatable.attribute}"
+                                >
+                                  label.datatable.attribute
+                                </th>
+                                <th
+                                  data-name="model"
+                                  th:text="#{label.datatable.model}"
+                                >
+                                  label.datatable.model
+                                </th>
+                                <th
+                                  th:id="moreInfoEmptyHeader"
+                                  th:utext="#{label.datatable.header.moreInfo}"
+                                ></th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr th:each="rec : ${masterList}">
+                                <td th:text="${rec.masterListId}"></td>
+                                <td th:text="${rec.assetType}"></td>
+                                <td th:text="${rec.productCategory}"></td>
+                                <td th:text="${rec.productSize}"></td>
+                                <td th:text="${rec.productQuality}"></td>
+                                <td th:text="${rec.supplier}"></td>
+                                <td th:text="${rec.manufacturer}"></td>
+                                <td th:text="${rec.productAttribute}"></td>
+                                <td th:text="${rec.productModel}"></td>
+                                <td></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div
+                        class="pt-4 flex justify-end col-span-6 sm:col-span-1"
+                      >
+                        <button
+                          id="add-asset1"
+                          onclick="addAssetButton();"
+                          type="button"
+                          class="hidden bg-green-700 py-2 px-4 border border-green-300 rounded-md shadow-sm text-sm font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-700 transition ease-in-out"
+                          th:text="#{label.rfa.requestform.addasset}"
+                        >
+                          Add Asset
+                        </button>
+                      </div>
+                    </div>
+
+                    <div id="requestModelFilter" hidden>
+                      <div class="grid grid-cols-2 gap-2">
+                        <div>
+                          <label
+                            for="pg3ModelDropdown3"
+                            class="block text-sm font-medium text-gray-700"
+                            ><span class="text-red-600">*</span>Model number(s)
+                            <span class="text-red-600">(required)</span></label
+                          >
+                          <select
+                            name="pg3ModelDropdown3"
+                            id="pg3ModelDropdown3"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          ></select>
+                        </div>
+
+                        <div>
+                          <label
+                            for="pg3ManufacturerDropdown3"
+                            class="block text-sm font-medium text-gray-700"
+                            >Manufacturer(s)</label
+                          >
+                          <select
+                            name="pg3ManufacturerDropdown3"
+                            id="pg3ManufacturerDropdown3"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          ></select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      id="selectedAssets"
+                      th:class="${anyAssetSelected} ? '' : 'hidden'"
+                    >
+                      <div
+                        id="count_total"
+                        class="flex order-2 md:order-1 flex-col sm:flex-row items-left sm:items-center"
+                      >
+                        <h4
+                          class="relative mr-0 sm:mr-4 leading-7 font-medium text-gray-900 text-md"
+                          th:text="#{label.rfa.requestform.selected_assets}"
+                        >
+                          Selected Assets
+                        </h4>
+                        <div
+                          aria-live="polite"
+                          class="flex-shrink mt-3 sm:mt-0 text-gray-300 font-medium text-sm mr-3 break-words"
+                          id="outside_selectedAssets"
+                        ></div>
+                      </div>
+                      <div
+                        class="bg-white rounded-lg overflow-hidden shadow-lg"
+                        id="dataTableContainer3"
+                      >
+                        <div
+                          th:replace="/includes/dashboard/tableCaption :: tableCaptionId ('shoppingCart')"
+                        ></div>
+
+                        <table
+                          class="display"
+                          id="shoppingCart"
+                          style="width: 100%"
+                          aria-labelledby="tableCaption"
+                        >
+                          <thead>
+                            <tr>
+                              <th th:text="#{label.datatable.quantity}">
+                                Quantity
+                              </th>
+                              <th
+                                data-name="productType"
+                                th:text="#{label.datatable.type}"
+                              >
+                                label.datatable.type
+                              </th>
+                              <th
+                                data-name="category"
+                                th:text="#{label.datatable.category}"
+                              >
+                                label.datatable.category
+                              </th>
+                              <th
+                                data-name="size"
+                                th:text="#{label.datatable.size}"
+                              >
+                                label.datatable.size
+                              </th>
+                              <th
+                                data-name="quality"
+                                th:text="#{label.datatable.quality}"
+                              >
+                                label.datatable.quality
+                              </th>
+                              <th
+                                data-name="supplier"
+                                th:text="#{label.datatable.supplier}"
+                              >
+                                label.datatable.supplier
+                              </th>
+                              <th th:text="#{label.datatable.manufacturer}">
+                                label.datatable.manufacturer
+                              </th>
+                              <th th:text="#{label.datatable.attribute}">
+                                label.datatable.attribute
+                              </th>
+                              <th th:text="#{label.datatable.model}">
+                                label.datatable.model
+                              </th>
+                              <th
+                                th:id="moreInfoShoppingEmptyHeader"
+                                th:utext="#{label.datatable.header.moreInfo}"
+                              ></th>
+                              <th
+                                th:id="removeActionHeader"
+                                th:utext="#{label.datatable.header.moreInfo}"
+                              ></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr th:each="rec, stat : *{selectedAssets}">
+                              <td>
+                                <input
+                                  class="tableQuantity"
+                                  th:field="*{selectedAssets[__${stat.index}__].quantity}"
+                                />
+                              </td>
+                              <td>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].assetType}"
+                                />
+                                <label th:text="${rec.assetType}"></label>
+                              </td>
+                              <td>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].productCategory}"
+                                />
+                                <label th:text="${rec.productCategory}"></label>
+                              </td>
+                              <td>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].productSize}"
+                                />
+                                <label th:text="${rec.productSize}"></label>
+                              </td>
+                              <td>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].productQuality}"
+                                />
+                                <label th:text="${rec.productQuality}"></label>
+                              </td>
+                              <td>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].supplier}"
+                                />
+                                <label th:text="${rec.supplier}"></label>
+                              </td>
+                              <td>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].manufacturer}"
+                                />
+                                <label th:text="${rec.manufacturer}"></label>
+                              </td>
+                              <td>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].productAttribute}"
+                                />
+                                <label
+                                  th:text="${rec.productAttribute}"
+                                ></label>
+                              </td>
+                              <td>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].productModel}"
+                                />
+                                <label th:text="${rec.productModel}"></label>
+                              </td>
+                              <td></td>
+                              <td>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].masterListId}"
+                                />
+                                <button
+                                  type="button"
+                                  name="selectedAssetsRemoveButton"
+                                  th:value="${stat.index}"
+                                  onclick="javascript:removeSelectedAsset(this.value, 9);"
+                                >
+                                  <i class="fa-regular fa-trash-can fa-lg"></i>
+                                </button>
+                                <input
+                                  type="hidden"
+                                  th:field="*{selectedAssets[__${stat.index}__].masterListId}"
+                                />
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="pt-8">
+                      <div class="grid grid-cols-2">
+                        <div
+                          th:insert="/assistanceRequest/rfaCommon :: backButton"
+                        ></div>
+                        <div
+                          th:insert="/assistanceRequest/rfaCommon :: submitButton (name=#{label.next})"
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+        <!-- END Main Content Wrapper -->
+      </main>
+      <!--/// END Main Content of Web Page ///-->
+
+      <!--///////////////////////-->
+      <!--/// Footer Template ///-->
+      <!--///////////////////////-->
+
+      <div th:insert="/menu/template_footer :: template_footer"></div>
+
+      <!--///////////////////////-->
+      <!--/ END Footer Template /-->
+      <!--///////////////////////-->
+    </div>
+  </body>
+</html>

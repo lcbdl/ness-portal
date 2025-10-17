@@ -1,0 +1,7 @@
+* text eol=lf
+*.png binary
+*.zip binary
+*.jar binary
+*.ttf binary
+*.woff2 binary
+*.woff binary

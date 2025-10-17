@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title th:utext="#{application.error.500.title}">application.error.500.title</title>
+    <script src="js/jquery-3.5.1.js">
+    </script><!-- This is jQuery -->
+
+    <link href="css/tailwind.min.css" rel="stylesheet">
+    <!-- This is the default Tailwind CSS stylesheet -->
+    <link href="css/isi-style.css" rel="stylesheet">
+    <!-- This loads custom CSS styling -->
+</head>
+
+<body class="bg-gray-100">
+    <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+    <!--/// Page Header Section ///-->
+    <div class="bg-gray-800 pb-40 md:pb-32"
+        style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+
+
+
+
+
+
+    <!--///////////////////////-->
+    <!--/// Header Template ///-->
+    <!--///////////////////////-->
+
+    <div th:insert="/menu/template_header :: template_header"></div>
+
+    <!--///////////////////////-->
+    <!--/ END Header Template /-->
+    <!--///////////////////////-->
+
+
+
+
+
+
+        <!--/// Page Header Section ///-->
+        <header class="pt-14 pb-8" id="bypass">
+            <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+                <div class="mb-2 md:flex md:items-center md:justify-between">
+                    <!--// Left Side //-->
+                    <div class="flex-1 min-w-0">
+                        <!-- Header Text -->
+                        <h1 class="mb-2 text-3xl font-medium leading-7 text-white sm:text-4xl" th:utext="#{application.error.500.label}">application.error.500.label
+                        </h1>
+                        <!-- END Header Text -->
+                        <!-- Breadcrumbs -->
+                        <nav aria-label="Breadcrumb" class="ml-0.5 sm:flex">
+                            <ol class="flex items-center space-x-2">
+                                <!-- Hyperlinked Line Item -->
+                                <li>
+                                    <div class="flex items-center">
+                                        <a class="text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                                            href="#" th:utext="#{label.nav.home}">label.nav.home</a>
+                                    </div>
+                                </li><!-- END Hyperlinked Line Item -->
+                                <!-- Hyperlinked Line Item (Current Page) -->
+                                <li>
+                                    <div class="flex items-center">
+                                        <svg aria-hidden="true" class="flex-shrink-0 h-5 w-5 text-gray-500"
+                                            fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path clip-rule="evenodd"
+                                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                                fill-rule="evenodd"></path>
+                                        </svg> <a
+                                            class="ml-2 text-sm font-medium text-gray-400 hover:text-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white transition ease-in-out"
+                                            href="#" th:utext="#{application.error.500.label}">application.error.500.label</a>
+                                    </div>
+                                </li><!-- END Hyperlinked Line Item (Current Page) -->
+                            </ol>
+                        </nav><!-- END Breadcrumbs -->
+                    </div>
+                    <!--// END Left Side //-->
+                    <!--// Right Side //-->
+                    <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+                        <div class="flex flex-col">
+
+                            <!--/////////////////////////////////-->
+							<!--/// User Logout Menu Template ///-->
+							<!--/////////////////////////////////-->
+
+							<div th:insert="/menu/template_userlogout :: template_userlogout"></div>
+
+							<!--/////////////////////////////////-->
+							<!--/ END User Logout Menu Template /-->
+							<!--/////////////////////////////////-->
+
+                        </div>
+
+                    </div>
+                    <!--// END Right Side //-->
+                </div>
+
+            </div>
+        </header>
+    </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+    <!--/// END Page Header Section ///-->
+    <!--/// Main Content of Web Page ///-->
+    <main class="-mt-32">
+
+        <!-- Main Content Wrapper  -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+            <!-- //// Error Section //// -->
+
+            <!-- Error Content -->
+            <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+
+                <!-- Header -->
+                <div class="px-4 py-5 sm:px-6 bg-red-700 border-b border-red-800">
+
+                    <div class="flex">
+                        <h2 class="text-lg leading-6 font-medium text-white flex flex-row items-center">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0 h-6 w-6 text-white mt-0.5 mr-3"
+                                viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                    clip-rule="evenodd"></path>
+                            </svg> <span class="uppercase" th:utext="#{application.error.500.label}">application.error.500.label</span></h2>
+                    </div>
+
+                </div>
+                <!-- END Header -->
+
+                <div class="max-w-7xl mx-auto py-0 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8">
+                    <div class="p-5 flex flex-col">
+                        <div>
+                            <p class="text-3xl font-medium" th:utext="#{application.error.500.message}">application.error.500.message</p>
+                        </div>
+                        <div class="mt-6">
+
+
+                            <a href="#"
+                                class="inline-flex items-center px-4 py-2 border border-gray-400 shadow-sm text-base font-medium rounded-md text-gray-600 bg-white hover:bg-gray-50 hover:border-gray-900 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-700 transition ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 -ml-1 h-5 w-5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                                </svg>
+                                <span th:utext="#{application.error.returnto}">application.error.returnto</span>
+                            </a>
+
+
+                        </div>
+                    </div>
+                </div>
+                <!-- END Error Content -->
+
+            </div>
+            <!-- //// END Error Section //// -->
+
+        </div>
+        <!-- END Main Content Wrapper -->
+
+
+
+    </main>
+    <!--/// END Main Content of Web Page ///-->
+
+
+
+
+
+
+
+
+
+
+
+  <!--///////////////////////-->
+  <!--/// Footer Template ///-->
+  <!--///////////////////////-->
+
+
+  <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+  <!--///////////////////////-->
+  <!--/ END Footer Template /-->
+  <!--///////////////////////-->
+
+
+
+
+
+
+
+
+
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script th:src="@{/js/menu.js}">
+
+        jQuery('#clear-filters-btn').click(function () {
+            jQuery('.table-filter').val('');
+            jQuery('input.global_filter').val('');
+            table.columns().search('').draw();
+            filterGlobal();
+            updateClearAllFiltersButtonVisibility();
+        });
+    </script>
+</body>
+
+</html>

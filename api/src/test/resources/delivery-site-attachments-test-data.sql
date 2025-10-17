@@ -1,0 +1,77 @@
+INSERT INTO WMS_DELIVERY_SITE_ATTACHMENTS (
+  DELIVERY_SITE_ATTACHMENT_ID,
+  DELIVERY_SITE_ID,
+  DELIVERY_SITE_ATTACHMENT,
+  MIME_TYPE,
+  CHARACTER_SET,
+  FILE_NAME,
+  NOTES,
+  CREATION_DATE,
+  CREATED_BY,
+  LAST_UPDATE_DATE,
+  LAST_UPDATED_BY
+) VALUES (
+  1001,
+  1,
+  X'5465737446696c6531', -- "TestFile1"
+  'application/pdf',
+  'UTF-8',
+  'test_document_1.pdf',
+  'Test attachment for site 1',
+  DATE '2024-01-01',
+  'tester1',
+  DATE '2024-01-02',
+  'tester1'
+);
+
+INSERT INTO WMS_DELIVERY_SITE_ATTACHMENTS (
+  DELIVERY_SITE_ATTACHMENT_ID,
+  DELIVERY_SITE_ID,
+  DELIVERY_SITE_ATTACHMENT,
+  MIME_TYPE,
+  CHARACTER_SET,
+  FILE_NAME,
+  NOTES,
+  CREATION_DATE,
+  CREATED_BY,
+  LAST_UPDATE_DATE,
+  LAST_UPDATED_BY
+) VALUES (
+  1002,
+  1,
+  X'5465737446696c6531', -- "TestFile2"
+  'image/png',
+  'UTF-8',
+  'site_image.png',
+  'Map image of site 2',
+  DATE '2024-03-15',
+  'tester2',
+  DATE '2024-03-16',
+  'tester2'
+);
+
+INSERT INTO WMS_DELIVERY_SITE_ATTACHMENTS (
+  DELIVERY_SITE_ATTACHMENT_ID,
+  DELIVERY_SITE_ID,
+  DELIVERY_SITE_ATTACHMENT,
+  MIME_TYPE,
+  CHARACTER_SET,
+  FILE_NAME,
+  NOTES,
+  CREATION_DATE,
+  CREATED_BY,
+  LAST_UPDATE_DATE,
+  LAST_UPDATED_BY
+) VALUES (
+  1003,
+  1,
+  X'5465737446696c6531', -- "TestFile3"
+  'application/msword',
+  'UTF-8',
+  'instructions.doc',
+  'Instructions for delivery',
+  DATE '2024-05-10',
+  'tester3',
+  DATE '2024-05-12',
+  'tester3'
+);

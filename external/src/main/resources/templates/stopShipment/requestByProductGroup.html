@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{sdpLayouts/masterLayout}">
+<body>
+	<div layout:fragment="sdpContent">
+		<script th:inline="javascript">
+		/*<![CDATA[*/
+		var productGroupsUrl = /*[[${ppeProductURL}]]*/;
+		var allVal="[(${T(ca.gc.hc.sdp.constants.Constants).PRODUCT_GROUP_ALL_VALUE})]";
+		/*]]>*/
+		</script>
+
+		<section class="alert alert-warning">
+			<h3 th:utext="#{msg.type.warning}">Warning</h3>
+			<p th:utext="#{label.stopShipment.byGrouping.description}">By
+				selecting a stop shipment by grouping means all current and future
+				products of that manufacturer will stop shipping</p>
+		</section>
+
+		<div class="wb-frmvld">
+
+			<form id="productGroupingForm"
+				th:action="@{/saveGroupingRequestToCart}"
+				th:object="${requestByProductGroupForm}" method="post">
+
+				<div class="row col-md-12 col-lg-12 col-sm-12 mrgn-tp-md">
+					<fieldset class="no-brdr">
+						<legend style="border: none;" th:utext="#{label.stopShipment.byGrouping.subTitle}">Stop shipment based on
+							product Type, Category, Size, or Quality level of the product(s)</legend>
+
+						<div class="col-md-12 col-lg-12 col-sm-12 mrgn-tp-sm well">
+							<div class="row col-md-12 col-lg-12 col-sm-12">
+								<div class="row col-md-6 col-lg-6 col-sm-12"
+									id="prodTypeContainer"></div>
+								<div class="col-md-6 col-lg-6 col-sm-12"
+									id="prodCategoryContainer"></div>
+								
+								<fieldset
+									class="mrgn-tp-md mrgn-bttm-0 well well-white no-brdr hidden"
+									id="prodOthersContainer">
+									<legend style="border: none;" id="selProdCategory"></legend>
+									<div class="row col-md-6 col-lg-6 col-sm-12"
+										id="prodManufacturerContainer"></div>
+									<div class="row col-md-12 col-lg-12 col-sm-12 checkbox">
+										<fieldset>
+											<legend th:utext="#{label.stopShipment.byGrouping.size}">Size(s)</legend>
+											<div id="prodSizeContainer"></div>
+										</fieldset>
+									</div>
+									<div class="row col-md-12 col-lg-12 col-sm-12 checkbox">
+										<fieldset>
+											<legend th:utext="#{label.stopShipment.byGrouping.quality}">Quality(s)</legend>
+											<div id="prodQualityContainer"></div>
+										</fieldset>
+									</div>
+									<div class="row col-md-12 col-lg-12 col-sm-12 checkbox">
+										<fieldset>
+											<legend th:utext="#{label.stopShipment.byGrouping.attribute}">Attribute(s)</legend>
+											<div id="prodAttributeContainer"></div>
+										</fieldset>
+									</div>
+								</fieldset>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<section class="wb-inview bar-demo text-center"
+					data-inview="bottom-bar">
+					<button class="btn btn-primary" id="proceedToReview"
+						type="submit" th:utext="#{button.proceedToReview}" disabled>Proceed
+						to review</button>
+					<button class="btn btn-primary" id="cancel" type="button"
+						th:utext="#{button.cancel}">Cancel</button>
+
+				</section>
+			</form>
+		</div>
+	</div>
+
+</body>
+
+</html>

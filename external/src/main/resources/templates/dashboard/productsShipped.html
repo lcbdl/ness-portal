@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{sdpLayouts/portalLayout}">
+
+<body>
+<div layout:fragment="content">
+  <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+  <!--/// Page Header Section ///-->
+  <div class="bg-gray-800 pb-40 md:pb-32"
+       style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+    <!--///////////////////////-->
+    <!--/// Header Template ///-->
+    <!--///////////////////////-->
+
+    <div th:insert="/menu/template_header :: template_header"></div>
+
+    <!--///////////////////////-->
+    <!--/ END Header Template /-->
+    <!--///////////////////////-->
+
+    <!--/// Page Header Section ///-->
+    <header class="pt-14 pb-8" id="bypass">
+      <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+        <div class="mb-2 md:flex md:items-center md:justify-between">
+          <!--// Left Side //-->
+          <div
+              th:replace="/includes/dashboard/breadcrumb :: breadcrumb(#{label.nav.productshipped})"></div>
+          <!--// END Left Side //-->
+          <!--// Right Side //-->
+          <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+            <div class="flex flex-col">
+
+
+              <!--/////////////////////////////////-->
+              <!--/// User Logout Menu Template ///-->
+              <!--/////////////////////////////////-->
+
+              <div th:insert="/menu/template_userlogout :: template_userlogout"></div>
+
+              <!--/////////////////////////////////-->
+              <!--/ END User Logout Menu Template /-->
+              <!--/////////////////////////////////-->
+
+
+            </div>
+
+          </div>
+          <!--// END Right Side //-->
+        </div>
+        <!-- ////////////// LOADER if required 
+        <div class="spinner">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div><br>
+        -->
+
+        <section th:replace="/includes/dashboard/tableFilter :: section"></section>
+        <div class="border border-gray-300 bg-gray-900 bg-opacity-50 p-4 shadow-lg rounded-md">
+          <div th:insert="/includes/common/ldrdark :: loadingdark"></div>
+          <fieldset class="grid grid-cols-6 md:grid-cols-9 gap-1 sm:gap-1 hidden" id="table-filter">
+            <!-- Product Type Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: productType"></div>
+            <!-- END Product Type Filter -->
+            <!-- Category Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: category"></div>
+            <!-- END Category Filter -->
+            <!-- Size Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: size"></div>
+            <!-- Size Filter -->
+            <!-- Quality Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: quality"></div>
+            <!-- END Quality Filter -->
+            <!-- Supplier Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: supplier"></div>
+            <!-- END Supplier Filter -->
+            <!-- Date Filter -->
+            <div th:replace="/includes/dashboard/dateFilter :: dateRangePicker" class="col-span-12"></div>
+            <!-- END Date Filter -->
+          </fieldset>
+        </div>
+        <div th:replace="/includes/dashboard/clearAllFilters :: clearAllFilters"></div>
+      </div>
+    </header>
+  </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+  <!--/// END Page Header Section ///-->
+  <!--/// Main Content of Web Page ///-->
+  <main class="-mt-48 md:-mt-32">
+    <!-- Table Controls -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Show Rows Control & Search Input  -->
+      <div class="flex flex-col md:flex-row sm:justify-between mb-6">
+        <div th:replace="/includes/dashboard/searchFullTable :: filterGlobal"></div>
+        <div th:replace="/includes/dashboard/downloadFullData :: download(productShipped)"></div>
+      </div><!-- END Show Rows Control & Search Input  -->
+      <!-- // Table Container // -->
+
+      <div class="bg-white rounded-lg overflow-hidden shadow-lg" id="dataTableContainer">
+
+        <div th:insert="/includes/common/ldrlight :: loadinglight"></div>
+
+		<div th:replace="/includes/dashboard/paginateSimple :: paginateData"></div>
+        <div th:replace="/includes/dashboard/tableCaption :: tableCaption"></div>
+        <table class="display hidden" id="productShipped" style="width:100%" aria-labelledby="tableCaption">
+          <caption class="sr-only">
+            <span th:text="#{label.nav.productshipped}">label.nav.productshipped</span>
+            <br>
+            <span th:text="#{msg.procurement.quantities}">msg.procurement.quantities </span>
+            <br>
+            <span th:text="#{label.datatables.ui.aria.sortable}">label.datatables.ui.aria.sortable </span>
+          </caption>
+          <thead>
+          <tr>
+            <th scope="col" th:text="#{label.datatable.ptogd}">label.datatable.ptogd</th>
+            <th scope="col" th:id="source" th:text="#{label.datatable.source}">label.datatable.source</th>
+            <th scope="col" th:id="productType" th:text="#{label.datatable.type}">label.datatable.type</th>
+            <th scope="col" th:id="category" th:text="#{label.datatable.category}">label.datatable.category</th>
+            <th scope="col" th:id="size" th:text="#{label.datatable.size}">label.datatable.size</th>
+            <th scope="col" th:id="quality" th:text="#{label.datatable.quality}">label.datatable.quality</th>
+            <th scope="col" th:id="supplier" th:text="#{label.datatable.supplier}">label.datatable.supplier</th>
+            <th scope="col" th:text="#{label.datatable.manufacturer}">label.datatable.manufacturer</th>
+            <th scope="col" th:text="#{label.datatable.model}">label.datatable.model</th>
+            <th scope="col" th:text="#{label.datatable.sku}">label.datatable.sku</th>
+            <th scope="col" th:text="#{label.datatable.lot}">label.datatable.lot</th>
+            <th scope="col" th:text="#{label.datatable.expirydate}">label.datatable.expirydate</th>
+            <th scope="col" th:text="#{label.datatable.carrier}">label.datatable.carrier</th>
+            <th scope="col" th:text="#{label.datatable.trackingid}">label.datatable.trackingid</th>
+            <th scope="col" th:id="shippedDate" th:text="#{label.datatable.shipdate}">label.datatable.shipdate</th>
+            <th scope="col" th:id="shippedUnits" th:text="#{label.datatable.unitsshipped}">label.datatable.unitsshipped</th>
+            <th scope="col" th:id="unitsPerPackage" th:text="#{label.datatable.unitspkg}">label.datatable.unitspkg</th>
+            <th scope="col" th:id="moreInfoEmptyHeader" th:utext="#{label.datatable.header.moreInfo}"></th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="rec : ${prodShipped}">
+            <td th:text="${rec.fptName}"></td>
+            <td th:text="${rec.source}"></td>
+            <td th:text="${rec.productDTO.productType}"></td>
+            <td th:text="${rec.productDTO.productCategory}"></td>
+            <td th:text="${rec.productDTO.size}"></td>
+            <td th:text="${rec.productDTO.quality}"></td>
+            <td th:text="${rec.supplier}"></td>
+            <td th:text="${rec.productDTO.manufacturer}"></td>
+            <td th:text="${rec.productDTO.modelNumber}"></td>
+            <td th:text="${rec.sku}"></td>
+            <td th:text="${rec.lot}"></td>
+            <td th:text="${rec.expiryDate}"></td>
+            <td th:text="${rec.carrier}"></td>
+            <td th:text="${rec.trackingIdentifier}"></td>
+            <td th:text="${rec.shipDate}"></td>
+            <td th:text="${rec.shipUnits}"></td>
+            <td th:text="${rec.unitsPerPackage}"></td>
+            <td></td>
+          </tr>
+          </tbody>
+        </table>
+
+
+      </div>
+    </div><!-- END Table Controls -->
+    <!-- Body Section of Page-->
+    <div class="max-w-7xl mx-auto pb-4 px-4 sm:px-6 lg:px-8">
+      <!-- END Section Contents  -->
+      <!-- Unit of Measure Notice -->
+      <div class="rounded-md bg-yellow-50 border border-yellow-100 p-4 mt-2 shadow">
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg aria-hidden="true" class="h-5 w-5 text-yellow-500" fill="currentColor"
+                 viewbox="0 0 20 20"
+                 xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                    fill-rule="evenodd"></path>
+            </svg>
+          </div>
+          <div class="ml-3 flex-1 md:flex md:justify-between">
+            <p class="text-sm text-yellow-900" th:utext="#{msg.productshipped.quantities}">
+              msg.productshipped.quantities</p>
+          </div>
+        </div>
+      </div><!-- END Unit of Measure Notice -->
+      <!-- END Body Section of Page-->
+    </div>
+  </main>
+  <!--/// END Main Content of Web Page ///-->
+
+
+  <!--///////////////////////-->
+  <!--/// Footer Template ///-->
+  <!--///////////////////////-->
+
+
+  <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+  <!--///////////////////////-->
+  <!--/ END Footer Template /-->
+  <!--///////////////////////-->
+
+  <script th:inline="javascript">
+    var messageButtonCollapserow = [[#{button.collapserow}]];
+    var messageButtonExpandrow = [[#{button.expandrow}]];
+    var messageButtonRow = [[#{button.row}]];
+    var messageMoreInfo = [[#{label.datatable.header.moreInfo}]];
+  </script>
+
+</div>
+</body>
+
+</html>

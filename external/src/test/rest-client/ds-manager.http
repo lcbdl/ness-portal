@@ -1,0 +1,39 @@
+@apiBaseUrl=http://localhost:8080/app/api
+
+### get shared calendar events /{page}/calendarEvents/status/{id}
+GET {{apiBaseUrl}}/responseHub/calendarEvents/status/1
+
+
+### get all delivery sites
+GET {{apiBaseUrl}}/delivery-sites
+Accept: application/json
+
+
+### get delivery site by id
+GET {{apiBaseUrl}}/delivery-sites/20
+Accept: application/json
+
+### find city names
+GET {{apiBaseUrl}}/delivery-sites/city-names?query=tor&top=10
+Accept: application/json
+
+### find delivery site names
+GET {{apiBaseUrl}}/delivery-sites/names?query=tor&top=10
+Accept: application/json
+
+### create a new delivery site
+POST {{apiBaseUrl}}/delivery-sites
+Accept: application/json
+Content-Type: application/json
+
+{"deliverySiteName":"sss","status":"Active","address":"sss","city":"sss","postalCode":"sss","provinceId":"51","country":"Canada","standardFreezerFlag":"N","ultraLowFlag":"N","heatingFlag":"N","coolingFlag":"N","loadingDockExists":"N","palletRackingFlag":"N","delFacilityFlag":"N","delFacilityNumber":"","activityEndDateFlag":"N","activityEndDate":"","contacts":[{"firstName":"Chuanbao","lastName":"Lu","phoneNumber":"6134155356","extension":"","email":"chuanbao.lu@gmail.com"}],"deliveryInstructions":""}
+
+### find all delivery site status
+GET {{apiBaseUrl}}/delivery-sites/status
+
+### check duplicate address
+POST {{apiBaseUrl}}/delivery-sites/duplicate
+Accept: application/json
+Content-Type: application/json
+
+{"deliverySiteName":"asdfa","status":"A","address":"220 BC Ave","address2":"","city":"Kanata","postalCode":"K2K 0C9","provinceId":"59","country":"Canada","standardFreezerFlag":"Y","ultraLowFlag":"N","heatingFlag":"N","coolingFlag":"N","loadingDockExists":"N","palletRackingFlag":"N","delFacilityFlag":"N","delFacilityNumber":"","activityEndDateFlag":"N","activityEndDate":"","contacts":[{"firstName":"Chuanbao","lastName":"Lu","phoneNumber":"6134155356","extension":"","email":"chuanbao.lu@gmail.com"}],"deliveryInstructions":"","requestorId":3,"orgId":1}

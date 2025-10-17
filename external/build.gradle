@@ -1,0 +1,187 @@
+plugins {
+	id "com.jfrog.artifactory"
+	id 'maven-publish'
+	id 'war'
+	id "com.github.node-gradle.node" version "7.1.0"
+}
+
+// pulls out properties from a global properties file
+Properties env = new Properties()
+File subPropertiesFile = new File("$projectDir/env.properties")
+subPropertiesFile.withInputStream {
+	env.load(it)
+}
+
+// define environment and application settings
+def applicationName = env.APPLICATION_NAME
+def buildNumber = env.APPLICATION_BUILD_NUMBER
+def buildDate = new Date().format('yyyy-MM-dd');
+def basePath = env.BASE_PATH
+group = env.APPLICATION_GROUP
+version = env.APPLICATION_VERSION
+def javaVersion = JavaVersion.toVersion(env.JAVA_VERSION)
+sourceCompatibility = javaVersion
+targetCompatibility = javaVersion
+compileJava.options.encoding = env.ENCODING
+
+def archiveName = "${applicationName}##${version + '.' + buildNumber}"
+
+def profiles = project.findProperty('activeProfiles') ?: System.getenv('activeProfiles')
+
+node {
+	version="22.14.0"
+	yarnVersion="1.22.22"
+	download=true
+	nodeProjectDir=file("$projectDir/src/main/frontend")
+}
+
+task deleteFrontEndDist(type: Delete) {
+	delete "$projectDir/src/main/resources/static/solidjs"
+}
+
+task yarnBuild(type: YarnTask) {
+	dependsOn(yarn_cache_clean)
+	dependsOn(yarn_install)
+	args = ["build"]
+}
+
+task copyFrontEndDist(type: Copy) {
+	dependsOn(deleteFrontEndDist)
+	dependsOn yarnBuild
+	from "$projectDir/src/main/frontend/dist"
+	into "$projectDir/src/main/resources/static/solidjs"
+}
+
+
+// configure tasks
+springBoot {
+	buildInfo() // create 'build-info.properties file in META-INF of jar/war'
+}
+
+
+test {
+	// need to be able to pass through the active profile supplied in gradle task
+	systemProperty 'spring.profiles.active', 'test'
+}
+
+// allows us to replace project and ext properties labelled with ${..} in source at build time
+// NOTE: rules for gradle expansion:
+//   - will replace ${}, which conflicts with Spring's runtime interpolation
+//   - \${} will be replaced with ${} so Spring interpolation can still work
+//   - properties can ONLY have one word, i.e. buildDate, not project.buildDate
+
+processResources {
+	dependsOn copyFrontEndDist
+	filteringCharset 'UTF-8'
+	filesMatching('messages*.properties') {
+		expand(project.properties)
+	}
+}
+ext {
+	ANDROID_MAIL_VERSION = "1.6.2" // for email capabilities
+	COMMONS_LANG_VERSION = "3.9" // required by CDTS as a transitive dep
+	COMMONS_CSV_VERSION = "1.8"
+	COMMONS_IO_VERSION = "2.11.0"
+	GSON_VERSION = "2.8.5" // for JSON support
+	TIKA_VERSION = "2.7.0"
+	GUAVA_VERSION = "31.1-jre"
+	ITEXT_PDF_VERSION = "5.5.10" // for pdfs
+	BCPROV_VERSION = "1.56" // for pdfs
+	JUNIT_VERSION = "5.3.1"
+	RESTASSURED_VERSION = '4.1.2'
+	set('springCloudVersion', "2021.0.3")
+}
+
+dependencies {
+	annotationProcessor "org.springframework.boot:spring-boot-configuration-processor"
+	annotationProcessor "org.projectlombok:lombok"
+	developmentOnly "org.springframework.boot:spring-boot-devtools"
+	implementation project(':common')
+	implementation "nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect"
+	implementation "org.apache.commons:commons-lang3:$COMMONS_LANG_VERSION"
+	implementation "org.apache.commons:commons-csv:$COMMONS_CSV_VERSION"
+	implementation "commons-io:commons-io:$COMMONS_IO_VERSION"
+	implementation "org.springframework.boot:spring-boot-starter-actuator"
+	implementation "org.springframework.boot:spring-boot-starter-cache"
+	implementation "org.springframework.boot:spring-boot-starter-security"
+	implementation "org.springframework.boot:spring-boot-starter-thymeleaf"
+	implementation "org.springframework.boot:spring-boot-starter-web"
+	implementation "org.springframework.boot:spring-boot-starter-validation"
+	implementation "com.sun.mail:android-mail:$ANDROID_MAIL_VERSION"
+	implementation "org.thymeleaf.extras:thymeleaf-extras-springsecurity5"
+	implementation "com.sun.mail:android-activation:$ANDROID_MAIL_VERSION"
+	implementation "com.itextpdf:itextpdf:$ITEXT_PDF_VERSION"
+	implementation "org.bouncycastle:bcprov-jdk15on:$BCPROV_VERSION"
+	implementation "com.google.code.gson:gson:$GSON_VERSION"
+	implementation "org.apache.tika:tika-core:$TIKA_VERSION"
+	implementation "com.google.guava:guava:$GUAVA_VERSION"
+	implementation "org.apache.httpcomponents:httpmime:4.5.10"
+	implementation 'org.apache.httpcomponents:httpclient:4.5.10'
+	implementation fileTree(include: ["*.jar"], dir: "lib")
+	implementation "jakarta.xml.bind:jakarta.xml.bind-api:2.3.2"
+	implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-xml"
+	implementation group: "org.owasp.antisamy", name: "antisamy", version: "1.7.2"
+	implementation group: 'org.json', name: 'json', version: '20190722'
+	implementation group: 'com.blueconic', name: 'browscap-java', version: '1.3.11'
+	implementation group: 'javax.inject', name: 'javax.inject', version: '1'
+	implementation('org.webjars:bootstrap:5.3.3')
+	implementation('org.webjars.npm:htmx.org:1.9.12')
+	implementation group: 'org.webjars', name: 'webjars-locator', version: '0.52'
+	implementation 'javax.validation:validation-api:2.0.1.Final'
+	implementation 'org.jacoco:org.jacoco.core:0.8.12'
+	implementation 'org.springframework.cloud:spring-cloud-starter-openfeign:3.1.9'
+	//implementation 'io.github.openfeign:feign-okhttp:13.3'
+
+	providedRuntime "org.projectlombok:lombok"
+	providedRuntime "org.springframework.boot:spring-boot-starter-tomcat"
+	testImplementation "io.rest-assured:rest-assured-all:$RESTASSURED_VERSION"
+	// easier REST testing
+	testImplementation "io.rest-assured:spring-mock-mvc:3.3.0" // test mocks
+	testImplementation("org.springframework.boot:spring-boot-starter-test") {
+		exclude group: "org.junit.vintage", module: "junit-vintage-engine"
+	}
+	testImplementation 'org.testcontainers:junit-jupiter'
+	testImplementation 'org.testcontainers:oracle-xe'
+	testImplementation 'io.rest-assured:rest-assured:4.4.0'
+	testImplementation 'io.rest-assured:xml-path:4.2.0'
+	testImplementation("io.orange-buffalo:testcontainers-playwright:0.11.8")
+	testImplementation 'org.jacoco:org.jacoco.agent:0.8.12'
+
+
+
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+	}
+}
+
+
+publishing {
+	publications {
+		maven(MavenPublication) {
+			from components.web
+		}
+	}
+}
+
+artifactory {
+	contextUrl = "https://jack.hc-sc.gc.ca/artifactory/"
+	publish {
+		repository {
+			repoKey = 'gradle-local'
+		}
+
+		defaults {
+			publications('maven')
+			publishArtifacts = true
+			publishPom = true
+		}
+	}
+}
+
+bootBuildImage{
+	imageName='external:latest'
+	//dockerfile file('Dockerfile')
+}

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{sdpLayouts/portalLayout}">
+
+<body>
+<div layout:fragment="content">
+  <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+  <!--/// Page Header Section ///-->
+  <div class="bg-gray-800 pb-40 md:pb-32"
+       style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+    <!--///////////////////////-->
+    <!--/// Header Template ///-->
+    <!--///////////////////////-->
+
+    <div th:insert="/menu/template_header :: template_header"></div>
+
+    <!--///////////////////////-->
+    <!--/ END Header Template /-->
+    <!--///////////////////////-->
+
+    <!--/// Page Header Section ///-->
+    <header class="pt-14 pb-2" id="bypass">
+      <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+        <div class="mb-2 md:flex md:items-center md:justify-between">
+          <!--// Left Side //-->
+          <div class="flex-1 min-w-0">
+            <!-- Header Text -->
+            <h1 class="mb-2 text-3xl font-medium leading-7 text-white sm:text-4xl sm:truncate"><span
+                th:utext="#{msg.home.title}">msg.home.title</span> <span th:utext="${ptOgd}">[PT/OGD]</span>
+            </h1>
+            <p class="mt-6 text-lg text-gray-400"><span th:utext="#{msg.home.welcome}">msg.home.welcome</span>
+            </p>
+            <p class="text-sm mt-1 text-gray-400" th:utext="#{msg.home.subtext}">
+              msg.home.subtext</p>
+            <!-- END Header Text -->
+          </div>
+          <!--// END Left Side //-->
+          <!--// Right Side //-->
+          <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+            <div class="flex flex-col">
+
+              <!--/////////////////////////////////-->
+              <!--/// User Logout Menu Template ///-->
+              <!--/////////////////////////////////-->
+
+              <div th:insert="/menu/template_userlogout :: template_userlogout"></div>
+
+              <!--/////////////////////////////////-->
+              <!--/ END User Logout Menu Template /-->
+              <!--/////////////////////////////////-->
+
+            </div>
+
+          </div>
+          <!--// END Right Side //-->
+        </div>
+        <!-- ////////////// LOADER if required 
+        <div class="spinner">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div><br>
+        -->
+
+      </div>
+    </header>
+  </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+  <!--/// END Page Header Section ///-->
+  <!--/// Main Content of Web Page ///-->
+  <main class="-mt-24 pb-8">
+    <div>
+      <span aria-live="polite" id="current_requestor_id" th:attr="data-current_requestor_id=${crid}"></span>
+      <span aria-live="polite" id="home_requestor_id" th:attr="data-home_requestor_id=${homeJurisdiction?.code}"></span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Main 2 column grid -->
+      <div class="grid grid-cols-1 gap-4 items-start lg:grid-cols-3 lg:gap-8">
+        <!-- Left column -->
+        <div class="grid grid-cols-1 gap-4 lg:col-span-2">
+
+
+          <section aria-labelledby="table_heading"
+                   class="bg-white overflow-hidden shadow-md rounded-lg divide-y divide-gray-200">
+            <div class="px-4 py-5 sm:px-6 lg:bg-gray-50 flex flex-row justify-between">
+              <!-- Content goes here -->
+
+
+              <div class="flex">
+                <h2 id="table_heading" class="text-lg leading-6 font-medium text-gray-900"
+                    th:utext="#{msg.home.totalshippedtitle}">msg.home.totalshippedtitle
+                </h2>
+              </div>
+
+              <div class="flex">
+                <span class="text-base text-gray-600"
+                      th:utext="#{msg.home.asof}">msg.home.asof</span> <span
+                  class="font-medium ml-2"
+                  th:utext="${#dates.format(#dates.createNow(), 'MMM dd yyyy')}"> </span>
+              </div>
+
+
+            </div>
+
+            <figure class="px-4 py-5 sm:px-6 relative">
+              <div class="absolute top left z-10 w-full h-full -ml-4 -mt-5 sm:-ml-6"
+                   id="flat-chart"></div>
+              <div aria-hidden="true">
+                <div id="chart"><!-- CHART VISUAL WILL BE HERE --></div>
+              </div>
+              <figcaption class="sr-only">
+                <p th:utext="#{chart.figure.caption}">Interactive chart displaying Total Shipped
+                  Product by the National Emergency Strategic Stockpile. The bar chart displays unit
+                  quantities per product category, and is grouped by shipment origin of either Bulk
+                  procurement, RFA, or Donations. Chart data is avaiable in the table below.</p>
+              </figcaption>
+            </figure>
+
+
+            <div
+                class="px-4 py-3 sm:px-6 sm:py-3 bg-gray-50 flex flex-row justify-between items-center flex-wrap md:flex-nowrap">
+
+              <div class="flex flex-row items-center mr-4">
+
+                <span id="productTypeFilterInHomePage"></span>
+
+              </div>
+
+              <div>
+
+                <div id="outside" class="text-sm text-gray-696969 flex"></div>
+
+              </div>
+
+            </div>
+
+            <div class="px-4 py-2 overflow-x-auto">
+              <!-- Content goes here -->
+
+
+              <div th:insert="/includes/common/skeleLoaderSM :: skeleLoaderSM"></div>
+              <div id="dataTableContainer" class="hidden">
+                <div th:replace="/includes/dashboard/tableCaption :: tableCaption"></div>
+                <table id="totalShipped-table" aria-labelledby="tableCaption">
+                  <caption th:text="#{msg.home.totalshippedtitle}" class="sr-only">
+                    msg.home.totalshippedtitle
+                  </caption>
+                  <thead>
+                  <tr>
+                    <th th:text="#{label.datatable.type}">label.datatable.type</th>
+                    <th th:text="#{label.datatable.bp}">label.datatable.bp</th>
+                    <th th:text="#{label.datatable.rfa}">label.datatable.rfa</th>
+                    <th th:text="#{label.datatable.donations}">label.datatable.donations</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr th:each="rec : ${totalShipped}">
+                    <td th:text="${rec.productDTO.productType}"></td>
+                    <td th:text="${rec.bp}"></td>
+                    <td th:text="${rec.rfa}"></td>
+                    <td th:text="${rec.donation} == null ? '0' : ${rec.donation}"></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+
+
+            </div>
+          </section>
+
+
+        </div>
+
+        <!-- Right column -->
+        <div class="grid grid-cols-1 gap-4 order-first lg:order-last">
+
+
+          <!-- Quick links-->
+
+          <section aria-labelledby="quick_links_heading"
+                   class="bg-white overflow-hidden shadow rounded-lg divide-y divide-yellow-200">
+            <div class="px-4 py-5 sm:px-6 bg-yellow-100">
+              <!-- Content goes here -->
+              <h2 id="quick_links_heading" class="text-lg leading-6 font-medium text-gray-900"
+                  th:utext="#{msg.home.announcementstitle}">msg.home.announcementstitle</h2>
+            </div>
+            <div class="px-4 py-5 sm:p-6 bg-yellow-50">
+              <div class="flow-root">
+                <ul class="-my-5 divide-y divide-yellow-100">
+                  <li class="py-5" th:each="announcement: ${dashboardKpis.announcements}">
+                    <div class="relative focus-within:ring-2 focus-within:ring-cyan-500">
+                      <h3 class="text-sm font-semibold text-gray-800"
+                          th:text="${announcement.announcementTitle}">
+                        [Heading_text]
+                      </h3>
+                      <p class="mt-1 text-sm text-gray-600 line-clamp-2"
+                         th:text="${announcement.announcementText}">
+                        [Body_text]
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+
+          <!-- Statistics -->
+
+          <section>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5">
+
+
+              <div
+                  class="bg-green-50 border border-green-100 overflow-hidden shadow rounded-lg flex flex-wrap content-center">
+                <div class="p-5">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                      <svg class="flex-shrink-0 h-12 w-12 text-green-900 opacity-80"
+                           aria-hidden="true"
+                           focusable="false" data-prefix="fal" data-icon="truck" role="img"
+                           xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+                        <path fill="currentColor"
+                              d="M624 224H480V16c0-8.8-7.2-16-16-16H176c-8.8 0-16 7.2-16 16v208H16c-8.8 0-16 7.2-16 16v256c0 8.8 7.2 16 16 16h608c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16zm-176 32h64v62.3l-32-10.7-32 10.7V256zM352 32v62.3l-32-10.7-32 10.7V32h64zm-160 0h64v106.7l64-21.3 64 21.3V32h64v192H192V32zm0 224v62.3l-32-10.7-32 10.7V256h64zm-160 0h64v106.7l64-21.3 64 21.3V256h80v224H32V256zm576 224H336V256h80v106.7l64-21.3 64 21.3V256h64v224z"
+                              class=""></path>
+                      </svg>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+
+                      <span class="text-sm font-medium text-green-700 truncate"
+                            th:utext="#{msg.home.productsshippedtitle}">msg.home.productsshippedtitle</span>
+
+                      <span class="text-3xl font-medium text-green-900"
+                            th:text="${dashboardKpis.productsShipped}"> </span>
+
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                      <svg class="flex-shrink-0 h-12 w-12 text-green-700 opacity-80"
+                           aria-hidden="true"
+                           focusable="false" data-prefix="fal" data-icon="truck" role="img"
+                           xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+                        <path fill="currentColor"
+                              d="M632 384h-24V275.9c0-16.8-6.8-33.3-18.8-45.2l-83.9-83.9c-11.8-12-28.3-18.8-45.2-18.8H416V78.6c0-25.7-22.2-46.6-49.4-46.6H49.4C22.2 32 0 52.9 0 78.6v290.8C0 395.1 22.2 416 49.4 416h16.2c-1.1 5.2-1.6 10.5-1.6 16 0 44.2 35.8 80 80 80s80-35.8 80-80c0-5.5-.6-10.8-1.6-16h195.2c-1.1 5.2-1.6 10.5-1.6 16 0 44.2 35.8 80 80 80s80-35.8 80-80c0-5.5-.6-10.8-1.6-16H632c4.4 0 8-3.6 8-8v-16c0-4.4-3.6-8-8-8zM460.1 160c8.4 0 16.7 3.4 22.6 9.4l83.9 83.9c.8.8 1.1 1.9 1.8 2.8H416v-96h44.1zM144 480c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm63.6-96C193 364.7 170 352 144 352s-49 12.7-63.6 32h-31c-9.6 0-17.4-6.5-17.4-14.6V78.6C32 70.5 39.8 64 49.4 64h317.2c9.6 0 17.4 6.5 17.4 14.6V384H207.6zM496 480c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm0-128c-26.1 0-49 12.7-63.6 32H416v-96h160v96h-16.4c-14.6-19.3-37.5-32-63.6-32z"
+                              class=""></path>
+                      </svg>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                      <dl class="flex flex-col items-start">
+                        <dt class="text-sm font-medium text-gray-500 truncate max-w-full"
+                            th:utext="#{msg.home.shipmentstitle}">msg.home.shipmentstitle
+                        </dt>
+                        <dd>
+                          <div class="text-3xl font-medium text-gray-900"
+                               th:text="${dashboardKpis.shipmentsInLast30Days}">
+                            [#ofSHIPMENTS]
+                          </div>
+                        </dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-green-700 px-5 py-3">
+                  <div class="text-sm">
+                    <a th:href="@{#{DASHBOARD_PRODUCTS_SHIPPED_URL_MAPPING}(crid=${crid})}"
+                       class="font-medium text-green-50 hover:text-white flex flex-row rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-green-700 focus:ring-white transition ease-in-out">
+                      <span th:utext="#{msg.home.shipmentslink}">msg.home.shipmentslink</span>
+                      <svg class="ml-2 pt-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                           viewBox="0 0 20 20"
+                           fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                              d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                              clip-rule="evenodd"></path>
+
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                      <svg class="flex-shrink-0 h-12 w-12 text-yellow-700 opacity-80"
+                           aria-hidden="true"
+                           focusable="false" data-prefix="fal" data-icon="truck" role="img"
+                           xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+                        <path fill="currentColor"
+                              d="M100.4 414.6l213.4-68.2c16.8-5.4 26.1-23.4 20.7-40.2L276 123.3c-5.4-16.9-23.5-26.2-40.2-20.8L22.5 170.7C5.7 176-3.7 194 1.7 210.9l58.4 182.9c5.3 16.6 23.2 26.2 40.3 20.8zm53.7-252.4l19.5 61-30.4 9.8-19.5-61 30.4-9.8zm-61 19.5l29.3 91.4 91.4-29.2-29.2-91.4 60.9-19.5L304 315.9 90.6 384.1 32.2 201.2l60.9-19.5zM416 32h224V0H416c-35.3 0-64 28.7-64 64v307.9L5.9 480.8c-4.3 1.2-6.8 5.6-5.6 9.8L4.5 506c1.2 4.3 5.6 6.8 9.8 5.6L367.2 400H416c0 61.9 50.1 112 112 112s112-50.1 112-112-50.1-112-112-112c-50.6 0-92.8 33.9-106.7 80H384V64c0-17.6 14.4-32 32-32zm112 288c44.1 0 80 35.9 80 80s-35.9 80-80 80-80-35.9-80-80 35.9-80 80-80z"
+                              class=""></path>
+                      </svg>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                      <dl class="flex flex-col items-start">
+                        <dt class="text-sm font-medium text-gray-500 truncate max-w-full"
+                            th:utext="#{msg.home.allocationstitle}">msg.home.allocationstitle
+                        </dt>
+                        <dd>
+                          <div class="text-3xl font-medium text-gray-900"
+                               th:text="${dashboardKpis.upcomingAllocations}">[#ofAllocations]
+                          </div>
+                        </dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-yellow-700 px-5 py-3">
+                  <div class="text-sm">
+                    <a th:href="@{#{DASHBOARD_CURRENT_ALLOCATIONS_URL_MAPPING}(crid=${crid})}"
+                       class="font-medium text-yellow-50 hover:text-white flex flex-row rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-yellow-700 focus:ring-white transition ease-in-out">
+                      <span th:utext="#{msg.home.allocationslink}">msg.home.allocationslink</span>
+                      <svg class="ml-2 pt-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                           viewBox="0 0 20 20"
+                           fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                              d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                              clip-rule="evenodd"></path>
+
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                      <svg class="flex-shrink-0 h-10 w-10 text-red-600 opacity-80"
+                           aria-hidden="true" focusable="false"
+                           data-prefix="fal" data-icon="truck" role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewBox="0 80 640 640">
+                        <path fill="currentColor"
+                              d="M470.953 278.764l-32.13-96.199c-6.216-18.743-23.715-31.365-43.51-31.365H94.286c-19.794 0-37.293 12.622-43.509 31.365L2.391 327.724C.861 332.409 0 337.286 0 342.259V594.9c0 25.34 20.56 45.9 45.9 45.9h382.5c101.362 0 183.6-82.237 183.6-183.6 0-86.732-60.244-159.216-141.047-178.436zM260.1 181.8h135.213c6.599 0 12.432 4.208 14.535 10.423l27.253 81.759c-2.868-.096-5.737-.478-8.701-.478-54.315 0-102.988 23.715-136.553 61.2H260.1V181.8zM79.751 192.223c2.104-6.216 7.937-10.423 14.535-10.423H229.5v153H32.226l47.525-142.577zM45.9 610.2c-8.415 0-15.3-6.885-15.3-15.3V365.4h238.967c-15.683 27.062-24.767 58.332-24.767 91.8 0 63.877 32.704 120.104 82.237 153H45.9zm382.255.411c-84.53 0-153.055-68.525-153.055-153.056S343.625 304.5 428.155 304.5s153.056 68.525 153.056 153.056-68.525 153.055-153.056 153.055z">
+                        </path>
+                        <path fill="currentColor"
+                              d="M502.251 394.709l-11.357-11.359c-3.134-3.133-8.225-3.133-11.358 0L428.4 434.475l-51.125-51.125c-3.133-3.133-8.225-3.133-11.358 0l-11.356 11.359c-3.134 3.133-3.134 8.223 0 11.357l51.114 51.135-51.125 51.125c-3.133 3.133-3.133 8.225 0 11.357l11.357 11.357c3.134 3.133 8.225 3.133 11.358 0l51.135-51.115 51.125 51.125c3.133 3.133 8.225 3.133 11.357 0l11.358-11.357c3.133-3.133 3.133-8.225 0-11.357l-51.115-51.135 51.125-51.125c3.134-3.142 3.134-8.226.001-11.367z">
+                        </path>
+                      </svg>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                      <dl class="flex flex-col items-start">
+                        <dt class="text-sm font-medium text-gray-500 truncate max-w-full"
+                            th:utext="#{msg.home.stopshipmentstitle}">msg.home.stopshipmentstitle
+                        </dt>
+                        <dd>
+                          <div class="text-3xl font-medium text-gray-900"
+                               th:text="${dashboardKpis.activeStopShipments}">
+                            [#ofStopShipments]
+                          </div>
+                        </dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-red-700 px-5 py-3">
+                  <div class="text-sm">
+                    <a th:href="@{#{DASHBOARD_STOP_SHIPMENTS_URL_MAPPING}(crid=${crid})}"
+                       class="font-medium text-red-50 hover:text-white flex flex-row rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-red-700 focus:ring-white transition ease-in-out">
+                      <span
+                          th:utext="#{msg.home.stopshipmentslink}">msg.home.stopshipmentslink</span>
+                      <svg class="ml-2 pt-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                           viewBox="0 0 20 20"
+                           fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                              d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                              clip-rule="evenodd"></path>
+
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+
+          </section>
+
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <!--/// END Main Content of Web Page ///-->
+
+
+  <!--///////////////////////-->
+  <!--/// Footer Template ///-->
+  <!--///////////////////////-->
+
+
+  <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+  <!--///////////////////////-->
+  <!--/ END Footer Template /-->
+  <!--///////////////////////-->
+
+
+  <!-- CUSTOM JAVASCRIPT -->
+  <script th:inline="javascript">
+    TABLE_ID = "totalShipped";
+    jQuery.extend( jQuery.fn.dataTableExt.oSort, {
+        "numeric-comparator-pre": function ( a ) {
+        	var n = a.replace(/\s/g,'').replace(/\,/g, "").replace(/&nbsp;/g, '');
+            return parseFloat( n );
+        },
+
+        "numeric-comparator-asc": function ( a, b ) {
+            return ((a < b) ? -1 : ((a > b) ? 1 : 0));
+        },
+
+        "numeric-comparator-desc": function ( a, b ) {
+            return ((a < b) ? 1 : ((a > b) ? -1 : 0));
+        }
+    } );
+    
+    jQuery(document).ready(function () {
+    	jQuery('#skeleLoaderSM').remove();
+    	jQuery('#dataTableContainer').removeClass('hidden');
+      var table = jQuery('#example').DataTable({
+        initComplete: function () {
+          var column = this.api().column(2);
+          var select = jQuery('<select><option value=""></option></select>')
+            .appendTo(jQuery('#productType').empty().append('<b>vlaod</b>'))
+
+            .on('change', function () {
+              var val = jQuery.fn.dataTable.util.escapeRegex(
+                jQuery(this).val()
+              );
+              column
+                .search(val ? '^' + val + '$' : '', true, false)
+                .draw();
+
+            });
+          column.data().unique().sort().each(function (d, j) {
+            select.append('<option value="' + d + '">' + d + '</option>');
+          });
+        }
+      });
+
+
+    });
+
+    // Handle escape key
+    document.onkeydown = function (evt) {
+      evt = evt || window.event;
+      var isEscape = false;
+      if ("key" in evt) {
+        isEscape = (evt.key === "Escape" || evt.key === "Esc");
+      } else {
+        isEscape = (evt.keyCode === 27);
+      }
+
+      // If the ESC button is pressed, hide all the flyout menus.
+      if (isEscape) {
+        jQuery('.flyout').addClass('hidden');
+        jQuery('.flyout-btn').blur();
+        jQuery('.flyout-btn').attr('aria-expanded','false');
+      }
+    };
+
+
+    jQuery('#clear-filters-btn').click(function () {
+      jQuery('.table-filter').val('');
+      jQuery('input.global_filter').val('');
+      table.columns().search('').draw();
+      filterGlobal();
+      updateClearAllFiltersButtonVisibility();
+    });
+
+
+    let draw = false;
+
+    init();
+
+    /**
+     * FUNCTIONS
+     */
+
+    function init() {
+      // initialize DataTables
+      const table = jQuery("#totalShipped-table").DataTable({
+      
+      
+      
+       "language": {
+          "emptyTable": "[(#{label.datatables.ui.emptyTable})]",
+          "info": "[(#{label.datatables.ui.info})]",
+          "infoEmpty": "[(#{label.datatables.ui.infoEmpty})]",
+          "infoFiltered": "[(#{label.datatables.ui.infoFiltered})]",
+          "search": "[(#{label.datatables.ui.search})]",
+          "lengthMenu": "[(#{label.datatables.ui.lengthMenu})]",
+          "loadingRecords": "[(#{label.datatables.ui.loadingRecords})]",
+          "processing": "[(#{label.datatables.ui.processing})]",
+          "search": "[(#{label.datatables.ui.search})]",
+          "zeroRecords": "[(#{label.datatables.ui.zeroRecords})]",
+          "paginate": {
+            "first": "[(#{label.datatables.ui.paginate.first})]",
+            "last": "[(#{label.datatables.ui.paginate.last})]",
+            "next": "[(#{label.datatables.ui.paginate.next})]",
+            "previous": "[(#{label.datatables.ui.paginate.previous})]"
+          },
+          "aria": {
+            "sortAscending": "[(#{label.datatables.ui.aria.sortAscending})]",
+            "sortDescending": "[(#{label.datatables.ui.aria.sortDescending})]"
+          },
+          "thousands": thousandsSeparator,
+        },
+      
+    
+        "columnDefs": [
+          {
+            className: 'text-left',
+            targets: ["_all"]
+          },
+          { type: 'numeric-comparator', targets: [1,2,3] }
+          /*{
+            render: function(data, type) {
+              if (type == 'display') return data;
+              return parseInt(data.replace(/,/g, '').replace(/&nbsp;/g, ''));
+            },
+            targets: [1,2,3]
+          }*/
+        ],
+
+
+        "order": [
+          [1, "desc"]
+        ],
+        pageLength: 10,
+        "dom": '<"top">rt<"bottom"lp><"clear"i>',
+
+        initComplete: function () {
+
+          var column = this.api().column(0);
+          var select = jQuery('<select id="productType-filter"><option value="">All</option></select>')
+            .appendTo(jQuery('#productTypeFilterInHomePage').empty().append('<label for="productType-filter">[(#{label.filter.prodtypefilter})]</label>'))
+            .on('change', function () {
+              var val = jQuery.fn.dataTable.util.escapeRegex(
+                jQuery(this).val()
+              );
+              column
+                .search(val ? '^' + val + '$' : '', true, false)
+                .draw();
+
+            });
+            jQuery("#totalShipped-table_info").html(jQuery("#totalShipped-table_info").html().replace(/_FOLDER_/g, ""));
+            jQuery('#totalShipped-table_info').appendTo(jQuery('#outside')) // This places the table info outside of the wrapper
+            
+          column.data().unique().sort().each(function (d, j) {
+            select.append('<option value="' + d + '">' + d + '</option>');
+          });
+
+        }
+      });
+      // get table data
+      const tableData = getTableData(table);
+      // create Highcharts
+      createHighcharts(tableData);
+      // table events
+      setTableEvents(table);
+    }
+
+    function getTableData(table) {
+      const dataArray = [],
+        productTypeArray = [],
+        bpArray = [],
+        rfaArray = [];
+        donationsArray = [];
+
+      // loop table rows
+      table.rows({
+        search: "applied"
+      }).every(function () {
+        const data = this.data();
+        productTypeArray.push(data[0]);
+        bpArray.push(parseInt(data[1].replace(/\s/g,'').replace(/\,/g, "").replace(/&nbsp;/g, '')));
+        rfaArray.push(parseInt(data[2].replace(/\s/g,'').replace(/\,/g, "").replace(/&nbsp;/g, '')));
+        if (data[3] === null) donationsArray.push(0);
+        else donationsArray.push(parseInt(data[3].replace(/\s/g,'').replace(/\,/g, "").replace(/&nbsp;/g, '')));
+      });
+
+      // store all data in dataArray
+      dataArray.push(productTypeArray, bpArray, rfaArray, donationsArray);
+
+      return dataArray;
+    }
+
+
+
+    function createHighcharts(data) {
+      Highcharts.setOptions({
+        lang: {
+          thousandsSep: thousandsSeparator
+        },
+        chart: {
+          style: {
+            fontFamily: 'system-ui'
+          }
+        }
+      });
+
+      Highcharts.chart("chart", {
+    accessibility:{
+    	enabled:false
+    },
+    title: {
+      text: "[(#{msg.home.totalshippedtitle})]"
+    },
+    subtitle: {
+      text: "[(#{label.ness})]"
+    },
+    xAxis: [
+      {
+        categories: data[0],
+        labels: {
+          rotation: -45
+        }
+      }
+    ],
+    yAxis: 
+      {
+        // first yaxis
+        title: {
+          text: "[(#{chart.home.yaxis})]"
+        },
+        tickAmount: 8
+        
+      },
+    series: [
+      {
+        name:"[(#{ label.datatable.bp})]",
+        color: "#3B82F6",
+        type: "column",
+        data: data[1],
+        tooltip: {
+          valueSuffix: " [(#{chart.home.units})]"
+        }
+      },
+        {
+        name: "[(#{label.datatable.rfa})]",
+        color: {
+          pattern: {
+            path: {
+              d: "M 0 0 L 5 5 M 4.5 -0.5 L 5.5 0.5 M -0.5 4.5 L 0.5 5.5",
+              strokeWidth: 2,
+            },
+            color: "#B053B2",
+            width: 5,
+            height: 5,
+            patternTransform: "scale(1.4 1.4)",
+          }
+        },
+        type: "column",
+        data: data[2],
+        tooltip: {
+          valueSuffix: " [(#{chart.home.units})]"
+        }
+      },
+        {
+        name: "[(#{label.datatable.donations})]",
+        color: {
+          pattern: {
+            path: "M 2 0 L 2 5 M 4 0 L 4 5",
+            color: "#EF1D06",
+            width: 5,
+            height: 5,
+            patternTransform: "scale(1.4 1.4)",
+          }
+        },
+        type: "column",
+        data: data[3],
+        tooltip: {
+          valueSuffix: " [(#{chart.home.units})]"
+        }
+      }
+    ],
+    plotOptions: {
+      column: {
+        stacking: 'normal',
+        dataLabels: {
+          enabled: false
+        }
+      }
+    },
+    tooltip: {
+      shared: true
+    },
+    legend: {
+    	width: 200,
+        layout: "vertical",
+        borderWidth: 2,
+        margin: 30,
+        shadow: false
+    },
+    credits: {
+      enabled: false
+    },
+    noData: {
+      style: {
+        fontSize: "16px"
+      }
+    }
+  });
+}
+
+
+    function setTableEvents(table) {
+      // listen for page clicks
+      table.on("page", () => {
+        draw = true;
+      });
+
+      // listen for updates and adjust the chart accordingly
+      table.on("draw", () => {
+        jQuery("#totalShipped-table_info").html(jQuery("#totalShipped-table_info").html().replace(/_FOLDER_/g, ""));
+        if (draw) {
+          draw = false;
+        } else {
+          const tableData = getTableData(table);
+          createHighcharts(tableData);
+        }
+      });
+    }
+
+
+
+  </script>
+</div>
+</body>
+
+</html>

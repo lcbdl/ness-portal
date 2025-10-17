@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{sdpLayouts/portalLayout}"
+>
+  <body>
+    <div layout:fragment="content">
+      <a class="skip-main" href="#bypass" th:utext="#{label.bypass}"
+        >label.bypass</a
+      >
+      <!--/// Page Header Section ///-->
+      <div
+        class="bg-gray-800 pb-40 md:pb-32"
+        th:style="'background: #1c2534; background-image: url('+@{/img/ness_rays.svg}+'); background-image: url('+@{/img/ness_rays.svg}+'), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;'"
+      >
+        <!--///////////////////////-->
+        <!--/// Header Template ///-->
+        <!--///////////////////////-->
+
+        <div th:insert="/menu/template_header :: template_header"></div>
+
+        <!--///////////////////////-->
+        <!--/ END Header Template /-->
+        <!--///////////////////////-->
+
+        <!--/// Page Header Section ///-->
+        <div
+          th:insert="/assistanceRequest/rfaCommon :: headerText (name=#{label.rfa-contactInformation.text})"
+        ></div>
+      </div>
+      <!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+      <!--/// END Page Header Section ///-->
+      <!--/// Main Content of Web Page ///-->
+      <main class="-mt-32">
+        <div
+          th:replace="/includes/dashboard/paginateSimple :: paginateData"
+        ></div>
+
+        <!-- Main Content Wrapper  -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+            <!-- Header -->
+            <div
+              th:insert="/assistanceRequest/rfaCommon :: tabBold (tabOneActive=false,tabTwoActive=true,tabThreeActive=false,tabFourActive=false)"
+            ></div>
+            <!-- END Header -->
+            <section
+              id="contactinformation"
+              class="max-w-7xl mx-auto py-5 px-4 divide-y divide-gray-200 sm:px-6 lg:py-8 lg:px-8 show"
+            >
+              <div class="">
+                <form
+                  id="contactInformationForm"
+                  th:action="@{/contactInformationPost}"
+                  th:object="${contactInformationForm}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="space-y-8 divide-y divide-gray-200"
+                >
+                  <!-- Contact Info Form Start -->
+                  <div
+                    id="pg3ContactInfoErrorMsg"
+                    class="pb-3"
+                    hidden
+                    th:if="${formHasError == null}"
+                  >
+                    <h2
+                      class="text-lg font-medium text-gray-900"
+                      th:utext="#{label.rfa.pg3ContactInfoErrorMsg}"
+                    >
+                      The form could not be submitted because the following
+                      errors were found
+                    </h2>
+                    <ul
+                      id="error-list"
+                      class="list-disc list-inside text-red-700 font-light"
+                    ></ul>
+                  </div>
+                  <div
+                    id="pg3ContactInfoErrorMsg"
+                    class="pb-3"
+                    th:if="${formHasError != null && formHasError} or *{fileScanError}"
+                  >
+                    <h2
+                      class="text-lg font-medium text-gray-900"
+                      th:utext="#{label.rfa.pg3ContactInfoErrorMsg}"
+                    >
+                      The form could not be submitted because the following
+                      errors were found
+                    </h2>
+                    <ul
+                      id="error-list"
+                      class="list-disc list-inside text-red-700 font-light"
+                    >
+                      <li
+                        for="pre-questions-yes-li"
+                        th:if="${predeterminedQuestions_message != null}"
+                      >
+                        <a
+                          href="#pre-questions-yes"
+                          th:utext="${predeterminedQuestions_message}"
+                        ></a>
+                      </li>
+                      <li
+                        for="requested-date-li"
+                        th:if="${suppliesRequestForDate_message != null}"
+                      >
+                        <a
+                          href="#requested-date"
+                          th:utext="${suppliesRequestForDate_message}"
+                        ></a>
+                      </li>
+                      <li for="live-date-li" th:if="${rfaDate_message != null}">
+                        <a href="#live-date" th:utext="${rfaDate_message}"></a>
+                      </li>
+                      <li
+                        for="provincial-authority-li"
+                        th:if="${provincialAuthority_message != null}"
+                      >
+                        <a
+                          href="#provincial-authority"
+                          th:utext="${provincialAuthority_message}"
+                        ></a>
+                      </li>
+                      <li
+                        for="requestor-li"
+                        th:if="${requestorName_message != null}"
+                      >
+                        <a
+                          href="#requestor"
+                          th:utext="${requestorName_message}"
+                        ></a>
+                      </li>
+                      <li
+                        for="authority-li"
+                        th:if="${requestorAuthority_message != null}"
+                      >
+                        <a
+                          href="#authority"
+                          th:utext="${requestorAuthority_message}"
+                        ></a>
+                      </li>
+                      <li
+                        for="email-li"
+                        th:if="${requestorEmailAddress_message != null}"
+                      >
+                        <a
+                          href="#email"
+                          th:utext="${requestorEmailAddress_message}"
+                        ></a>
+                      </li>
+                      <li
+                        for="phone-number-li"
+                        th:if="${requestorPhoneNumber_message != null}"
+                      >
+                        <a
+                          href="#phone-number"
+                          th:utext="${requestorPhoneNumber_message}"
+                        ></a>
+                      </li>
+                      <li for="name-li" th:if="${deliveryName_message != null}">
+                        <a href="#name" th:utext="${deliveryName_message}"></a>
+                      </li>
+                      <li
+                        for="phone-delivery-li"
+                        th:if="${deliveryPhoneNumber_message != null}"
+                      >
+                        <a
+                          href="#phone-delivery"
+                          th:utext="${deliveryPhoneNumber_message}"
+                        ></a>
+                      </li>
+                      <li
+                        for="street-number-li"
+                        th:if="${streetNumber_message != null}"
+                      >
+                        <a
+                          href="#street-number"
+                          th:utext="${streetNumber_message}"
+                        ></a>
+                      </li>
+                      <li
+                        for="street-name-li"
+                        th:if="${streetName_message != null}"
+                      >
+                        <a
+                          href="#street-name"
+                          th:utext="${streetName_message}"
+                        ></a>
+                      </li>
+                      <li for="city-li" th:if="${city_message != null}">
+                        <a href="#city" th:utext="${city_message}"></a>
+                      </li>
+                      <li for="province-li" th:if="${province_message != null}">
+                        <a href="#province" th:utext="${province_message}"></a>
+                      </li>
+                      <li
+                        for="postal-code-li"
+                        th:if="${postalCode_message != null}"
+                      >
+                        <a
+                          href="#postal-code"
+                          th:utext="${postalCode_message}"
+                        ></a>
+                      </li>
+                      <li
+                        for="Specifications-li"
+                        th:if="${deliverySpecification_message != null}"
+                      >
+                        <a
+                          href="#Specifications"
+                          th:utext="${deliverySpecification_message}"
+                        ></a>
+                      </li>
+                    </ul>
+                    <ul
+                      th:if="*{fileScanError}"
+                      th:each="fileUUID, is : *{fileUUIDs}"
+                      class="list-disc list-inside text-red-700 font-light"
+                    >
+                      <li
+                        th:if="${fileUUID == 'null'}"
+                        th:utext="#{error.msg.rfa.contactinfo.file.not.attached(*{fileNames[__${is.index}__]})}"
+                      >
+                        Virus Found in uploaded files. Please re-select files
+                        for upload.
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- div th:if="${areFilesClean} == false" id="pg3ContactInfoVirusMsg" class="pb-3">
+                    <div class="bg-yellow-300 p-4" th:text="#{label.rfa.contactinfo.message4}">
+                      Virus Found in uploaded files. Please re-select files for upload.
+                    </div>
+                  
+                  </div-->
+                  <!-- div th:if="${clamAVOnline} == false" id="pg3ContactInfoFileServerMsg" class="pb-3">
+                  <div class="bg-yellow-300 p-4" th:text="#{label.rfa.contactinfo.message5}">
+                    Unable to access File Server!
+                  </div>
+                </div -->
+                  <div class="">
+                    <div class="space-y-8">
+                      <div>
+                        <h3
+                          class="text-lg leading-6 font-medium text-gray-900"
+                          th:text="#{label.rfa.contactinfo.prescreening}"
+                        >
+                          Pre-Screening Questions
+                        </h3>
+                        <p
+                          class="mt-1 text-sm text-red-600"
+                          th:text="#{label.rfa.contactinfo.required}"
+                        >
+                          * Required Field
+                        </p>
+                      </div>
+
+                      <div class="grid grid-cols-10 gap-7">
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="pre-questions-yes"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.message2}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-4 sm:col-span-3">
+                          <div
+                            class="mt-1 text-sm font-medium text-gray-600 pr-5 text-right"
+                          >
+                            <div data-name="pg3AuthQ1Border" class="radio-main">
+                              <input
+                                type="radio"
+                                th:field="*{predeterminedQuestions}"
+                                onclick="onAuthQuestionRadioClick(this);"
+                                id="pre-questions-yes"
+                                value="yes"
+                                name="pre-questions"
+                              />
+                            </div>
+                            <label
+                              for="pre-questions-yes"
+                              class="py-2 pr-3"
+                              th:text="#{label.yes}"
+                              >Yes</label
+                            >
+                            <div data-name="pg3AuthQ1Border" class="radio-main">
+                              <input
+                                type="radio"
+                                th:field="*{predeterminedQuestions}"
+                                onclick="onAuthQuestionRadioClick(this);"
+                                id="pre-questions-no"
+                                value="no"
+                                name="pre-questions"
+                              />
+                            </div>
+                            <label
+                              for="pre-questions-no"
+                              class="py-2"
+                              th:text="#{label.no}"
+                              >No</label
+                            >
+                          </div>
+                          <label
+                            for="pre-questions-yes"
+                            id="pre-questions-yes-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please choose an option</label
+                          >
+                          <label
+                            for="pre-questions-yes"
+                            th:if="${predeterminedQuestions_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${predeterminedQuestions_message}"
+                            >Please choose an option</label
+                          >
+                        </div>
+
+                        <input
+                          type="checkbox"
+                          hidden
+                          th:field="*{predeterminedQuestions}"
+                          id="predeterminedQuestions"
+                        />
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="requested-date"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.message3}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-4 sm:col-span-3">
+                          <input
+                            type="date"
+                            th:field="*{suppliesRequestForDate}"
+                            name="requested-date"
+                            id="requested-date"
+                            tabindex="0"
+                            onchange="requestedFieldOnChange(this);"
+                            max="9999-12-31"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="requested-date"
+                            id="requested-date-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid date</label
+                          >
+                          <label
+                            for="requested-date"
+                            th:if="${suppliesRequestForDate_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${suppliesRequestForDate_message}"
+                            >Please enter a date</label
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="space-y-8">
+                      <div class="pt-8">
+                        <h3
+                          class="text-lg leading-6 font-medium text-gray-900"
+                          th:text="#{label.rfa.contactinfo}"
+                        >
+                          Contact information
+                        </h3>
+                        <h3
+                          class="text-md font-medium text-gray-700 pt-6"
+                          th:text="#{label.rfa.contactinfo.request}"
+                        >
+                          Official Request for Assistance
+                        </h3>
+                      </div>
+
+                      <div class="grid grid-cols-10 gap-7">
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="live-date"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.request.date}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-4 sm:col-span-3">
+                          <input
+                            type="date"
+                            th:field="*{rfaDate}"
+                            name="live-date"
+                            id="live-date"
+                            onchange="requestedFieldOnChange(this);"
+                            tabindex="0"
+                            max="9999-12-31"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="live-date"
+                            id="live-date-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid date</label
+                          >
+                          <label
+                            for="live-date"
+                            th:if="${rfaDate_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${rfaDate_message}"
+                            >Please enter a date</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="provincial-authority"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.request.authority}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-4 sm:col-span-3">
+                          <select
+                            th:field="*{provincialAuthority}"
+                            id="provincial-authority"
+                            name="provincial-authorities[]"
+                            multiple="multiple"
+                            onchange="provincialAuthorityFieldOnChange(this);"
+                            class="js-rfa-multiple mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          >
+                            <option
+                              th:each="p : ${listProvincialAuthorities}"
+                              th:value="${p}"
+                              th:text="${p}"
+                            />
+                          </select>
+                          <label
+                            for="provincial-authority"
+                            id="provincial-authority-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid authority</label
+                          >
+                          <label
+                            for="provincial-authority"
+                            th:if="${provincialAuthority_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${provincialAuthority_message}"
+                            >Please enter a valid authority</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="requestor"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                          >
+                            [[#{label.rfa.contactinfo.request.name}]]
+                            <span class="mt-1 text-sm text-red-600">*</span>
+                            <p class="text-sm font-medium text-gray-600">
+                              ([[#{label.msg.rfa.maximum.number.of.characters(50)}]])
+                            </p>
+                          </label>
+                        </div>
+
+                        <div class="col-span-4 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{requestorName}"
+                            maxlength="50"
+                            th:placeholder="#{label.rfa.contactinfo.request.name.placeholder}"
+                            name="requestor"
+                            id="requestor"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="requestor"
+                            id="requestor-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid name</label
+                          >
+                          <label
+                            for="requestor"
+                            th:if="${requestorName_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${requestorName_message}"
+                            >Please enter a valid name</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="authority"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                          >
+                            [[#{label.rfa.contactinfo.request.user_authority}]]
+                            <span class="mt-1 text-sm text-red-600">*</span>
+                            <p class="text-sm font-medium text-gray-600">
+                              ([[#{label.msg.rfa.maximum.number.of.characters(50)}]])
+                            </p>
+                          </label>
+                        </div>
+
+                        <div class="col-span-4 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{requestorAuthority}"
+                            maxlength="50"
+                            th:placeholder="#{label.rfa.contactinfo.request.user_authority.placeholder}"
+                            name="authority"
+                            id="authority"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="authority"
+                            id="authority-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid authority</label
+                          >
+                          <label
+                            for="authority"
+                            th:if="${requestorAuthority_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${requestorAuthority_message}"
+                            >Please type your authorization here</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="email"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.request.email}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-4 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{requestorEmailAddress}"
+                            th:placeholder="#{label.rfa.contactinfo.request.email.placeholder}"
+                            name="email"
+                            id="email"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="email"
+                            id="email-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid email</label
+                          >
+                          <label
+                            for="email"
+                            th:if="${requestorEmailAddress_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${requestorEmailAddress_message}"
+                            >Please enter a valid email</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="phone-number"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.phone}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-4 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{requestorPhoneNumber}"
+                            placeholder="(XXX) XXX-XXXX"
+                            name="phone-number"
+                            id="phone-number"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="phone-number"
+                            id="phone-number-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid phone number</label
+                          >
+                          <label
+                            for="phone-number"
+                            th:if="${requestorPhoneNumber_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${requestorPhoneNumber_message}"
+                            >Please enter a valid phone number</label
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="space-y-8">
+                      <div class="pt-8">
+                        <h3
+                          class="text-lg leading-6 font-medium text-gray-900"
+                          th:text="#{label.rfa.contactinfo.location}"
+                        >
+                          Delivery Location
+                        </h3>
+                      </div>
+
+                      <div class="grid grid-cols-10 gap-7">
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="name"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                          >
+                            [[#{label.rfa.contactinfo.location.name}]]
+                            <span class="mt-1 text-sm text-red-600">*</span>
+                            <p class="text-sm font-medium text-gray-600">
+                              ([[#{label.msg.rfa.maximum.number.of.characters(50)}]])
+                            </p>
+                          </label>
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{deliveryName}"
+                            maxlength="50"
+                            th:placeholder="#{label.rfa.contactinfo.location.name.placeholder}"
+                            name="name"
+                            id="name"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="name"
+                            id="name-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid name</label
+                          >
+                          <label
+                            for="name"
+                            th:if="${deliveryName_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${deliveryName_message}"
+                            >Please enter a valid name</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="phone-delivery"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.phone}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{deliveryPhoneNumber}"
+                            placeholder="(XXX) XXX-XXXX"
+                            name="phone-delivery"
+                            id="phone-delivery"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="phone-delivery"
+                            id="phone-delivery-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid phone number</label
+                          >
+                          <label
+                            for="phone-delivery"
+                            th:if="${deliveryPhoneNumber_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${deliveryPhoneNumber_message}"
+                            >Please enter a valid phone number</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="street-number"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                          >
+                            [[#{label.rfa.contactinfo.location.street_number}]]
+                            <span class="mt-1 text-sm text-red-600">*</span>
+                            <p class="text-sm font-medium text-gray-600">
+                              ([[#{label.msg.rfa.maximum.number.of.characters(50)}]])
+                            </p>
+                          </label>
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{streetNumber}"
+                            maxlength="50"
+                            th:placeholder="#{label.rfa.contactinfo.location.street_number.placeholder}"
+                            name="street-number"
+                            id="street-number"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="street-number"
+                            id="street-number-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid street number</label
+                          >
+                          <label
+                            for="street-number"
+                            th:if="${streetNumber_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${streetNumber_message}"
+                            >Please enter a valid street number</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="street-name"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                          >
+                            [[#{label.rfa.contactinfo.location.street_name}]]
+                            <span class="mt-1 text-sm text-red-600">*</span>
+                            <p class="text-sm font-medium text-gray-600">
+                              ([[#{label.msg.rfa.maximum.number.of.characters(50)}]])
+                            </p>
+                          </label>
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{streetName}"
+                            maxlength="50"
+                            th:placeholder="#{label.rfa.contactinfo.location.street_name.placeholder}"
+                            name="street-name"
+                            id="street-name"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="street-name"
+                            id="street-name-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid street name</label
+                          >
+                          <label
+                            for="street-name"
+                            th:if="${streetName_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${streetName_message}"
+                            >Please enter a valid street name</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="city"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                          >
+                            [[#{label.rfa.contactinfo.location.city}]]
+                            <span class="mt-1 text-sm text-red-600">*</span>
+                            <p class="text-sm font-medium text-gray-600">
+                              ([[#{label.msg.rfa.maximum.number.of.characters(50)}]])
+                            </p>
+                          </label>
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{city}"
+                            maxlength="50"
+                            th:placeholder="#{label.rfa.contactinfo.location.city.placeholder}"
+                            name="city"
+                            id="city"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="city"
+                            id="city-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid city</label
+                          >
+                          <label
+                            for="city"
+                            th:if="${city_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${city_message}"
+                            >Please type the name of a city</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label class="mt-1 text-sm font-medium text-gray-600"
+                            >Province<span class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <select
+                            th:field="*{province}"
+                            id="province"
+                            name="province"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          >
+                            <option th:value="1" th:text="#{label.alberta}">
+                              Alberta
+                            </option>
+                            <option
+                              th:value="2"
+                              th:text="#{label.britishcolumbia}"
+                            >
+                              British Columbia
+                            </option>
+                            <option th:value="3" th:text="#{label.manitoba}">
+                              Manitoba
+                            </option>
+                            <option
+                              th:value="4"
+                              th:text="#{label.newbrunswick}"
+                            >
+                              New Brunswick
+                            </option>
+                            <option
+                              th:value="5"
+                              th:text="#{label.newfoundland}"
+                            >
+                              Newfoundland
+                            </option>
+                            <option th:value="6" th:text="#{label.northwest}">
+                              Northwest Territories
+                            </option>
+                            <option th:value="7" th:text="#{label.novascotia}">
+                              Nova Scotia
+                            </option>
+                            <option th:value="8" th:text="#{label.nunavut}">
+                              Nunavut
+                            </option>
+                            <option th:value="9" th:text="#{label.ontario}">
+                              Ontario
+                            </option>
+                            <option th:value="10" th:text="#{label.pei}">
+                              Prince Edward Island
+                            </option>
+                            <option th:value="11" th:text="#{label.quebec}">
+                              Quebec
+                            </option>
+                            <option
+                              th:value="12"
+                              th:text="#{label.saskatchewan}"
+                            >
+                              Saskatchewan
+                            </option>
+                            <option th:value="13" th:text="#{label.yukon}">
+                              Yukon
+                            </option>
+                          </select>
+                          <label
+                            for="province"
+                            th:if="${province_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${province_message}"
+                            >Please choose a province or territory</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="postal-code"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                            >[[#{label.rfa.contactinfo.location.postal_code}]]<span
+                              class="mt-1 text-sm text-red-600"
+                              >*</span
+                            ></label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{postalCode}"
+                            th:placeholder="#{label.rfa.contactinfo.location.postal_code.placeholder}"
+                            name="postal-code"
+                            id="postal-code"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="postal-code"
+                            id="postal-code-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter a valid postal code</label
+                          >
+                          <label
+                            for="postal-code"
+                            th:if="${postalCode_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${postalCode_message}"
+                            >Please enter a valid postal code</label
+                          >
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-7">
+                          <label
+                            for="Specifications"
+                            class="info-label mt-1 text-sm font-medium text-gray-600"
+                            th:inline="text"
+                          >
+                            [[#{label.rfa.contactinfo.location.specs}]]
+                            <span class="mt-1 text-sm text-red-600">*</span>
+                            <p class="text-sm font-medium text-gray-600">
+                              ([[#{label.msg.rfa.maximum.number.of.characters(100)}]])
+                            </p>
+                          </label>
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-3">
+                          <input
+                            type="text"
+                            th:field="*{deliverySpecification}"
+                            maxlength="100"
+                            th:placeholder="#{label.rfa.contactinfo.location.specs.placeholder}"
+                            name="Specifications"
+                            id="Specifications"
+                            onchange="requestedFieldOnChange(this);"
+                            class="mt-1 block w-full border border-[#8B8D91] rounded-md shadow-[0_1px_2px_0_rgb(0,0,0,0.3)] py-2 px-3 focus:outline-none focus:ring-[#1CA33E] focus:ring-2 focus:border-white sm:text-sm"
+                          />
+                          <label
+                            for="Specifications"
+                            id="Specifications-invalid"
+                            class="error-label hidden text-red-700 font-light"
+                            >Please enter valid specifications</label
+                          >
+                          <label
+                            for="Specifications"
+                            th:if="${deliverySpecification_message != null}"
+                            class="error-label text-red-700 font-light"
+                            th:utext="${deliverySpecification_message}"
+                            >Please enter valid specifications</label
+                          >
+                        </div>
+
+                        <!-- file upload start -->
+
+                        <div class="col-span-12 sm:col-span-10">
+                          <div class="pt-8">
+                            <div>
+                              <h3
+                                class="text-lg leading-6 font-medium text-gray-900"
+                              >
+                                File Upload
+                              </h3>
+                              <p class="mt-1 text-sm text-gray-500">
+                                Upload any file pertaining to this request for
+                                assistance.
+                              </p>
+                            </div>
+
+                            <div
+                              class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6"
+                            >
+                              <div class="sm:col-span-6">
+                                <label
+                                  class="block text-sm font-medium text-gray-700"
+                                  >Upload files</label
+                                >
+                                <div
+                                  class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md"
+                                  id="upload-files"
+                                >
+                                  <div class="space-y-1 text-center">
+                                    <svg
+                                      class="mx-auto h-12 w-12 text-gray-400"
+                                      fill="currentColor"
+                                      viewBox="0 0 640 512"
+                                      aria-hidden="true"
+                                    >
+                                      <path
+                                        d="M312.5 168.5c-4.7-4.7-12.3-4.7-17 0l-98.3 98.3c-4.7 4.7-4.7 12.3 0 17l5.7 5.7c4.7 4.7 12.3 4.7 17 0l68.2-68.2V372c0 6.6 5.4 12 12 12h8c6.6 0 12-5.4 12-12V221.3l68.2 68.2c4.7 4.7 12.3 4.7 17 0l5.7-5.7c4.7-4.7 4.7-12.3 0-17l-98.5-98.3zm259.2 70.3c2.8-9.9 4.3-20.2 4.3-30.8 0-61.9-50.1-112-112-112-16.7 0-32.9 3.6-48 10.8-31.6-45-84.3-74.8-144-74.8-94.4 0-171.7 74.5-175.8 168.2C39.2 220.2 0 274.3 0 336c0 79.6 64.4 144 144 144h368c70.7 0 128-57.2 128-128 0-47-25.8-90.8-68.3-113.2zM512 448H144c-61.9 0-112-50.1-112-112 0-56.8 42.2-103.7 97-111-.7-5.6-1-11.3-1-17 0-79.5 64.5-144 144-144 60.3 0 111.9 37 133.4 89.6C420 137.9 440.8 128 464 128c44.2 0 80 35.8 80 80 0 18.5-6.3 35.6-16.9 49.2C573 264.4 608 304.1 608 352c0 53-43 96-96 96z"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                      ></path>
+                                    </svg>
+                                    <div
+                                      class="flex justify-center text-sm text-gray-600"
+                                    >
+                                      <label
+                                        for="file-upload"
+                                        class="relative cursor-pointer bg-white rounded-sm font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500"
+                                      >
+                                        <span>Upload a file</span>
+                                        <input
+                                          id="file-upload"
+                                          name="file"
+                                          type="file"
+                                          class="sr-only"
+                                          multiple
+                                        />
+                                      </label>
+                                      <p class="pl-1">or drag and drop</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500">
+                                      XLS, XLSX, CSV, PDF, PNG, JPG, GIF up to
+                                      250MB
+                                    </p>
+                                  </div>
+                                </div>
+
+                                <div
+                                  id="upload-table"
+                                  class="border border-gray-200 bg-gray-50 p-5 rounded-md mt-6 transition ease-in-out hidden"
+                                >
+                                  <div class="flow-root">
+                                    <ul
+                                      class="-my-5 divide-y divide-gray-200"
+                                    ></ul>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div
+                                class="sm:col-span-6"
+                                th:if="*{attachments.size() > 0}"
+                              >
+                                <div>
+                                  <h3
+                                    class="text-lg leading-6 font-medium text-gray-900"
+                                  >
+                                    Attached Files
+                                  </h3>
+                                  <p class="mt-1 text-sm text-gray-500">
+                                    The following files have already been
+                                    attached to this request.
+                                  </p>
+                                </div>
+
+                                <div
+                                  id="attachments-table"
+                                  class="border border-gray-200 bg-gray-50 p-5 rounded-md mt-6 transition ease-in-out"
+                                >
+                                  <div class="attachments-flow-root">
+                                    <ul
+                                      role="attachments"
+                                      class="-my-5 divide-y divide-gray-200"
+                                    >
+                                      <li
+                                        th:each="attachment, is : *{attachments}"
+                                        class="py-4"
+                                      >
+                                        <div
+                                          class="flex items-center space-x-4"
+                                        >
+                                          <div class="flex-1 min-w-0">
+                                            <p
+                                              class="text-sm font-medium text-gray-900 truncate"
+                                            >
+                                              <span
+                                                th:text="*{attachments[__${is.index}__].filename}"
+                                              >
+                                                Filename
+                                              </span>
+                                            </p>
+                                            <p
+                                              class="text-xs text-gray-500 truncate"
+                                            >
+                                              <span
+                                                th:text="*{attachments[__${is.index}__].ext}"
+                                              >
+                                                Extension
+                                              </span>
+                                            </p>
+                                          </div>
+                                        </div>
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- file upload end -->
+                        <!-- input type="text" hidden th:field="*{attachmentFilenames}" id="attachmentFilenames" / -->
+                        <!-- input type="text" hidden th:field="*{attachmentUUIDs}" id="attachmentUUIDs" / -->
+                        <div hidden class="">
+                          <p
+                            hidden
+                            th:text="#{label.rfa.contactinfo.file.removefile}"
+                            id="removefile"
+                          ></p>
+                          <p
+                            hidden
+                            th:text="#{label.rfa.contactinfo.file.cancelfile}"
+                            id="cancelfile"
+                          ></p>
+                          <p
+                            hidden
+                            th:text="#{label.rfa.contactinfo.file.viewfile}"
+                            id="viewfile"
+                          ></p>
+                          <p
+                            hidden
+                            th:text="#{label.rfa.contactinfo.file.maliciousfile}"
+                            id="maliciousfile"
+                          ></p>
+                          <p
+                            hidden
+                            th:text="#{label.rfa.contactinfo.file.scanfilefailure}"
+                            id="scanfilefailure"
+                          ></p>
+                          <p
+                            hidden
+                            th:text="#{label.rfa.contactinfo.file.uploadcancelledfile}"
+                            id="uploadcancelledfile"
+                          ></p>
+                          <p
+                            hidden
+                            th:text="#{label.rfa.contactinfo.file.uploadprogress}"
+                            id="uploadprogress"
+                          ></p>
+                          <p
+                            hidden
+                            th:text="#{label.rfa.contactinfo.file.error}"
+                            id="generalerror"
+                          ></p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pt-8">
+                      <div class="grid grid-cols-2">
+                        <div
+                          th:insert="/assistanceRequest/rfaCommon :: backButton"
+                        ></div>
+                        <div class="flex justify-end">
+                          <button
+                            type="button"
+                            onClick="nextContactInfo();"
+                            class="btn-main bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 text-sm font-medium rounded-md shadow-sm"
+                            th:text="#{label.next}"
+                          >
+                            Next
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+        <!-- END Main Content Wrapper -->
+      </main>
+      <!--/// END Main Content of Web Page ///-->
+
+      <!--///////////////////////-->
+      <!--/// Footer Template ///-->
+      <!--///////////////////////-->
+
+      <div th:insert="/menu/template_footer :: template_footer"></div>
+
+      <!--///////////////////////-->
+      <!--/ END Footer Template /-->
+      <!--///////////////////////-->
+    </div>
+  </body>
+</html>

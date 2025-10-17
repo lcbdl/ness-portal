@@ -1,0 +1,47 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<!-- This menu is for Stop Shipment Requests, needs adjustment, use the following line to include it
+<div th:insert="/menu/stopShipmentSubmenu :: menu(disclaimerAgreed=${session?.disclaimerAgreed})"></div> -->
+
+<body>
+	  <nav class="app-bar gcweb-menu-cstm" typeof="SiteNavigationElement" id="wb-auto-2" th:fragment="menu(disclaimerAgreed)">
+	    <div class="">
+
+	      <ul role="menu" aria-orientation="horizontal">
+	        <li role="presentation" th:if="${disclaimerAgreed}">
+	          <a role="menuitem" tabindex="0" aria-controls="" aria-expanded="" th:href="@{/home}"
+	             th:utext="#{label.menu.home}">Home</a>
+	        </li>
+	        <li role="presentation" th:if="${disclaimerAgreed}">
+	          <a role="menuitem" tabindex="0" aria-controls="" aria-expanded="" th:href="@{/stop-shipment-search-options}"
+	             th:utext="#{label.menu.stopShipmentReq}">Stop Shipment Request</a>
+	        </li>
+	        <li role="presentation" th:if="${disclaimerAgreed}">
+	          <a role="menuitem" tabindex="0" aria-controls="" aria-expanded="" th:href="@{/unsubmitted-stop-shipment}"
+	             th:utext="#{label.menu.viewUnsubmittedReq}">View unsubmitted requests</a>
+	        </li>
+	        <li role="presentation" th:if="${disclaimerAgreed}">
+	          <a role="menuitem" tabindex="0" aria-controls="" aria-expanded="" th:href="@{/stop-shipment-history}"
+	             th:utext="#{label.menu.stopShipmentHistory}">Stop shipment history</a>
+	        </li>
+	        <li role="presentation">
+	          <a role="menuitem" tabindex="0" aria-controls="" aria-expanded="" th:href="@{/userProfile}"
+	             th:utext="#{label.menu.accountSettings}">Account settings</a>
+	        </li>
+	        <li role="presentation" th:if="${disclaimerAgreed}">
+	          <a role="menuitem" tabindex="0" aria-controls="" aria-expanded="" href="faq-h-menu.html"
+	             th:utext="#{label.menu.faq}">>FAQ</a>
+	        </li>
+	        <li role="presentation" th:if="${disclaimerAgreed}">
+	          <a role="menuitem" tabindex="0" aria-controls="" aria-expanded="" th:href="@{/help}"
+	             th:utext="#{label.menu.contactUs}">Contact Us</a>
+	        </li>        
+	      </ul>
+	
+	    </div>
+	  </nav>
+	  
+</body>
+</html>

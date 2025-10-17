@@ -1,0 +1,93 @@
+@apiBaseUrl = http://localhost:8888
+
+### get calendar events
+GET {{apiBaseUrl}}/calendarEvents/status/10
+Accept: application/json
+
+
+### get all delivery sites
+GET {{apiBaseUrl}}/delivery-sites
+Accept: application/json
+
+### find duplicate delivery sites
+POST {{apiBaseUrl}}/delivery-sites/duplicate
+Accept: application/json
+Content-Type: application/json
+
+{
+    "deliverySiteName": "VALUE DRUG MART PEACE RIVER - VALUE DRUG MART",
+    "address": "10027 100 street",
+    "city": "Peace River",
+    "provinceId": 6
+}
+
+### get delivery site by ID with contacts info
+GET {{apiBaseUrl}}/delivery-sites/20
+Accept: application/json
+
+### get all delivery site status
+GET {{apiBaseUrl}}/delivery-sites/status
+
+### find city names
+GET {{apiBaseUrl}}/delivery-sites/city-names?query=a&top=10
+
+### find delivery site names
+GET {{apiBaseUrl}}/delivery-sites/names?query=van&top=10
+
+
+### ----------------Current Allocations Test Sweep-------------------- ###
+
+### get all currentAllocations
+GET {{apiBaseUrl}}/currentAllocations
+
+### get all currentAllocations distinct Fields
+GET {{apiBaseUrl}}/currentAllocations/distinctFields
+
+### get all currentAllocation Attachments
+GET {{apiBaseUrl}}/attachments/2
+
+### ----------------Future Expected Shipments Test Sweep-------------------- ###
+
+### get all futureExpectedShipments
+GET {{apiBaseUrl}}/futureExpectedShipments?requestorId=3
+
+### get all futureExpectedShipments distinctFields
+GET {{apiBaseUrl}}/futureExpectedShipments/distinctFields?requestorId=3
+
+## ----------------Products Shipped Test Sweep-------------------- ###
+
+### get all productsShipped
+GET {{apiBaseUrl}}/productsShipped?requestorId=3
+
+### get all productsShipped distinctFields
+GET {{apiBaseUrl}}/productsShipped/distinctFields?requestorId=3
+
+## ----------------requestors Test Sweep-------------------- ###
+## Is this code even used?? 
+
+### get all requestHeaderAttachments by requestor ID
+GET {{apiBaseUrl}}/requestors/3/requestHeaderAttachments/attachments
+
+### get all requestor events files
+GET {{apiBaseUrl}}/requestor/events/files
+
+### get all requestor attachments
+GET {{apiBaseUrl}}/requestor/3/attachments
+
+
+## ----------------Stop Shipment Test Sweep-------------------- ###
+
+### get all stopShipment Requests
+GET {{apiBaseUrl}}/stopShipRequests?requestorId=3
+
+### get all stopShipment distinctFields
+GET {{apiBaseUrl}}/stopShipRequests/distinctFields?requestorId=3
+
+
+## ----------------STotal Shipped Test Sweep-------------------- ###
+
+### get all totalShipped Requests
+GET {{apiBaseUrl}}/totalShipped?requestorId=3
+
+### get all totalShipped distinctFields
+GET {{apiBaseUrl}}/totalShipped/distinctFields?requestorId=3

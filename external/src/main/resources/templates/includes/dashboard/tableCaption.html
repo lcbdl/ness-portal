@@ -1,0 +1,12 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layouts/layout}">
+
+<body>
+    <div th:fragment="tableCaption" th:id="tableCaption" th:class="sr-only">
+    </div>
+
+    <div th:fragment="tableCaptionId (tc)" th:id="'tableCaption-' + ${tc}" th:class="sr-only">
+    </div>
+</body>
+</html>

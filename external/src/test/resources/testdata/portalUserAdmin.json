@@ -1,0 +1,15 @@
+{
+    "sgAccountId": "6fbba2cabf3b4b4c9a45715bab4d2f97",
+    "userProfileId": "1",
+    "name": "LOCAL TEST",
+    "phoneNumber": "604-786-9745",
+    "email": "local.test@canada.ca",
+    "roles": [
+        "NESS Admin"
+    ],
+    "fpt": {
+        "code": "4",
+        "description": "British Columbia",
+        "sortPriority": -1
+    }
+}

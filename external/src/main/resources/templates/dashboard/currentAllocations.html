@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{sdpLayouts/portalLayout}">
+
+<body>
+<div layout:fragment="content">
+  <a class="skip-main" href="#bypass" th:utext="#{label.bypass}">label.bypass</a>
+  <!--/// Page Header Section ///-->
+  <div class="bg-gray-800 pb-40 md:pb-32"
+       style="background: #1c2534; background-image: url(img/ness_rays.svg); background-image: url(img/ness_rays.svg), radial-gradient(circle, #1f2937, #1b2533, #18202f, #141c2b, #111827); background-size: cover;">
+
+    <!--///////////////////////-->
+    <!--/// Header Template ///-->
+    <!--///////////////////////-->
+
+    <div th:insert="/menu/template_header :: template_header"></div>
+
+    <!--///////////////////////-->
+    <!--/ END Header Template /-->
+    <!--///////////////////////-->
+
+    <!--/// Page Header Section ///-->
+    <header class="pt-14 pb-8" id="bypass">
+      <div class="max-w-7xl mx-auto mb-6 sm:mb-0 px-4 sm:px-6 lg:px-8">
+        <div class="mb-2 md:flex md:items-center md:justify-between">
+          <!--// Left Side //-->
+          <div
+              th:replace="/includes/dashboard/breadcrumb :: breadcrumb(#{label.nav.allocation})"></div>
+          <!--// END Left Side //-->
+          <!--// Right Side //-->
+          <div class="mt-4 flex-shrink-0 flex md:mt-0 md:ml-4">
+
+            <div class="flex flex-col">
+
+              <!--/////////////////////////////////-->
+              <!--/// User Logout Menu Template ///-->
+              <!--/////////////////////////////////-->
+
+              <div th:insert="/menu/template_userlogout :: template_userlogout"></div>
+
+              <!--/////////////////////////////////-->
+              <!--/ END User Logout Menu Template /-->
+              <!--/////////////////////////////////-->
+
+            </div>
+
+          </div>
+          <!--// END Right Side //-->
+        </div>
+        <!-- ////////////// LOADER if required
+<div class="spinner">
+  <div class="bounce1"></div>
+  <div class="bounce2"></div>
+  <div class="bounce3"></div>
+</div><br>
+-->
+        <section th:replace="/includes/dashboard/tableFilter :: section"></section>
+        <div class="border border-gray-300 bg-gray-900 bg-opacity-50 p-4 shadow-lg rounded-md">
+          <div th:insert="/includes/common/ldrdark :: loadingdark"></div>
+          <fieldset class="grid grid-cols-6 md:grid-cols-9 gap-1 sm:gap-1 hidden" id="table-filter">
+            <!-- Status Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: status(#{label.filter.allocationstatus})"></div>
+            <!-- END Status Filter -->
+            <!-- Model Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: model"></div>
+            <!-- END Model Filter -->
+            <!-- Category Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: category"></div>
+            <!-- END Category Filter -->
+            <!-- Size Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: size"></div>
+            <!-- END Size Filter -->
+            <!-- Supplier Filter -->
+            <div th:replace="/includes/dashboard/tableFilter :: supplier"></div>
+            <!-- END Supplier Filter -->
+          </fieldset>
+        </div>
+        <div th:replace="/includes/dashboard/clearAllFilters :: clearAllFilters"></div>
+      </div>
+    </header>
+  </div><!-- Page Title, Breadcrumbs, Buttons, and Tools Section-->
+  <!--/// END Page Header Section ///-->
+  <!--/// Main Content of Web Page ///-->
+  <main class="-mt-48 md:-mt-32">
+    <div>
+      <span aria-live="polite" id="attachment_path"
+            th:attr="data-attachment_path=#{label.js.attachment.path}"></span>
+      <span aria-live="polite" id="default_file_size_unit"
+            th:attr="data-default_file_size_unit=#{label.js.default.attachmentSizeUnit.manufacturerSpecSheet}"></span>
+      <span aria-live="polite" id="attachment_link_tooltip"
+            th:attr="data-attachment_link_tooltip=#{label.js.attachment.link.tooltip(${'_LABEL_'}, ${'_FILENAME_'})}"></span>
+    </div>
+    <!-- Table Controls -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Show Rows Control & Search Input  -->
+      <div class="flex flex-col md:flex-row sm:justify-between mb-6">
+        <div th:replace="/includes/dashboard/searchFullTable :: filterGlobal"></div>
+        <div th:replace="/includes/dashboard/downloadFullData :: download(productAllocated)"></div>
+      </div><!-- END Show Rows Control & Search Input  -->
+      <!-- // Table Container // -->
+      <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+        <div th:insert="/includes/common/ldrlight :: loadinglight"></div>
+        <div th:replace="/includes/dashboard/paginateSimple :: paginateData"></div>
+        <div th:replace="/includes/dashboard/tableCaption :: tableCaption"></div>
+        <table class="display hidden" id="productAllocated" style="width:100%" aria-labelledby="tableCaption">
+          <caption class="sr-only">
+            <span th:text="#{label.nav.allocation}">label.nav.allocation </span>
+            <br>
+            <span th:text="#{label.datatables.ui.aria.sortable}">label.datatables.ui.aria.sortable </span>
+          </caption>
+          <thead>
+          <tr>
+            <th scope="col" th:id="status" th:text="#{label.datatable.allocationstatus}">
+              label.datatable.allocationstatus
+            </th>
+            <th scope="col" th:id="category" th:text="#{label.datatable.category}">label.datatable.category</th>
+            <th scope="col" th:id="highPriorityItem" th:text="#{label.datatable.prioritylevel}">
+              label.datatable.prioritylevel
+            </th>
+            <th scope="col" th:id="productDescription" th:text="#{label.datatable.productdescription}">
+              label.datatable.productdescription
+            </th>
+            <th scope="col" th:id="supplier" th:text="#{label.datatable.supplier}">label.datatable.supplier</th>
+            <th scope="col" th:id="model" th:text="#{label.datatable.model}">label.datatable.model</th>
+            <th scope="col" th:id="size" th:text="#{label.datatable.size}">label.datatable.size</th>
+            <th scope="col" th:id="quality" th:text="#{label.datatable.expectedquality}">
+              label.datatable.expectedquality
+            </th>
+            <th scope="col" th:text="#{label.datatable.attributes}">label.datatable.attributes</th>
+            <th scope="col" th:text="#{label.datatable.mfgspecsheet}">label.datatable.mfgspecsheet</th>
+            <th scope="col" th:text="#{label.datatable.PHACinfosheet}">label.datatable.PHACinfosheet</th>
+            <th scope="col" th:text="#{label.datatable.PHACpossession}">label.datatable.PHACpossession</th>
+            <th scope="col" th:text="#{label.datatable.vaccinesupplies}">label.datatable.vaccinesupplies</th>
+            <th scope="col" th:id="moreInfoEmptyHeader" th:utext="#{label.datatable.header.moreInfo}"></th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="rec : ${currentAllocations}">
+            <td th:text="${rec.status}"></td>
+            <td th:text="${rec.productDTO.productCategory}"></td>
+            <td th:text="${rec.highPriorityItem==null} ? '' : (${rec.highPriorityItem} ? #{label.yes} : #{label.no})"></td>
+            <td th:text="${rec.productDTO.productDescription}"></td>
+            <td th:text="${rec.supplier}"></td>
+            <td th:text="${rec.productDTO.modelNumber}"></td>
+            <td th:text="${rec.productDTO.size}"></td>
+            <td th:text="${rec.productDTO.quality}"></td>
+            <td th:text="${rec.productDTO.attribute}"></td>
+            <td th:class="manufacturerSpecSheetLink"></td>
+            <td th:class="phacProductInfoSheet">
+              <th:block th:each="spec : ${rec.masterListAttachments}">
+                  <a th:href="|@{${url}}${'/'}#{label.js.attachment.path}${'/' + #numbers.formatDecimal(spec?.attachmentId,0,0)}|"
+                  	 th:title="${spec?.fileType}"
+                     th:with="url=${T(ca.gc.hc.sdp.constants.Constants).DASHBOARD_CURRENT_ALLOCATIONS_URL_MAPPING}"
+                  	 th:id="${'txt_' + recStat.index + '_' + spec?.attachmentId}"
+                  	 th:attr="data-name=#{label.js.attachment.link.tooltip(${spec?.label}, ${spec?.fileName})}"
+                  	 th:text="|${spec?.label+ ' (' +  spec?.fileSize + ' '}
+                        #{label.js.default.attachmentSizeUnit.manufacturerSpecSheet}${')'}|"
+                  >
+                    <span th:text="|${spec?.label+ ' (' +  spec?.fileSize + ' '}
+                        #{label.js.default.attachmentSizeUnit.manufacturerSpecSheet}${')'}|">LABEL (FILE_SIZE)</span>
+                  </a>
+               </th:block>
+            </td>
+            <td th:text="${rec.inPhacPossession==null} ? '' : (${rec.inPhacPossession} ? #{label.yes} : #{label.no})"></td>
+            <td th:text="${rec.vaccineSupplies}"></td>
+            <td></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- END Table Controls -->
+    <!-- Body Section of Page-->
+    <div class="max-w-7xl mx-auto pb-4 px-4 sm:px-6 lg:px-8">
+      <!-- END Section Contents  -->
+      <!-- Unit of Measure Notice -->
+      <div class="rounded-md bg-yellow-50 border border-yellow-100 p-4 mt-2 shadow">
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg aria-hidden="true" class="h-5 w-5 text-yellow-500" fill="currentColor"
+                 viewbox="0 0 20 20"
+                 xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                    fill-rule="evenodd"></path>
+            </svg>
+          </div>
+          <div class="ml-3 flex-1 md:flex md:justify-between">
+            <p class="text-sm text-yellow-900" th:utext="#{msg.allocationplan.disclaimer}">msg.allocationplan.disclaimer</p>
+          </div>
+        </div>
+      </div><!-- END Unit of Measure Notice -->
+      <!-- END Body Section of Page-->
+    </div>
+  </main>
+  <!--/// END Main Content of Web Page ///-->
+
+  <!--///////////////////////-->
+  <!--/// Footer Template ///-->
+  <!--///////////////////////-->
+
+
+  <div th:insert="/menu/template_footer :: template_footer"></div>
+
+
+  <!--///////////////////////-->
+  <!--/ END Footer Template /-->
+  <!--///////////////////////-->
+
+  <script th:inline="javascript">
+    var messageButtonCollapserow = [[#{button.collapserow}]];
+    var messageButtonExpandrow = [[#{button.expandrow}]];
+    var messageButtonRow = [[#{button.row}]];
+    var messageMoreInfo = [[#{label.datatable.header.moreInfo}]];
+
+  </script>
+</div>
+</body>
+</html>
